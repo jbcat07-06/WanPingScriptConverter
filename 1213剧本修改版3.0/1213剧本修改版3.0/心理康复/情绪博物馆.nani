@@ -1,0 +1,196 @@
+@printer wp
+@showUI S18Title
+@wait 1
+@bgm S18T loop:false
+@wait 3
+@back busStop id:street
+@hideUI S18Title
+@set Q1=0
+@set Q2=0
+@set Q3=0
+@set Q4=0
+@set Q5=0
+
+; 初始化人物位置
+@char jian pose:ns pos:20,0,49.80
+@char liu pose:ns pos:40,0,49.80
+@char wang pose:ns pos:60,0,49.80
+@char yumei pose:ns pos:80,0,49.80
+
+; --- 第一幕：公交车站 ---
+
+yumei.smile: 我们待会儿坐168路公交车，坐四站路就到了。
+jian.enthusiastic: 玉梅，还得是跟着你，每次出门都不用担心哈哈哈。
+wang.confused: 哎呀！我看今天还是会下雨，我起床还想着要把伞拿上，还是忘了！
+liu.angry: 老王你这丢三落四的毛病能不能改一改啊，出门总是忘东西。
+
+; Q1
+@choice "就是啊，都第几次了！" set:Q1=0 goto:.1Wrong
+@choice "没事呀，我们都带伞了，下雨可以一起打伞。" set:Q1=1
+@choice "沉默不语" set:Q1=0 goto:.1Wrong
+
+# 1Finish
+jian.encouraging: 没事呀，我们都带伞了，下雨可以一起打伞。
+@print "众人: 是呀是呀。"
+
+; --- 转场：公交车上 ---
+@load LoadingUI
+@back bus id:street
+@hideUI LoadingUI
+@char jian pos:20,0,49.80
+@char liu pos:40,0,49.80
+@char wang pos:60,0,49.80
+@char yumei pos:80,0,49.80
+
+jian.worry: 这次等车等了好久啊。咱们不会迟到吧？
+yumei.standard: 没事，应该还来得及，迟到几分钟金医生也不会说什么的。
+liu.angry: 哎呀这天气实在是太闷热了，出趟门都这么费劲。
+wang.encouraging: 路上时间不长，大刘你就别抱怨了！这次讲座叫什么“情绪博物馆”，肯定很有意思。
+liu.resist: 希望是吧，可别白让我出这么多汗。
+jian.smile: 金医生说了这次活动肯定会很有帮助的。
+yumei.concerned: 是呀，我最近一段时间偶尔会没什么兴致，说不定还能学到点解决办法。
+
+; --- 转场：乘车到达 ---
+@load LoadingUI
+@back activityroom id:yangguang
+@hideUI LoadingUI
+
+; --- 第二幕：社区活动中心 ---
+@char drjin.standard pos:50,0,49.80
+@char jian pose:ns pos:20,0,49.80
+@char liu pose:ns pos:40,0,49.80
+@char wang pose:ns pos:60,0,49.80
+@char yumei pose:ns pos:80,0,49.80
+
+wang.laugh: 金医生好啊，幸好我们没迟到哈哈哈。
+liu.worry: 是啊！金医生你可不知道，我们今天等了好久的车，热得我满头大汗。
+drjin.standard: 来了就好，坐下缓一缓吧，我们活动马上就要开始了。
+yumei.standard: 诶，这里有笔，我们分一下吧，一会儿应该要用。
+@print "这时，大家发现桌上只有三支笔。"
+
+; Q2
+@choice "不管它，少一支笔也无所谓。" set:Q2=0 goto:.2Wrong
+@choice "从隔壁桌随意拿一支。" set:Q2=0 goto:.2Wrong
+@choice "询问金医生笔的用处，向她再拿一支笔。" set:Q2=1
+
+# 2Finish
+wang.confused: 金医生，我们这里好像少一支笔。
+drjin.remind: 给，笔待会儿可有大用处，每个人都要有一支哦。
+drjin.remind: 我们今天的活动正式开始了，今天的活动叫《情绪博物馆》。
+wang.confused: 博物馆？这我可看不懂。
+drjin.smile: 今天我们可不是来逛博物馆的，是要给自己的情绪建一座博物馆。现在请大家回想一下最近有没有什么开心或者不开心的事情？
+wang.sad: 我上次因为没有按时复查，身体出了点问题住院了，让大家本来的旅游计划都推迟了，我觉得很对不起大家。
+
+; Q3
+@choice "数落老王上次没有好好按时复查，导致计划落空。" set:Q3=0 goto:.3Wrong
+@choice "看出老王的难过，安慰老王。" set:Q3=1
+@choice "再次提醒老王需要按时复查，听医生的话。" set:Q3=1
+
+# 3Finish
+jian.encouraging: 哎呀老王这事儿你还记着呢，我们后来不是也去旅游了吗？以后记得复查就好呀！
+drjin.standard: 可以看到这件事里老王你的情绪就是“难过”，现在可以把它写到纸上啦！
+yumei.enthusiastic: 我前两天自己插花的时候觉得这次插花作品我很满意，这算吗？
+drjin.smile: 当然啦！“满意”“开心”是很重要的情绪呀！
+liu.worry: 那我刚刚也遇到了！我刚刚坐在公交车上觉得太闷热了，特别烦躁。
+drjin.remind: “烦躁”也是我们生活中很重要的情绪呀，它可以反映我们自己的一些需求，比如大刘你刚刚在公交车上可能就是需要通风的环境。
+drjin.remind: 现在请大家在各自的小组里再互相分享一下，补充自己“博物馆”里的情绪吧！
+wang.worry: 我今天刚刚又忘记东西了，我怕又耽误大家行程有点担心。
+liu.sad: 哎呀说到这个我得给老王道个歉，刚刚说话有点急了。
+yumei.confused: 那是不是可以写个“生气”？
+liu.standard: 对对对，就是生气！
+wang.laugh: 哈哈哈没事，说开了就好！建国，你也分享一下嘛！
+jian.standard: 刚刚我们等了很久公交车，我以为我们就要迟到了。
+
+; Q4
+@choice "难过" set:Q4=0 goto:.4Wrong
+@choice "担心" set:Q4=1
+@choice "开心" set:Q4=0 goto:.4Wrong
+
+# 4Finish
+jian.worry: 我可担心了，我觉得我们要迟到了。
+@print "旁白: 大家热烈地讨论着自己生活中发生的事，“情绪博物馆”里的情绪越来越多。"
+drjin.remind: 我看到大家写了很多情绪，有因为因为药物副作用而担心，也有因为生活中的琐事而焦虑，也有很多朋友分享了自己生活中开心、幸福、满足的时刻。希望大家通过这个活动能够多关注自己生活中的情绪，它们也是我们生活中很重要的一部分。
+
+; --- 转场：活动结束，离开教室 ---
+@load LoadingUI
+@back outsideDay id:yangguang
+@hideUI LoadingUI
+@char drjin hide
+@char jian pos:20,0,49.80
+@char liu pos:40,0,49.80
+@char wang pos:60,0,49.80
+@char yumei pos:80,0,49.80
+
+; --- 第三幕：社区活动中心门口 ---
+wang.helpless: 哎呀果然还是下雨了，就应该记得把伞带出来的。
+yumei.smile: 没事，我们四个人有三把伞，肯定够用的。
+liu.laugh: 老王，看起来你的“博物馆”里又有新的东西了呀！
+
+; Q5
+@choice "后悔" set:Q5=1
+@choice "生气" set:Q5=0 goto:.5Wrong
+@choice "开心" set:Q5=0 goto:.5Wrong
+
+# 5Finish
+wang.confused: 诶？是什么？
+jian.smile: “后悔”！老王心里肯定在说“要是我记得带伞该多好”。
+wang.laugh: 哈哈哈就是后悔。下次我肯定不会忘了。
+yumei.encouraging: 金医生说了，情绪都是有作用的，这次的作用就是让你下次不要再忘记拿东西了！
+@print "旁白: 四人打着伞，欢笑着走出社区活动中心。"
+@hideChars
+
+; ------------------------------------
+; --- 分支跳转逻辑 ---
+
+# 1Wrong
+@char liu.angry pos:40,0,49.80
+@char jian hide
+@print "多一分理解，多一分耐心。"
+@goto .1Finish
+
+# 2Wrong
+@char wang.confused pos:60,0,49.80
+@char liu hide
+@print "遇事记得多沟通哦！"
+@goto .2Finish
+
+# 3Wrong
+@char wang.sad pos:60,0,49.80
+@char jian hide
+@print "要注意关注别人的情绪哦！"
+@goto .3Finish
+
+# 4Wrong
+@char jian.standard pos:20,0,49.80
+@char liu hide
+@print "焦虑或担心是人在面对不确定性时的正常情绪。"
+@goto .4Finish
+
+# 5Wrong
+@char wang.confused pos:60,0,49.80
+@char liu hide
+@print "下雨没带伞，自然会产生与错过、遗憾相关的负面情绪。"
+@goto .5Finish
+
+; ------------------------------------
+; --- 蓝医生小贴士模块 ---
+
+@back black
+@printer doc
+@char doc avatar:doc visible:false
+
+doc: 蓝医生小贴士
+doc: 生活中每件事都可能引发情绪，它们本身并无对错。
+doc: 常见的情绪有：
+doc: • 喜悦/满足：当目标达成、感受到关爱或遇见美好时，心中会自然升起温暖与力量。
+doc: • 失落/难过：当事情不如预期、被拒绝或思念时出现。
+doc: • 紧张/焦虑：面对陌生环境或突发事件时的自然反应。
+doc: 情绪其实有重要功能，它帮助我们适应环境、激发行动动力、组织思维应对压力，并传递内心真正的需求。
+doc: 学会觉察并接纳每一种情绪，是与自己更好相处的开始。
+
+@showUI GameFinish
+@bgm Gwin loop:false
+@set StoryName="情绪博物馆"
+@set OneStoryScore=Q1+Q2+Q3+Q4+Q5
+@set OneStoryScore=OneStoryScore*60
+@stop

@@ -1,0 +1,315 @@
+; 设置默认对话框
+@printer wp
+
+; 调用标题画面
+@showUI S10Title
+@wait 1
+@bgm S10T loop:false
+@wait 3
+@back day id:canteen
+@hideUI S10Title
+
+; 1-1
+今天大刘约老王出来喝闷酒。
+大刘正坐在餐厅小店的桌子上，一盘花生米，两个小菜，几个啤酒瓶随意放着。
+@char liu.sad avatar:liu pos:30,0,49.9
+liu: 老王，来，陪我走一个！
+@char wang.worry avatar:wang pos:70,0,49.9
+wang: 大刘，慢点儿，什么事情让你在这里借酒浇愁啊？
+liu: 真是晦气，跟这天气一样，打麻将也输了，球队也输了，郁闷啊……
+wang: 你这样不行，你都快喝醉了，我还是叫建国过来吧，万一我也醉了，就没人管我们了！
+@char wang.call avatar:wang pos:70,0,49.9
+@char liu.cheer pos:30,0,49.9
+liu: 好！把建国叫来，一起喝！不醉不归
+
+; 转场UI
+@showUI LoadingUI
+@hideAll remove:true
+@back night id:canteen
+@wait 1
+@hideUI LoadingUI
+
+; 1-2
+@char wang.cheer pos:50,0,49.9
+@char liu.cheer pos:20,0,49.8 pose:ns
+@char jian.call avatar:jian pos:120,0,0
+@animate jian posX:120,80 time:0,0.5
+建国急匆匆的赶来了，正好看见大刘和老王碰杯。
+@char jian.shocked pos:80,0,49.8
+liu: 老王，你不够意思，继续喝啊！建国，你也喝点儿！不醉不归！
+jian: 什么情况？大刘都喝醉了！
+wang: 不醉不归！建国，你也喝点儿！
+liu: 来！你们随意，我干了！
+@char jian.angry pos:80,0,49.8
+jian: 停！老王，大刘！服药不能喝酒，你们不知道吗？
+liu: 知道啊！不能喝酒，不能喝茶，不能喝咖啡，还不能喝快乐肥宅水！
+jian: 知道你们还喝这么多？
+@char wang.laugh pos:50,0,49.9
+wang: 唉！快乐肥宅水就是好喝啊！酒也好喝！咖啡太苦了！
+@char liu.sad
+liu: 喜欢的球队输了，麻将也输了，真是糟糕透顶了！
+jian: 差不多了，你们俩不要再喝了!
+@char wang.worry pos:50,0,49.9
+建国生气地把酒拿走了！
+@animate jian posX:80,120 time:0,1
+@hide jian
+@char liu.angry
+liu: 吃药就能当借口？建国太不像话了
+
+; 转场UI
+@showUI LoadingUI
+@hideAll remove:true
+@back night id:canteen
+@wait 1
+@hideUI LoadingUI
+
+; 1-3
+@sfx phone
+这时候大刘的手机响了，提示服药时间到了，大刘醉醺醺地拿出药盒，准备服药。
+@char liu.medicine pos:20,0,49.8 pose:ns
+liu: 建国，帮我倒杯水，我吃药的时间到了!
+@char jian.angry pos:80,0,49.8
+jian: 这个你倒是清醒了！
+@char wang.smile pos:50,0,49.8
+wang: 这多麻烦啊，直接把药丢在嘴里，再喝口酒不就行了！
+@char jian.shocked pos:80,0,49.8
+jian: 当然不行！这个会影响药物效果的。
+@char wang.laugh pos:50,0,49.8
+wang: 哦！我以前还就着快乐肥宅水一起喝，什么可乐雪碧啊，刚好掩盖药片的苦。
+
+; 选择1
+建国认为老王做的对吗？
+@choice 不对！最好温水送服药物 set:Q1=1
+@choice 对！药吃下去就好了 goto:.1Wrong set:Q1=0
+@choice 不知道… goto:.1Wrong set:Q1=0
+@stop
+# 1Finish
+
+@char jian.serious pos:80,0,49.8
+jian: 你现在这样也不行！喝了这么多酒，不能再吃药了！
+@char wang.nervous pos:50,0,49.8
+wang: 那也不能不吃药吧，刘医生说不能少吃、漏吃的！
+@char liu.remind pos:20,0,49.8
+liu: 的确是不行！那我设置一下时间，4个小时后再提醒我吃药！
+@char jian.enthusiastic pos:80,0,49.8
+jian: 这还差不多，有句话叫，吃药喝酒，马上送走！所以得让酒精在体内消化一段时间，4个小时也差不多了。
+@char wang.confused pos:50,0,49.8
+wang: 哦，那这样的话，我现在晚上没吃药，我等会儿回家可以再补，是不是啊，建国!
+jian: 不错！老王有进步啊！两顿药之间也要间隔至少4个小时。
+@char liu.smile pos:20,0,49.8
+liu: 好了，老王，走了，各回各家，各找各妈！
+@char jian.remind pos:80,0,49.8
+jian: 老王，下次出门记得带好药，也设置好手机提醒哦!
+@char jian.medicine pos:80,0,49.8
+说完，建国就拿出药盒里的药，往嘴里一扔，端起刚才凉好的温开水，一咕噜。
+动作要快，姿势要帅！药吃好了……
+@spawn ShakeCharacter params:liu wait:false
+
+; 转场UI
+@showUI LoadingUI
+@hideAll remove:true
+@back taxi id:street
+@wait 1
+@hideUI LoadingUI
+
+; 2-1
+; 地点：出租车(少图)
+老王和建国好不容易扶着喝得东倒西歪的大刘上了出租车。
+jian: 师傅，麻烦你，我们到宛平小镇。
+司机：车上有垃圾袋，别吐在车上！
+liu: 喂！说什么话！我大刘千杯不醉！万杯不倒！
+jian: 好的，师傅！我们会注意的！
+滴滴……
+@shake street time:0.5
+司机：三位，马上就要到了，怎么付钱？
+liu: 怎么？！又不是不给钱！催什么催？！二维码拿来吧你！
+@shake street time:0.2 wait:false
+司机：你这人怎么说话呢！
+
+; 选择2
+大刘和司机吵起来了，这时建国会怎么做呢？
+@choice 是大刘错了，请司机原谅 set:Q2=1
+@choice 默不作声 goto:.2Wrong set:Q2=0
+@choice 说司机错了，跟他争辩 goto:.2Wrong set:Q2=0
+@stop
+# 2Finish
+
+建国和老王连连向司机道歉，在获得司机的谅解后，把大刘送回了家。
+
+; 转场UI
+@showUI LoadingUI
+@hideAll remove:true
+@back door id:liuHome
+@wait 1
+@hideUI LoadingUI
+
+; 2-2
+次日，大刘酒醒了，但身上还是散发出一股浓烈的刺鼻的味道。
+@char liu.smelly pos:20,0,49.8 pose:ns
+@char jian.smile pos:80,0,49.8
+@char wang.smile pos:50,0,49.8
+liu: 什么味儿，这么酸臭
+wang: 你自己能闻到自己的味道？
+liu: 哎我真是醉了！下次真不能再喝酒了！老王，下次要是叫你喝酒，你就拦着我，听见没？
+@char jian.worry pos:80,0,49.8
+jian: 大刘，你昨天喝了那么多酒，身体有没有什么不舒服的？
+@char liu.pain pos:20,0,49.8 pose:ns
+liu: 好像有点头痛，爬不起来，有点喘。是不是因为喝酒吃药的原因？
+@char wang.nervous pos:50,0,49.8
+wang: 我也有点没有胃口。
+
+; 选择3
+建国会怎么做呢？
+@choice 都是喝酒吃药惹的祸！ set:Q3=1
+@choice 我也不知道是什么原因 goto:.3Wrong set:Q3=0
+@choice 跟酒没关系！ goto:.3Wrong set:Q3=0
+@stop
+# 3Finish
+
+wang: 大刘，你怎么知道的这么多？
+@char liu.smile pos:20,0,49.8 pose:ns
+liu: 当然是向刘医生咨询的，门诊的时候想到就多问一句，然后慢慢记下来，自己再找找资料什么的，学习学习。
+wang: 大刘，你可真得吸取教训！对了，昨天喝酒的时候，我发现你用手机设置了吃药时间提醒，你除了设置手机提醒，还有什么吃药好方法啊？
+liu: 这个呀，很多都是我跟建国一起想的。
+
+@char jian.remind pos:80,0,49.8
+建国会怎么做呢？
+@choice 不耐烦地随便说几句 goto:.4Wrong set:Q4=0
+@choice 不说话 goto:.4Wrong set:Q4=0
+@choice 详细地和老王介绍服药温馨提示卡 set:Q4=1
+@stop
+# 4Finish
+
+@char wang.confused pos:50,0,49.8
+wang: 我也可以自己做吗？
+liu: 当然，简单又实用，再也不会忘记服药啦！但是，每个人服药的种类、时间和剂量都不一样，提示卡也就因人而异了，一些细节还需要咨询一下医生！
+wang: 具体的服药细节还是要问医生？我以为都一样呢。
+@char jian.enthusiastic pos:80,0,49.8
+jian: 肯定要问的，每个人的情况不一样，病情也不一样，可能服药的剂量和频率是不一样的。
+@char liu.encouraging pos:20,0,49.8 pose:ns
+liu: 你看，我们三个人的都不一样吧。
+@char wang.helpless pos:52,0,49.8
+@char liu.standard pos:20,0,49.8 pose:ns
+wang: 哦，这个药名（别名），是什么意思？
+jian: 药是药厂生产的，同一种药，每个厂家会取一个新的名字，成为新的商品，就叫别名。比如，你吃的奥氮平，有叫欧兰宁的、有叫奥夫平的，有叫安佑泽的，还有叫再普乐的。
+@char wang.confident pos:52,0,49.8
+wang: 原来如此啊。那这个吃药的时间，就是指早上吃，中午吃还是晚上吃的意思吧。
+@char jian.smile pos:80,0,49.8
+jian: 是的，准确的说，是早餐、中餐、晚餐，餐前还是餐后吃，还有睡前吃。
+wang: 我以前没注意这些呢。那吃药的频率与剂量，我应该知道的，是不是一天吃几次，一次几片？
+jian: 是的是的。还要注意药物的禁忌与不良反应，需要避免与哪些药物或食物同服，药物常见副反应的症状表现和处理方式，以及怎么再次联系医生等等，上面都写清楚了。
+@char wang.encouraging pos:52,0,49.8
+wang: 你们俩真厉害，怪不得你们恢复得比我好多了。
+wang: 真是学到了，可是我记得住这么多吗？
+@char wang.confused pos:52,0,49.8
+@sfx phone
+这时，大刘的手机闹钟响了，是服药提醒。
+@char liu.remind pos:20,0,49.8 pose:ns
+liu: 老王，你看，有手机提醒啊，我该吃药了
+
+; 转场UI
+@showUI LoadingUI
+@hideAll remove:true
+@back living2 id:wangHome
+@wait 1
+@hideUI LoadingUI
+
+; 3-1
+太阳透过窗户，洒下一捧阳光，老王满怀期待地坐在桌前准备开始写自己的服药温馨提示卡。
+@char wang.confused pos:50,0,49.8
+wang: 我得准备几张纸，对了，便签也可以，还需要笔……笔找到了！我从哪里开始呢？我的药叫什么名字？哦，我可以看看病历……
+@sfx doorBell
+叮咚，叮咚……门铃响了。
+老王赶紧停下手中的活儿，跑去开门……
+@animate wang posX:50,-20 time:0,1
+@hide wang
+
+@back gateInside id:wangHome
+
+@char wang.surprise pos:-20,0,0
+@animate wang posX:-20,50 time:0,1
+
+
+@char liu.standard pos:20,0,49.8
+@char jian.smile pos:80,0,49.8
+wang: 建国、大刘，你们来得正好，我正在写我的提示卡呢，赶紧过来，帮我看看吧……
+@char liu.smile pos:20,0,49.8
+@char jian.encouraging pos:80,0,49.8
+jian: 好，我们一起参考！建立老王的服药温馨提示卡。
+@char wang.writing pos:50,0,49.8
+@char jian.smile pos:80,0,49.8
+@back living2 id:wangHome
+在建国和大刘的帮助下，老王一点点地梳理了自己药物，逐步完善了自己的服药温馨提示卡。
+忽然，建国听到了呼噜声。
+@char liu.sleepy pos:20,0,49.8
+
+liu: 呼呼呼……
+
+; 选择5
+大刘睡着了，建国知道他睡着的原因吗？
+@char jian.confused pos:80,0,49.8
+@choice 是药物引起的嗜睡 set:Q5=1
+@choice 他就是爱睡觉吧 goto:.5Wrong set:Q5=0
+@choice 不清楚 goto:.5Wrong set:Q5=0
+@stop
+# 5Finish
+
+; 迷迷糊糊
+@char liu.shocked pos:20,0,49.8
+liu: 啊？啊？我睡着了？
+@char jian.enthusiastic pos:80,0,49.8
+jian: 还睡呐，我们都结束了。
+; 很懊恼
+@char liu.tired pos:20,0,49.8
+liu: 什么？我以前老说老王犯迷糊，现在我也犯迷糊了，都是酒惹的祸！
+@char wang.confident pos:50,0,49.8
+wang: 谢谢你们！我终于完成了自己的服药温馨提示卡了！我不想再迷糊了！
+@char jian.remind pos:80,0,49.8
+jian: 老王，还有手机提醒设置呢，别忘了哦？
+@char liu.remind pos:20,0,49.8
+liu: 老王，你有便携药盒吗？
+@char wang.smile pos:50,0,49.8
+wang: 知道了，我这就去准备。
+
+@printer doc
+@char doc avatar:doc visible:false
+doc: 蓝医生小贴士
+doc: 如何安全正确的服药是长期服用抗精神病药物的精神分裂症患者需要重点关注的问题，每年因为吃药出问题的患者不在少数。精神疾病患者由于自身病情的特殊性，很容易出现服药方法不正确、吃错药、过量服药等问题。那么如何安全吃药呢？以下方法可以帮助你：
+doc: （1）吃药前，服药细节要问医生。
+doc: （2）建立服药温馨提示卡：药名（别名），吃药时间（早、中、晚？餐前、餐后？），吃药频率与剂量（一天几次，一次几片，吃多久？），药物禁忌与不良反应（避免与哪些药物或食物同服？常见副反应的症状表现及处理？怎么再次联系医生等）
+doc: （3）安全用药7原则：避免多吃、漏吃、少吃药（使用便携分装药盒）；不生吞；温水送服；不喝酒；不抽烟；不随意加用其他药物；妊娠期间用药更谨慎。
+doc: （4）家人及朋友监督与提醒。
+doc: （5）合理剂量、合理疗程、单一用药、慎重换药、定期检查、不可随意增药或减药。
+doc: 需要注意的是，以上方法应该与医生的指导和建议相结合，不能自行停药或调整药量。精神分裂症患者的药物治疗需要长期进行，应该在医生的指导下逐步调整。
+
+; 所有内容结束后调用，打开积分面板
+
+@showUI GameFinish
+
+; 播放胜利音乐
+@bgm Gwin loop:false
+
+@set StoryName="老王DIY服药温馨提示卡"
+@set OneStoryScore=Q1+Q2+Q3+Q4+Q5
+@set OneStoryScore=OneStoryScore*60
+@stop
+
+# 1Wrong
+最好用温水服药，不然可能影响药物效果哦！
+@goto .1Finish
+
+# 2Wrong
+大刘喝醉了，这行为太危险了，快帮他和司机解释一下吧！
+@goto .2Finish
+
+# 3Wrong
+酒精与抗精神病药物、安定类药物同用，可能会加重药物对中枢神经系统的抑制作用，如引起或加重镇静和嗜睡，甚至呼吸抑制，危及生命。
+@goto .3Finish
+
+# 4Wrong
+老王在虚心求教，快把你的好办法教给他吧！
+@goto .4Finish
+
+# 5Wrong
+酒精与抗精神病药物，引起了嗜睡。
+@goto .5Finish

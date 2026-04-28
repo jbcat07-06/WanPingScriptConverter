@@ -1,0 +1,311 @@
+@printer wp
+@showUI S07Title
+@wait 1
+@bgm S07T loop:false
+@wait 3
+@back classroom id:yangguang
+@hideUI S07Title
+
+
+又是一个明媚的上午，清风拂过阳光心园院子里蓓蕾初绽的蔷薇，飘来淡淡幽香。
+今天的插花活动如期进行着，大家享受着花花草草为身心带来的抚慰...
+
+
+@char yue.concerned avatar:yue pos:30,0,49.9
+@char lan.standard avatar:lan pos:70,0,45.9
+yue: 诶，兰姐，玉梅最喜欢插花，怎么今天招呼都不打就没来呢？
+@char lan.confused avatar:lan pos:70,0,45.9
+lan: 怪了，她以前可从不缺勤，这个月连着两次没来了，不会出啥事吧？
+
+
+; 选择1
+悦姐会怎么说？
+; 选项A
+@choice 不说话 goto:.1Wrong set:Q1=1
+; 选项B
+@choice 玉梅可能有别的安排，不用在意 goto:.1Wrong set:Q1=0
+; 选项C
+@choice 我们去关心一下玉梅，她可能需要帮助 set:Q1=1
+@stop
+; 选择题结束标志
+# 1Finish
+
+@char yue.smile avatar:yue pos:30,0,49.9
+yue: 是啊！一会儿咱们看看她去
+@char lan.standard avatar:lan pos:70,0,45.9
+lan: 不然我们先打个电话，看她在家吗？
+yue: 对对，等下把花插好我就去打，别扑个空
+
+
+; 转场UI
+@showUI LoadingUI
+@hideAll remove:true
+; 加载新场景的背景
+@back flower id:yangguang
+@wait 1
+@hideUI LoadingUI
+
+过了一会，悦姐和兰姐都完成了自己的插花作品
+
+@char yue.smile pos:55,0,49.9
+@char lan.standard pos:80,0,45.9
+
+yue: 今天的花真漂亮，等下带给玉梅，她一定很开心。
+lan: 我也觉得，等等我先给她打个电话。
+
+@char lan.call pos:80,0,45.9
+嘟…嘟…嘟…
+@char yumei.call avatar:yumei pos:25,20,45.9
+lan: 玉梅你在家吗？
+
+yumei: 是兰姐啊，怎么了？
+lan: 你今天怎么又没来插花，今天花材可好了。
+yumei: 这段时间身体很不舒服，心情也不太好，都没兴趣出去了。
+@char lan.callworry pos:80,0,45.9
+@char yue.worry pos:55,0,49.9
+lan: 原来是不舒服啊，我就说你最喜欢插花了，怎么可能不来嘛
+lan: 我和悦姐刚结束，正想去看看你，还带了很美的鲜花哦。
+yumei: 好呀，那我等你们。
+
+; 转场UI
+@showUI LoadingUI
+@hideAll remove:true
+; 加载新场景的背景
+@back door id:yumeiHome
+@wait 1
+@hideUI LoadingUI
+
+@char yue.flower pos:55,0,49.9
+@char lan.flower pos:75,0,45.9
+悦姐和兰姐很快就到了玉梅家，玉梅一开门，就看到捧着鲜花的悦姐和兰姐。
+@char yumei.encouraging pos:20,0,45.9
+yumei: 花好漂亮呀，悦姐、兰姐快进来坐。
+
+; 转场UI
+@showUI LoadingUI
+@hideAll remove:true
+; 加载新场景的背景
+@back livingroom id:yumeiHome
+@wait 1
+@hideUI LoadingUI
+
+@char yue.standard pos:55,0,49.9
+@char lan.standard pos:75,0,45.9
+@char yumei.smile pos:30,0,45.9
+
+悦姐和兰姐被邀请坐在客厅的沙发上。
+@char lan.concerned pos:75,0,45.9
+lan: 玉梅，你哪里不舒服啊？
+@char yue.worry pos:52,0,49.9
+@char yumei.sad
+yumei: 别提了，前段时间换了药，感觉这药很伤身体
+yumei: 换药后已经两个月没来月经了，喝了一个月中药也没用，状态越来越差，每天就想睡觉
+yumei: 也没法按时给孩子做饭、辅导功课了，哎，真怕耽误孩子的学习和生活啊
+yumei: 我这心里啊，一天比一天着急，真不想吃这药了，停了可能还好过点。
+@char lan.worry pos:75,0,45.9
+
+; 选择2
+悦姐会对玉梅说什么？
+; 选项A
+@choice 不说话 goto:.2Wrong set:Q2=1
+; 选项B
+@choice 这药还是别吃了 goto:.2Wrong set:Q2=0
+; 选项C
+@choice 不能擅自停药，还是去问问医生吧 set:Q2=1
+@stop
+; 选择题结束标志
+# 2Finish
+
+@char lan.angry
+lan: 这可不行！停药会复发的，到时候又要住院，家里人还得忙着照顾你，这不是更耽误孩子的学习和生活嘛。
+lan: 你这可能是吃药的不良反应，不然我们去精卫中心问问医生吧，他们肯定有办法的。
+@char yue.shocked pos:55,0,49.9
+@char yumei.nervous pos:30,0,45.9
+yue: 兰姐，你怎么懂这么多？
+@char lan.confident
+lan: 哈哈，社区的李医生总邀请我去参加社区的患者家属护理教育，讲的东西很实用的，这些都是我在那里学的。
+
+; 选择3
+悦姐会怎样看待患者家属护理教育？
+; 选项A
+@choice 没感觉 goto:.3Wrong set:Q3=1
+; 选项B
+@choice 觉得没什么用 goto:.3Wrong set:Q3=0
+; 选项C
+@choice 我也要去参加，这些知识对我有帮助 set:Q3=1
+@stop
+; 选择题结束标志
+# 3Finish
+
+@char yue.smile pos:55,0,49.9
+yue: 下次我们一起去参加，这样遇到问题就知道该怎么办了。
+yue: 现在当务之急，先陪玉梅去咨询一下医生吧。
+
+; 转场UI
+@showUI LoadingUI
+@hideAll remove:true
+; 加载新场景的背景
+@back clinic id:hospital
+@wait 1
+@hideUI LoadingUI
+
+三人很快来到了精卫中心，跟医生说明了情况
+@char drliu.standard avatar:drliu pos:20,0,49.9
+@char yumei.sad pos:50,0,45.9
+@char yue.worry pos:62,0,49.9
+@char lan.worry pos:85,0,45.9
+
+
+drliu: 玉梅，不用着急，这是常见的药物不良反应，可能是泌乳素水平升高导致的
+drliu: 可以测一下血清泌乳素，不过建议上午10点左右空腹检查比较准确
+drliu: 我先把号帮您退了。今天晚上早点睡，明天早上再过来。
+drliu: 如果确实是高泌乳素导致的闭经，我们可以调整治疗方案。
+@char yue.confused pos:65,0,49.9
+yue: 可是刘医生，为什么我也吃同样的药，却没有出现这个不良反应呢？
+drliu: 不良反应因人而异，和个人身体体质也有关系。
+@char yue.standard pos:68,0,49.9
+drliu: 不过还是建议定期监测泌乳素水平，也便于及时调药，避免造成这些困扰。 
+@char yumei.nervous pos:50,0,45.9
+yumei: 那我明天早上再来检查，谢谢刘医生！
+@char lan.concerned pos:85,0,45.9
+lan: 玉梅，我们陪你一起。
+
+; 转场UI
+@showUI LoadingUI
+@hideAll remove:true
+; 加载新场景的背景
+@back clinic id:hospital
+@wait 1
+@hideUI LoadingUI
+
+悦姐和兰姐早上陪玉梅做好了血清泌乳素检查，结果很快出来了
+
+@char drliu.standard pos:80,0,49.9
+@char yumei.nervous pos:55,0,45.9
+@char yue.worry pos:10,0,49.9
+@char lan.worry pos:32,0,45.9
+
+
+drliu: 玉梅，您的泌乳素水平确实太高了，不过不用太担心
+drliu: 这个药停用后泌乳素水平慢慢会降下来，我帮您换个不良反应相对较小的药。
+lan: 刘医生，帮她把新换的药的服用方法写在盒子上吧，别忘记了。
+drliu: 放心，我一定写清楚了。
+@char drliu.remind pos:80,0,49.9
+drliu: 这种情况平时一定要注意规律作息，不要熬夜，不要太过疲劳，这些也会影响泌乳素水平哦。
+
+; 选择4
+对于医生的建议，悦姐会怎么说？
+; 选项A
+@choice 不说话 goto:.4Wrong set:Q4=1
+; 选项B
+@choice 作息规律没用 goto:.4Wrong set:Q4=0
+; 选项C
+@choice 我也要早睡早起，规律作息，这样对我的健康有利 set:Q4=1
+@stop
+; 选择题结束标志
+# 4Finish
+
+@char yue.concerned pos:15,0,49.9
+yue: 听医生的话，好得快，你身体好了，孩子也有人照顾了，你就不用焦虑啦！
+@char yumei.smile pos:55,0,45.9
+yumei: 知道了，以后一定注意，不熬夜，规律作息。谢谢刘医生！
+
+三人离开精卫中心，并约定互相监督，一起养成规律作息的好习惯。
+
+; 转场UI
+@showUI LoadingUI
+@hideAll remove:true
+; 加载新场景的背景
+@back flower id:yangguang
+@wait 1
+@hideUI LoadingUI
+
+两周后，又到了阳光心园插花的日子，悦姐、兰姐、玉梅早早就到场帮忙整理工具。
+
+@char yue.smile pos:50,0,49.9
+@char lan.smile pos:75,0,45.9
+@char yumei.smile pos:25,0,45.9
+
+lan: 玉梅，最近看起来状态不错。
+@char yumei.cheerup pos:22,0,45.9
+yumei: 是的，换药以后感觉很好，月经也恢复正常了，坚持早睡早起后，整个人状态越来越好
+yumei: 洗衣做饭辅导功课都不在话下，孩子吃得白白胖胖，在学校表现也越来越好，我这心情也舒畅了。
+lan: 太好了，我们以后遇到问题还是得及时去找医生寻求帮助，这不就迎刃而解了。
+
+; 选择5
+悦姐会说什么？
+; 选项A
+@choice 不说话 goto:.5Wrong set:Q5=1
+; 选项B
+@choice 自己能解决的就不麻烦医生了 goto:.5Wrong set:Q5=0
+; 选项C
+@choice 向医生寻求帮助对我的治疗是最有效、最安全的 set:Q5=1
+@stop
+; 选择题结束标志
+# 5Finish
+
+@char yumei.smile
+yumei: 这次幸好有你们陪伴我，以后我也要多学习相关知识
+yumei: 一方面，为了自己的身体，身体好了才能更好地照顾孩子
+yumei: 另一方面，也可以像你们这样帮助其他人。
+@char lan.remind pos:75,0,45.9
+lan: 今天社区就有家属护理教育，我们下午一起去听吧！
+yumei: 好呀好呀，活动结束我们就去。
+三人兴高采烈地开始插花，玉梅为兰姐和悦姐各准备了一束，送给两个好友表示内心的感激。
+
+; 医生小贴士
+@printer doc
+@char doc avatar:doc visible:false
+
+doc: 蓝医生小贴士
+doc: 接受抗精神病药物治疗的患者可能出现内分泌改变
+doc: 如泌乳素增高引起的闭经、乳汁分泌或胸部肿胀等症状，是比较常见的药物不良反应。
+doc: 出现这种情况建议做到以下几点：
+doc: （1）及时与医生沟通告知以上症状，进一步检查血清泌乳素水平；
+doc: （2）根据医嘱调整药物剂量或调整治疗方案，切勿擅自停药、换药；
+doc: （3）若继续服用此类药物，还需定期监测血清泌乳素水平；
+doc: （4）如出现乳房胀痛，可以试着穿着更舒适的内衣或使用冰袋缓解疼痛；
+doc: （5）遵守医嘱并定期复诊，以便医师随时了解患者身体状况。
+doc: 治疗过程中出现任何不良反应，都应及时告知医生，并按照医嘱进行治疗和调整，
+doc: 切勿擅自停药换药，避免造成严重后果，不规律服药会导致：
+doc: （1）疾病复发导致再次住院；
+doc: （2）复发会影响大脑功能，每次复发都意味着更严重；
+doc: （3）对药物不敏感，要吃更多药才能控制症状；
+doc: （4）病程延长，增加康复和回归社会的难度；
+doc: （5）增加家庭照料负担；
+
+
+@showUI GameFinish
+
+; 播放胜利音乐
+@bgm Gwin loop:false
+
+@set StoryName="爱插花的玉梅"
+@set OneStoryScore=Q1+Q2+Q3+Q4+Q5
+@set OneStoryScore=OneStoryScore*60
+@stop
+
+# 1Wrong
+; 错误提示
+玉梅可能遇到什么困难了，我们去看看她吧！
+@goto .1Finish
+
+# 2Wrong
+; 错误提示
+自行停药存在疾病复发风险哦，去问问医生吧！
+@goto .2Finish
+
+# 3Wrong
+; 错误提示
+家属护理教育是帮助患者和家属了解疾病和预后知识的重要途径，干货满满！
+@goto .3Finish
+
+# 4Wrong
+; 错误提示
+规律作息有利于身体健康！
+@goto .4Finish
+
+# 5Wrong
+; 错误提示
+有问题要及时向医生求助哦！
+@goto .5Finish

@@ -1,0 +1,183 @@
+; N18 倔强的强哥
+
+@printer wp
+@showUI S18Title
+@wait 1
+@bgm S18T loop:false
+@wait 3
+@back meetingroom id:yangguang
+@hideUI S18Title
+@set Q1=0
+@set Q2=0
+@set Q3=0
+@set Q4=0
+@set Q5=0
+
+; 初始化角色位置
+@char yue pos:20,0,49.80 pose:ns
+@char liu pos:50,0,49.80 pose:ns
+@char qiang pos:80,0,49.80 pose:ns
+@char drjin pos:65,0,49.80 pose:ns
+
+; =========================================================
+; 第一幕：社区康复中心会议室
+; =========================================================
+
+yue.enthusiastic: 明天咱们去凤凰山踏青！呼吸新鲜空气，还能野餐唱歌！
+liu.smile: 强哥！别缩在窗帘后面！到时候我给你留前排座位！
+qiang.panicked: 山上……有虫子吧？万一摔了怎么办……
+drjin.serious: 户外活动能缓解焦虑，你上周幻听加重，也该试试新的方法了。
+
+; 互动问题 1
+@choice "害怕社交场合" set:Q1=1 @stop
+@choice "担心身体受伤" set:Q1=0 goto:.1Wrong
+@choice "厌恶集体活动" set:Q1=0 goto:.1Wrong
+
+# 1Finish
+qiang.resist: 我不去！上次在公园……那群小孩一直盯着我！
+yue.encouraging: 我给你带了降噪耳机，咱们走专属小路，绝对安静！
+liu.enthusiastic: 少废话！我都帮你报好名了，绑也要绑你去！
+
+; =========================================================
+; 第二幕：山脚集合点
+; =========================================================
+@back foothill id:park
+
+; 导游小林 (xiaolin) 首次定义
+@char xiaolin avatar:xiaolin id:xiaolin pos:35,0,49.80
+@char drjin visible:false
+@char liu.enthusiastic pos:50,0,49.80
+@char qiang.concerned pos:80,0,49.80
+
+xiaolin.standard: 咱们分两组！A组走陡坡挑战线，B组走平缓观景线——
+liu.enthusiastic: 强哥跟我走A组！惊险刺激有挑战，爬起来才有意思了！
+qiang.sad: 唉，我突然不想去了……我要回家……
+yue.smile: 别啊强哥，你跟我走B组！轻松自在，路上还能听我唱《风吹麦浪》！
+
+; 互动问题 2
+@choice "强制参与高强度活动" set:Q2=0 goto:.2Wrong
+@choice "提供安全可控的选择" set:Q2=1 @stop
+@choice "放任其独自行动" set:Q2=0 goto:.2Wrong
+
+# 2Finish
+xiaolin.remind: B组全程有树荫，每200米设休息站，随时可以折返。
+qiang.confused: 那……走到第一个亭子就回来？
+yue.smile: 成交！
+
+; =========================================================
+; 第三幕：登山步道（服药依从性）
+; =========================================================
+@back trail id:park
+@char liu visible:false
+@char xiaolin visible:false
+@char drjin pos:50,0,49.80 pose:ns
+
+yue.worry: 强哥，你今早吃药了没有？我的闹铃响了，提醒我吃药呢。
+qiang.angry: 吃个屁！我又没病！你们天天逼我吃这些破药，谁知道是不是毒药！
+yue.serious: 金医生昨天还说你上周幻听加重了，听见邻居骂你，吃药没什么丢人的，这样才有利于我们病情稳定和康复呀！
+qiang.resist: 那是他们真骂了！跟药有啥关系！
+
+; 互动问题 3
+@choice "担心药物副作用" set:Q3=0 goto:.3Wrong
+@choice "不承认患病，抗拒治疗" set:Q3=1 @stop
+@choice "嫌药片太苦" set:Q3=0 goto:.3Wrong
+
+# 3Finish
+drjin.concerned: 强哥，悦姐，发生什么了？怎么好好地就吵起来了？
+yue.worry: 金医生，你快说说他，他又不想吃药了！
+drjin.remind: 强哥，上周你没按时吃药，幻听频率从每周2次涨到6次。药不是“有病”的标签，而是帮助你稳定状态的一个工具。
+qiang.sad: 工具？我看了很多人吃药都吃傻了，我可不想变傻！
+drjin.encouraging: 你看大刘和兰姐，已经吃药五年了，前段时间还去参加社区里举办的马拉松比赛呢！其实我们社区大多数的人都在长期服药——糖尿病、甲亢、关节炎……你的药和他们唯一的不同，只是作用在大脑。大脑病了，和心脏、肝肺病了，没什么高低贵贱。我们还是要按时服药，你要是有什么不舒服随时来找我和刘医生！
+qiang.medicine: 好吧好吧……这样行了吧！
+
+; =========================================================
+; 第四幕：野餐草坪（健康生活习惯）
+; =========================================================
+@back picnic id:park
+@char drjin visible:false
+@char liu pos:50,0,49.80 pose:ns
+@char qiang pos:80,0,49.80 pose:ns
+
+yue.smile: 强哥！你的特供低脂套餐——全麦面包夹鸡胸肉，我还加了酸黄瓜！
+qiang.helpless: 没酱没油炸……喂兔子呢？
+liu.laugh: 矫情！山上能吃口热乎的就不错了！
+
+; 互动问题 4
+@choice "完全禁止他喜欢的食物" set:Q4=0 goto:.4Wrong
+@choice "逐步调整并加入喜欢的健康元素" set:Q4=1 @stop
+@choice "放任他自行选择" set:Q4=0 goto:.4Wrong
+
+# 4Finish
+yue.enthusiastic: 看！这是“开心强哥套餐”！吃完下午爬山才有劲！
+qiang.smile: 幼稚……酸黄瓜还行，比泡面强点。
+yue.standard: 大刘，你也别笑强哥了！你的烟酒戒了没有啊？
+liu.confident: 嘿嘿，我可早就戒了，烟酒可不能是我康复路上的绊脚石！不过话说回来，强哥上午爬山感觉怎么样？要不要下午和我一起挑战一下A路线啊？
+qiang.encouraging: 上午听金医生的话吃了药，身体真的轻松些了那……就走到第一个观景台试试？
+liu.cheer: 这才对嘛！放心，有我带路，绝对保证你的安全！
+yue.smile: 好！下午我们还是走各自的路线，晚上五点我们在山脚处集合一起坐大巴回去！
+
+; =========================================================
+; 第五幕：返程大巴
+; =========================================================
+@back bus id:street
+
+yue.smile: 强哥，你看你在亭子吃三明治的照片拍得多好！
+qiang.standard: 拍得跟旅游广告似的……不过今天这药，感觉好像没之前那么恶心了。
+yue.encouraging: 我就说吃药肯定对我们有好处吧！以后还是得按时服药！
+liu.surprise: 啥？到站了？强哥！我突然我想起了，下午走A组那截悬崖路，你小子居然没腿软！
+
+; 互动问题 5
+@choice "适度运动能够增强心肺功能" set:Q5=0 goto:.5Wrong
+@choice "规律服药能够改善代谢状态" set:Q5=0 goto:.5Wrong
+@choice "A和B均是" set:Q5=1 @stop
+
+# 5Finish
+yue.enthusiastic: 要不我们组建个“户外运动小组”，每周都来一次户外运动怎么样？
+qiang.confident: 嗯……感觉出来运动确实比闷在家里好，大刘体力好，要不下周就当他领队呢？
+liu.cheer: 行啊没问题！下周继续跟我混，保你练出八块腹肌！
+
+@goto .Tips
+
+; =========================================================
+; 错误处理模块
+; =========================================================
+
+# 1Wrong
+drjin: 回避社交是阴性症状典型表现。
+@goto .1Finish
+
+# 2Wrong
+drjin: 逐步暴露疗法也要尊重患者节奏哦。
+@goto .2Finish
+
+# 3Wrong
+drjin: 病耻感和认知偏差是拒绝治疗的主要原因之一。
+@goto .3Finish
+
+# 4Wrong
+drjin: 极端限制易引发抗拒心理，放任可能影响药效吸收，需要同时平衡营养与接受度！
+@goto .4Finish
+
+# 5Wrong
+drjin: 规律有氧运动和按时服药都有利于身体健康！
+@goto .5Finish
+
+; =========================================================
+; 蓝医生小贴士与结算
+; =========================================================
+
+# Tips
+@printer doc
+@char doc avatar:doc visible:false
+doc: 蓝医生小贴士
+doc: 培养健康的生活习惯对于疾病的康复至关重要。规律服药、规律作息、规律运动都可以让我们的状态更好。
+doc: （1）劳逸结合：避免过度疲劳，降低焦虑和抑郁风险。
+doc: （2）充足睡眠：每晚7-9小时睡眠有助于稳定情绪、改善认知功能。
+doc: （3）适度运动：每周3次有氧运动（如快走、登山）能增强心肺功能，缓解药物副作用（如代谢综合征等）。
+
+@showUI GameFinish
+@bgm Gwin loop:false
+@set StoryName="倔强的强哥"
+@set OneStoryScore=Q1+Q2+Q3+Q4+Q5
+@set OneStoryScore=OneStoryScore*60
+@stop

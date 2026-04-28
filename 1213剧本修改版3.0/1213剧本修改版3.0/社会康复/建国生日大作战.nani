@@ -1,0 +1,207 @@
+@printer wp
+@showUI S18Title
+@wait 1
+@bgm S18T loop:false
+@wait 3
+@back xiaoQu id:gymarea
+@hideUI S18Title
+@set Q1=0
+@set Q2=0
+@set Q3=0
+@set Q4=0
+@set Q5=0
+
+; 第一幕：小区相约
+
+@char liu.standard pos:30,0,49.80 pose:ns
+@char wang.standard pos:70,0,49.80 pose:ns
+
+@print "旁白: 大刘碰到正在遛弯的老王，大刘想起今天是建国生日，相约老王一起去建国家给他过生日。"
+
+liu.smile: 老王，我们好久没和建国聚聚啦，我记得今天是建国生日，我们去给建国过生日吧！
+
+; Q1: 老王如何回应
+@choice "装作没听到" goto:.1Wrong set:Q1=0
+@choice "建国人不错，我得去" set:Q1=1
+@choice "不去不去，要去你大刘自己去，我就喜欢一个人在家待着" goto:.1Wrong set:Q1=0
+@stop
+
+# 1Finish
+
+liu.smile: 嘿嘿，那我们说定了，我现在就打电话给建国！
+
+@print "旁白: 大刘打电话给建国"
+
+liu.call pos:30,0,49.80
+
+jian.standard: 喂，大刘啊，什么事呀？
+liu.call: 建国，我和老王打算今天给你过生日，你今天有空的话我们中午过去啦。
+
+; 切换场景：家里
+@back ajieHome id:living
+@char liu.call visible:false
+@char wang.standard visible:false
+@char jian.standard pos:30,0,49.80 pose:ns
+@char yumei.smile pos:70,0,49.80 pose:ns
+
+@print "旁白: 大刘给建国打电话，玉梅在旁边听着。建国把电话挂掉后，很开心。"
+
+yumei.smile: 瞧把你开心的，大刘和老王这两人还挺有心，不过你得把家里打扫打扫，现在这样乱糟糟，可见不了人。
+
+; Q2: 建国打扫回应
+@choice "装作没听到" goto:.2Wrong set:Q2=0
+@choice "打扫太累了，就这么滴把" goto:.2Wrong set:Q2=0
+@choice "好的，确实要打扫一下" set:Q2=1
+@stop
+
+# 2Finish
+
+yumei.encouraging: 还真不错，建国你今天干劲十足呀！那我帮你一起打扫吧。
+jian.smile: 老婆你就帮我安排安排做啥菜，等会儿我去买。
+yumei.smile: 好的，包你满意！
+
+; 第二幕：菜市场与厨房
+
+@back market id:delishop
+@char jian.standard pos:30,0,49.80 pose:ns
+@char waiter.standard pos:70,0,49.80 pose:ns
+@char yumei.smile visible:false
+
+@print "旁白: 建国在菜场按照玉梅的要求，买了很多菜，正准备去结账"
+
+waiter.standard: 你好，一共是175.8元。
+jian.worry: 这么贵啊。
+
+; Q3: 价格谈判
+@choice "算了不买了" goto:.3Wrong set:Q3=0
+@choice "算了，就买把" goto:.3Wrong set:Q3=0
+@choice "我就先和他还个价，抹个零头应该问题不大。" set:Q3=1
+@stop
+
+# 3Finish
+
+jian.standard: 这个菜涨价涨得这么夸张啊，我都是老顾客了，就住这附近，给我便宜点吧，要不就凑个吉利数字，168，一路发，怎么样？
+waiter.smile: 您还真的挺会砍价，那行，借你吉言，就168元。
+jian.happy: 嘿嘿，回家玉梅肯定要夸我啦。
+
+; 切换场景：家里厨房
+@back ajieHome id:dining
+@char waiter.smile visible:false
+@char jian.enthusiastic pos:30,0,49.80 pose:ns
+@char yumei.extra_smile pos:70,0,49.80 pose:ns
+
+@print "旁白: 家里的厨房是玉梅的小天地， 她把这里整理得非常干净整洁。建国买好菜，系上围裙就要进来给玉梅打下手。"
+
+jian.enthusiastic: 玉梅，你猜猜看，我这么多菜买多少钱。
+yumei.extra_smile: 嘿嘿，这难不倒我，我看要快200了吧。
+jian.enthusiastic: 原价175.8，我砍了价，168，一路发。摊主也同意啦。
+yumei.laugh: 没想到我的砍价绝技也被你学了去。那你快出去吧，别给我添乱了。
+
+; Q4: 参与做饭的意愿
+@choice "嗯，听老婆的准没错" goto:.4Wrong set:Q4=0
+@choice "她什么意思，我怎么会添乱" goto:.4Wrong set:Q4=0
+@choice "她是关心我怕我累着，但是我还是想参与下做饭，也让朋友们尝尝我做的饭。" set:Q4=1
+@stop
+
+# 4Finish
+
+jian.encouraging: 难得他们费心帮我过生日，我来给你打个下手，我再做个红烧鸡翅，让他们俩都来尝尝我的好手艺。
+yumei.smile: 没想到，你还真用心啦。
+
+; 切换场景：小区公园
+@back xiaoQu id:park1
+@char jian.enthusiastic visible:false
+@char yumei.smile visible:false
+@char liu.standard pos:30,0,49.80 pose:ns
+@char wang.standard pos:70,0,49.80 pose:ns
+
+@print "旁白: 小区内，公园里，几个老大爷在下棋，老王看的入神。大刘约老王在建国家楼下碰头，等了好久老王都没到，大刘打老王电话。"
+
+liu.call: 老王，你人呢，去哪啦，怎么还没来啊。
+wang.confused: 哎呀呀，这，这，我忘了这茬事儿了，我还在公园看下棋呢。
+liu.angry: 你呀你，太不靠谱啦，你这样到底还去不去。
+
+; Q5: 对约定的承诺
+@choice "去，答应的事情就要做到" set:Q5=1
+@choice "算了，不去，还是看棋更重要" goto:.5Wrong set:Q5=0
+@choice "烦死了，挂电话。" goto:.5Wrong set:Q5=0
+@stop
+
+# 5Finish
+
+liu.encouraging: 好吧，那你既然答应来，就要快点来，我带好了蛋糕，你就直接来吧。
+wang.nervous: 哎，这多不好意思，我到时候路上买束鲜花，你等等我，我马上到。
+liu.happy: 没想到你还挺浪漫的，那你路上注意安全。
+
+; 第三幕：生日会
+
+@back ajieHome id:living
+@char liu.happy visible:false
+@char wang.nervous visible:false
+@char jian.standard pos:30,0,49.80 pose:ns
+@char yumei.concerned pos:70,0,49.80 pose:ns
+
+@print "旁白: 玉梅看着正在打下手的建国，感觉他胡子有点长"
+
+yumei.concerned: 建国，你看脸上胡子也长了，怎么见人哦，赶紧去剃下，顺便洗洗脸。
+jian.thumb: 好的，老婆，还好你提醒了我，我赶紧剃一下，这样就可以帅帅地过生日。
+yumei.smile: 嗯嗯，这才是我帅帅的老公嘛。
+
+@print "旁白: 建国家客厅被建国打扫得干净整洁，客厅里摆上老王买的花，整个客厅更加温馨。大刘在说老王因为看下棋，忘记了约定的事情，大伙儿都在笑话老王"
+
+@char yumei.smile visible:false
+@char liu.laugh pos:20,0,49.80 pose:ns
+@char wang.helpless pos:50,0,49.80 pose:ns
+@char jian.encouraging pos:80,0,49.80 pose:ns
+
+wang.helpless: 你们别笑话我了，那两个老大爷下棋下得可好了，我就看入神了嘛。
+liu.serious: 你呀，每次都是这样，老忘事，糊涂虫呗。
+jian.encouraging: 哎，大刘，老王这个记性不好就设一个闹钟就好了嘛，糊涂虫什么的就太夸张啦。
+wang.smile: 就是就是，我设闹钟就好啦。
+
+@print "旁白: 人都到齐了，大刘和老王为建国过了一个圆满难忘的生日。"
+
+; --- 错误反馈区 (Wrong Feedback) ---
+
+# 1Wrong
+@print "最好加强社会交往，有利于康复"
+@goto .1Finish
+
+# 2Wrong
+@print "打扫卫生一方面有利于建立健康地生活环境，一方面也有利于康复。"
+@goto .2Finish
+
+# 3Wrong
+@print "买菜还还价格是买菜的必备技能，不管成功与否，都可以尝试一下。"
+@goto .3Finish
+
+# 4Wrong
+@print "主动参与厨房家务，有利于康复，也有利于保持良好的家庭关系。"
+@goto .4Finish
+
+# 5Wrong
+@print "已经约定好的事情需要尽力完成，有利于建立良好的社交关系"
+@goto .5Finish
+
+; --- 蓝医生小贴士 (Doctor Tips) ---
+@printer doc
+@char liu.laugh visible:false
+@char wang.smile visible:false
+@char jian.encouraging visible:false
+@char doc avatar:doc visible:false
+
+doc: 蓝医生小贴士
+doc: 掌握基本生活技能对精神障碍患者康复具有关键作用。这些技能训练通过结构化指导和渐进式实践，能够有效提升患者的自我效能感与社会适应能力，为其最终回归社会奠定基础。
+doc:
+doc: 具体建议做到以下几点：
+doc: 1. 个人卫生管理可重建生活秩序感，降低因仪表问题产生的病耻感；
+doc: 2. 烹饪与购物训练通过预算管理、食材选择等任务，可改善执行功能并增强独立生活信心；
+doc: 3. 内务整理则能强化责任意识，帮助患者重新获得对生活环境的掌控力。
+
+; --- 积分结算与结束 (Score Calculation) ---
+@showUI GameFinish
+@bgm Gwin loop:false
+@set StoryName="建国生日大作战"
+@set OneStoryScore=Q1+Q2+Q3+Q4+Q5
+@set OneStoryScore=OneStoryScore*60
+@stop

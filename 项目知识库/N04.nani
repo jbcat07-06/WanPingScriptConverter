@@ -1,0 +1,271 @@
+; 设置默认对话框
+@printer wp
+
+; 修改为标题画面UI名字
+@showUI S04Title
+@wait 1
+@bgm S04T loop:false
+@wait 3
+; 修改为第一个场景，场景名.文件夹
+@back bedroom id:qinHome
+; 修改为标题画面UI名字
+@hideUI S04Title
+
+
+“叮铃铃……叮铃铃……”
+早上6点，琴姐定好的闹钟响了。今天是她减肥的第一天。
+@char qin.panicked avatar:qin pos:60,0,49.80
+起床之后，琴姐瞬间感觉头晕目眩，她吓坏了。
+qin: 天呐！我这是怎么了，我得赶紧问问刘医生！
+
+
+琴姐拨打了刘医生的电话
+@char qin.call avatar:qin pos:70,0,49.80
+@char drliu.call avatar:drliu pos:30,0,49.80
+qin: 喂，刘医生你好，我是琴姐。
+
+drliu: 你好你好，有什么事吗？
+qin: 我刚刚起床，突然觉得天旋地转，不知道咋回事，有点害怕。
+@char drliu.call 
+drliu: 你早上起床是不是起得有点猛啊？
+qin: 哦…是有点，我想赶紧起来，不然又要睡过去。
+drliu: 你最近都有按时吃药吗？
+qin: 有的有的，我一顿不落的。
+drliu: 哦，那你这很有可能是长期服药引起的体位性低血压。
+@char qin.smile
+qin: 哦…我想起来我以前有时候蹲着站起来也会晕一下的。
+@char qin.call avatar:qin pos:70,0,49.80
+drliu: 是的，这是由于体位的改变，如从平卧位突然转为直立发生的脑供血不足引起的低血压。
+drliu: 不用担心，以后起床的时候记得慢慢来。
+qin: 哦，那就好，谢谢刘医生，再见。
+
+老王会对琴姐说什么？
+; 选项A
+@choice 你真是大惊小怪 goto:.1Wrong set:Q1=0
+; 选项B
+@choice 还好咨询了医生，以后可要注意了 set:Q1=1
+; 选项C
+@choice 不说话… goto:.1Wrong set:Q1=0
+
+@stop
+; 选择题结束标志
+# 1Finish
+
+; 转场UI
+@showUI LoadingUI
+@hideAll remove:true
+; 加载新场景的背景
+@back lawn2 id:park
+@wait 1
+@hideUI LoadingUI
+
+
+; 地点：小区空地
+@char qin.standard pos:50,0,49.80
+休息了一会儿琴姐感到并无大碍，于是想去楼下跳会儿绳继续自己的减肥计划
+@hide qin
+@char qinAnimation.tirednoloop avatar:qin
+琴姐开始跳绳，但是跳了没一会就感觉累的不行。
+@hide qinAnimation
+@char qin.helpless
+
+@char wang.encouraging avatar:wang pos:30,0,49.80
+老王会说什么呢？
+; 选项A
+@choice 继续坚持坚持 set:Q2=1
+; 选项B
+@choice 走吧，咱回家算了 goto:.2Wrong set:Q2=0
+@stop
+; 选择题结束标志
+# 2Finish
+
+
+; 序号：【2-2】
+; 地点：家中（客厅）
+; 转场UI
+@showUI LoadingUI
+@hideAll remove:true
+; 隐藏之前的公园背景
+; @hide park
+; 加载新场景的背景
+@back livingroom id:qinHome
+@wait 1
+@hideUI LoadingUI
+
+
+正坐在沙发上看电视的琴姐突然感觉心脏砰砰跳，跳得很厉害，仿佛就要从喉咙口跳出来，她害怕极了。
+@char qin.panicked pos:65,0,49.80
+@char wang.shocked pos:30,0,49.80
+qin: 老王，我心跳好快。
+@char wang.confused
+wang: 啊，怎么这么突然，你刚刚喝我的浓茶了吗？
+qin: 喝了点，该不会是我今天跳绳的缘故吧？
+@char wang.confused
+wang: 你才跳了多大一会，而且都过了这么久了，应该就是喝浓茶的缘故。
+qin: 我还是问下刘医生吧。
+
+老王会认为这是什么原因呢？
+; 选项A
+@choice 吃饭太快了 goto:.3Wrong set:Q3=0
+; 选项B
+@choice 跳绳太累了 goto:.3Wrong set:Q3=0
+; 选项C
+@choice 药物不良反应 set:Q3=1
+
+@stop
+; 选择题结束标志
+# 3Finish
+
+; 序号：【2-3】
+; 地点：家中（客厅）
+; 转场UI
+@showUI LoadingUI
+@hideAll remove:true
+; 加载新场景的背景
+@back livingroom id:qinHome
+@wait 1
+@hideUI LoadingUI
+
+@char qin.call pos:70,0,49.80
+琴姐拨通刘医生的电话。
+@char drliu.call pos:30,0,49.80
+qin: 喂，刘医生您好，我是琴姐。
+@char drliu.call
+drliu: 啊…琴姐你好，怎么啦？
+qin: 我吃了晚饭坐在沙发上看电视，突然就感觉心脏跳得好快
+qin: 好像就要跳出来了，会不会是我今天跳绳的缘故？
+drliu: 这情况以前出现过吗？
+qin: 好像也有过，但很快就好了
+qin: 但是今天出现了好几次，我不放心。
+@char drliu.remind
+drliu: 琴姐，先不用担心
+drliu: 可能是你今天比较累，导致心律不齐的缘故
+drliu: 主要和长期服用精神药物有关系
+@char drliu.call
+drliu: 心跳加速和你早上起床头晕，都属于心血管不良反应
+drliu: 有时候喝咖啡和浓茶也会这样
+drliu: 因为你也有很长时间没有剧烈运动了
+@char drliu.remind
+drliu: 建议你可以从一些散步、快走等强度比较小的运动开始
+drliu: 在运动之前最好先做做热身活动，把身体活动开
+drliu: 慢慢来，不要着急
+drliu: 如果频繁的出现，还是得去综合性医院就诊哦。
+@char qin.smile
+qin: 好的，谢谢刘医生，再见。
+; 隐藏单个角色
+@hide drliu
+琴姐挂断了电话
+qin: 还好还好，不是运动的问题，只要强度合理就行。
+@char wang.enthusiastic pos:30,0,49.80
+wang: 是啊主要是时间和运动项目选择，你看你喜欢啥项目
+
+; 选项A
+@choice 快走 set:Q4=1
+; 选项B
+@choice 跑步 set:Q4=0
+; 选项C
+@choice 散步 set:Q4=1
+; 选项D
+@choice 游泳 set:Q4=0
+; 选项E
+@choice 打球 set:Q4=0
+@stop
+
+
+
+; 序号：【3-1】
+; 地点：公园（游步道）
+; 转场UI
+@showUI LoadingUI
+@hideAll remove:true
+; 加载新场景的背景
+@back night2 id:park
+@wait 1
+@hideUI LoadingUI
+
+
+
+@char yue.smile avatar:yue pos:30,0,49.80
+@char qin.smile pos:55,0,49.80
+@char wang.smile pos:80,0,49.80
+次日晚上，琴姐和老王吃完晚饭后在公园散步时恰巧碰到了悦姐。
+yue: 琴姐、老王，好久不见呀！
+qin: 是啊悦姐，好久不见。
+yue: 琴姐，你今天怎么出来散步啦？我以前这时间都没看到过你。
+@char qin.worry
+qin: 悦姐，我这身体越来越胖了，我得减肥了。
+@char yue.enthusiastic
+yue: 你不胖呀，减不减肥的，主要是让身体健康。
+@char qin.smile
+qin: 你说的是，我早就应该跟你学习，吃了晚饭就出来走走。
+yue: 我早上有空也会来的，晚上肯定是要来走走的。
+
+这时老王会怎么做呢？
+; 选项A
+@choice 提议一起锻炼 set:Q5=1
+; 选项B
+@choice 默不作声 goto:.5Wrong set:Q5=0
+; 选项C
+@choice 看着挺健康的，不需要锻炼 goto:.5Wrong set:Q5=0
+
+@stop
+; 选择题结束标志
+# 5Finish
+
+@char wang.encouraging
+qin: 行啊，那我早上能起来的话也来走走。
+qin: 出来呼吸呼吸新鲜空气，和朋友们一起就更有动力了！
+@char yue.smile
+yue: 那就一言为定！走吧咱们边走边聊。
+
+
+; 医生小贴士
+@printer doc
+@char doc avatar:doc visible:false
+; 修改具体内容即可
+doc: 蓝医生小贴士
+doc: 抗精神病药物的心血管系统不良反应常表现为体位性低血压、心动过速、心动过缓、心电图改变。
+doc: 体位性低血压多见于药物快速加量或剂量偏大时，表现为服药后改变体位时血压骤然下降，可引起猝倒。
+doc: 如果出现体位性低血压等心血管系统不良反应，应以预防为主，建议做到以下几点：
+doc: 1.用药前病史提供要详细。
+doc: 2.定期体检和心电图检查。
+doc: 3.日常服药后休息片刻再从事活动
+doc: 4.改变体位或起床时,动作要缓慢,夜间尤应注意。
+doc: 5.淋浴时注意做好措施，防止突然摔倒。
+doc: 6.既往有心血管疾病者需医生指导用药，勿擅自用药。
+doc: 日常生活中出现体位性低血压，应保持平卧，头低位，监测血压，有助于血压恢复。
+doc: 治疗中如出现心动过速、眩晕、心悸、乏力等不适感，要立即坐下或卧床，并告知家人及时就诊，在医生的指导下进行药物治疗。
+
+; 结束！！！！
+; 所有除了#Wrong内容结束后调用,打开积分面板
+@showUI GameFinish
+
+; 播放胜利音乐
+@bgm Gwin loop:false
+
+; 引号里改成故事名字
+@set StoryName="砰砰的心跳"
+@set OneStoryScore=Q1+Q2+Q3+Q4+Q5
+@set OneStoryScore=OneStoryScore*60
+@stop
+
+
+# 1Wrong
+; 错误提示
+健康面前，勿存侥幸。
+@goto .1Finish
+
+# 2Wrong
+; 错误提示
+坚持才是胜利！
+@goto .2Finish
+
+# 3Wrong
+; 错误提示
+使用抗精神病药物时要关注用药的不良反应!
+@goto .3Finish
+
+# 5Wrong
+; 错误提示
+坚持锻炼，健康无限！
+@goto .5Finish

@@ -1,0 +1,439 @@
+; 设置默认对话框
+
+@printer wp
+
+; 调用标题画面
+
+@showUI S01Title
+
+; ----------------
+
+; 隐藏标题画面
+
+@wait 1
+
+@bgm S01T loop:false
+
+@wait 3
+
+@back gate id:park
+
+@hideUI S01Title
+
+一年一度的阳光游园会快要开始了，建国、悦姐、老王相约一起参加
+
+可今天老王突然变了卦...
+
+@char yue.concerned avatar:yue pos:30,0,49.80
+
+yue: 老王好几天没跟我们出来玩了，他说游园会也不去了，怎么回事啊？
+
+@char jian.worry avatar:jian pos:70,0,49.80
+
+jian: 我也不知道，这样···我一会儿去看看他。
+
+; 转场UI
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back living1 id:wangHome
+
+@wait 1
+
+@hideUI LoadingUI
+
+老王最近手抖得不行，整日在家郁郁寡欢
+
+@char wang.helpless avatar:wang pos:50,0,49.80
+
+wang: 哎！我这手怎么还这么抖，不见好啊
+
+"叮铃...叮铃..."
+
+wang: 谁啊
+
+; 转场UI
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back gateInside id:wangHome
+
+@wait 1
+
+@hideUI LoadingUI
+
+@char wang.nervous pos:70,0,49.80
+
+@char jian.enthusiastic pos:30,0,49.9
+
+jian: 老王！是我，建国！好久没见你了，顺路来看看你。
+
+; 隐藏单个角色
+
+@hide jian
+
+老王抖着手开了好几次才把门打开
+
+@char jian.enthusiastic pos:30,0,49.80 pose:ns
+
+; 选择1
+
+建国见到老王会说什么？
+
+@choice 好久不见啊老王！ set:Q1=1
+
+@choice 我渴了给我拿杯水 goto:.1Wrong set:Q1=0
+
+@choice 不说话 goto:.1Wrong set:Q1=0
+
+@stop
+
+# 1Finish
+
+wang: 唉…我最近不知道怎么回事手抖得厉害，开个门都不利索……
+
+@char jian.shocked pos:30,0,49.80
+
+jian: 我就说你怎么在群里说不去游园会了，到底怎么回事啊？
+
+wang: 别提了！最近两个礼拜糟透了。
+
+wang: 老是心神不定，我怀疑是我减肥吃太少了。
+
+wang: 你看我抖的，做家务都费劲，还怎么去啊。
+
+; 选择2
+
+建国应该给老王什么建议？
+
+@choice 出现身体不适要尽快去咨询医生 set:Q2=1
+
+@choice 这是中邪了，要去庙里拜拜 goto:.2Wrong set:Q2=0
+
+@choice 这是缺乏运动，没关系忍一忍就过去了 goto:.2Wrong set:Q2=0
+
+@stop
+
+# 2Finish
+
+; 转场UI
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back jingwei id:hospital
+
+@wait 1
+
+@hideUI LoadingUI
+
+建国觉得不对劲，拖着老王要去医院问问医生，两人很快就到了精神卫生中心。
+
+; 加载新场景的背景
+
+@back clinic id:hospital
+
+@char drliu.standard avatar:drliu pos:20,0,49.80
+
+@char jian.standard pos:70,0,49.8 pose:ns
+
+@char wang.helpless pos:47,0,49.8
+
+drliu: 老王，你这情况是从上次调整治疗方案之后出现的吗？
+
+wang: 是啊，别的症状倒是没有，就是心慌、手抖，我不会是最近减肥吃太少，虚了吧。
+
+jian: 医生，我家有个亲戚得了帕金森病也这样，老王不会也得这个病了吧？！
+
+drliu: 这倒不是。老王的情况很可能是常见的抗精神病药物副反应——锥体外系副反应。
+
+drliu: 会出现手抖、震颤、心慌、坐立不安、肌张力增高等症状，出现这种情况是很难受的。
+
+jian: 哦原来是这样，难怪他最近不愿意出门。
+
+jian: 我们老早就约好去游园会的，他也不肯去了！
+
+; 选择3
+
+建国会怎么劝老王？
+
+@choice 询问医生解决方法 set:Q3=1
+
+@choice 赶紧停药 goto:.3Wrong set:Q3=0
+
+@choice 得了帕金森病，换个医院！ goto:.3Wrong set:Q3=0
+
+@stop
+
+# 3Finish
+
+; 转场UI
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back desk id:hospital
+
+@wait 1
+
+@hideUI LoadingUI
+
+医生给老王做了体格检查和神经系统检查，确定老王的症状是锥体外系副反应。
+
+@back clinic id:hospital
+
+@wait 1
+
+@char drliu.remind pos:80,0,49.80
+
+@char wang.nervous pos:40,0,49.80 pose:ns
+
+@char jian.concerned pos:20,0,49.9 pose:ns
+
+drliu: 抗精神病药物在改善精神症状的同时，也会作用于大脑的黑质纹状体通路
+
+drliu: 继而出现肌肉运动不协调、肌张力调节异常这些问题。
+
+wang: 哎呀！那我知道了！
+
+wang: 你给我新开的药疗效不错，我想着早些治好我的病，最近这一个礼拜我每天都多吃了1粒！
+
+; 选择4
+
+对于老王的行为，建国怎么看？
+
+@choice 多吃1粒疗效更好 goto:.4Wrong set:Q4=0
+
+@choice 是药三分毒，宁可不吃也绝不多吃 goto:.4Wrong set:Q4=0
+
+@choice 药物剂量要遵医嘱服用，加量减量应和医生讨论 set:Q4=1
+
+@stop
+
+# 4Finish
+
+drliu.remind: 我给你配了改善锥体外系副反应的药物，回去要按照调整的方案来，对了还得注意加强手部精细运动锻炼。
+
+wang: 知道了知道了，谢谢医生。
+
+; 转场UI
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back day3 id:street
+
+@wait 1
+
+@hideUI LoadingUI
+
+老王、建国和医生告别后就回家去了
+
+@char wang.smile pos:70,0,49.80
+
+@char jian.remind pos:30,0,49.9
+
+jian: 老王，吃一堑长一智，以后一定要遵医嘱服用药物啊。
+
+wang: 嘿嘿是呀是呀，不能急于求成。
+
+jian: 医生刚刚说的方案你记住了吧？
+
+jian: 咱们不年轻了，记忆力没以前好了，我每次来看病都随身带着小本本记录的。
+
+wang: 我也记了，你看。不过我看网上的专家说是药三分毒，今天新开的药会不会也？
+
+; 选择5
+
+建国如何回应老王？
+
+@choice 有道理，还是别吃了 goto:.5Wrong set:Q5=0
+
+@choice 医生让你吃你就吃，别问那么多 goto:.5Wrong set:Q5=0
+
+@choice 这个是改善副反应的药，和抗精神病药物不一样 set:Q5=1
+
+@stop
+
+# 5Finish
+
+@char jian.encouraging pos:30,0,49.9
+
+@char wang.nervous pos:70,0,49.80
+
+jian: 对了，医生不是说让你加强手部精细运动锻炼
+
+jian: 你不是爱剪纸？ 咱们就去游园会摆个摊卖剪纸吧！
+
+wang: 这能行吗，我这手现在还抖着···
+
+jian: 肯定没问题，正好你回去复健一下。
+
+; 转场UI
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+@back park1 id:park
+
+; 加载新场景的背景
+
+@wait 1
+
+@hideUI LoadingUI
+
+按照医生给的建议老王在家休养了几天，感觉好多了
+
+游园会当日他约了建国和悦姐在公园门口见面。
+
+@char jian.enthusiastic pos:30,0,49.9
+
+@char yue.smile avatar:yue pos:70,0,49.9
+
+jian: 悦姐，你来啦，好久不见，感觉健身效果很好嘛！
+
+yue: 那可不，我天天锻炼，控制饮食。
+
+yue: 你也瘦了不少。咦？老王呢？
+
+@char wang.smile pos:50,0,49.9
+
+wang: 来了来了，我就在你们身后呢，刚刚回去拿东西了。
+
+wang: 给你们带的礼物差点忘了，这幅兔子是悦姐的。
+
+wang: 建国不是喜欢看封神榜，我给你剪了个姜太公哈哈。
+
+@hide jian
+
+@hide yue
+
+@hide wang
+
+@back papercut id:park
+
+@wait 1
+
+@char yueAnimation.clip_surprisenoloop avatar:yue pos:50,0,49.9
+
+yueAnimation: 太漂亮了！老王你手真巧。
+
+wang: 我听医生说要加强手部精细运动锻炼，所以我就把看家本领好好练了，你们喜欢就好！我还带了好多来。
+
+@hide yueAnimation
+
+yue.encouraging: 你放心，有你这手艺，我们这小摊一定能成！
+
+; 转场UI
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back store id:park
+
+@wait 1
+
+@hideUI LoadingUI
+
+三人带着满满的热情和准备的剪纸作品，很快就把小摊布置了起来
+
+@char strangerm.standard avatar:strangerm pos:30,0,49.9
+
+strangerm: 哇这剪纸好细致！
+
+@hide strangerm
+
+@char strangerw.standard avatar:strangerw pos:70,0,49.9
+
+strangerw: 我想要这个生肖的剪纸！
+
+@hide strangerw
+
+老王发现原来爱好不仅能让自己快乐，也能让身边的人感到快乐。
+
+他决定将这份热情继续延续下去，用自己的手艺点亮更多人的生活。
+
+; 医生小贴士
+
+@printer doc
+
+@char doc avatar:doc visible:false
+
+; 修改具体内容即可
+
+doc: 蓝医生小贴士
+
+doc: 锥体外系是运动神经系统的一个组成部分，主要功能是调节肌张力、肌肉的协同运动以及平衡。
+
+doc: 抗精神病药物导致的锥体外系不良反应常表现静坐不能、肌张力增高、面容呆板、动作迟缓、肌肉震颤或者流涎，类似帕金森病的症状。
+
+doc: 这类不良反应的出现和抗精神病药物品种、药物使用剂量，以及个体对药物的敏感性都有关系。
+
+doc: 如果出现，应在医生的指导下进行药物治疗方案调整，换药或者减量，使用抗震颤麻痹药安坦（苯海索）也可以起到改善作用。
+
+; 所有内容结束后调用，打开积分面板
+
+@showUI GameFinish
+
+; 播放胜利音乐
+
+@bgm Gwin loop:false
+
+@set StoryName="巧手老王"
+
+@set OneStoryScore=Q1+Q2+Q3+Q4+Q5
+
+@set OneStoryScore=OneStoryScore*60
+
+@stop
+
+# 1Wrong
+
+最好先礼貌的打招呼！
+
+@goto .1Finish
+
+# 2Wrong
+
+出现身体不适要尽快去咨询医生。
+
+@goto .2Finish
+
+# 3Wrong
+
+不要主观臆断，有问题问医生。
+
+@goto .3Finish
+
+# 4Wrong
+
+药必须按医生要求服用，也不能不吃。
+
+@goto .4Finish
+
+# 5Wrong
+
+想想医生刚才说的话！
+
+@goto .5Finish

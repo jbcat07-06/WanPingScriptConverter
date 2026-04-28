@@ -1,0 +1,762 @@
+; 设置默认对话框
+
+@printer wp
+
+; 修改为标题画面UI名字
+
+@showUI S15Title
+
+@wait 1
+
+; 播放标题音乐
+
+@bgm S15T loop:false
+
+@wait 3
+
+; 修改为第一个场景，场景名.文件夹
+
+@back gymarea id:xiaoQu
+
+; 修改为标题画面UI名字
+
+@hideUI S15Title
+
+; 初次调用角色需要添加avatar属性
+
+; @char 角色名.表情名 avatar:角色名 pos:出现位置，所占屏幕百分比
+
+; 1-1
+
+今日天高云淡，阳光宜人，包绕着宛平小镇，让人不免心情也舒缓起来
+
+大刘来到健身区，开始早上例行的身体活动，老王也随之而来。强哥则格外惊讶，平日里不出现的老王，今天也在健身区锻炼了起来。
+
+@char qiang.shocked avatar:qiang pos:23,0,49.80
+@char liu.smile avatar:liu pos:48,0,49.80
+@char wang.smile avatar:wang pos:80,0,49.80
+
+qiang: 哎呦，稀客啊，老王你今天好兴致啊!
+
+@char qiang.smile
+
+wang: 今天天气真不错，出来锻炼锻炼。
+
+liu: 是呀，这种天气不出来走走，太可惜了。
+
+qiang: 哈哈哈，难得大家都来了，我来教你们几个训练动作吧！
+
+wang: 别别，强哥，我有需要再找你求教。
+
+@char wang.resist
+
+qiang: 嘿嘿，好吧，放过你们，不过老王你可得多动动，别整天吃了就睡，对身体不好。 
+
+liu: 是呀老王，得经常运动！说起来，你们知道社区医院要举行周年活动了吗？邀请我们都去参加，听说活动内容很多，还发了小册子，有些小游戏和小挑战，让我们这些参与者都准备准备。
+
+@char liu.enthusiastic
+
+wang: 哦？是吗？我不知道这个活动诶，啥小册子呀？
+
+@char wang.confused
+
+qiang: 我也没听说，不过听起来还不错，想去凑个热闹，有什么介绍吗？
+
+@char qiang.smile
+
+liu: 我刚好带了小册子，给你俩看看。
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back gymarea id:xiaoQu
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 1-2
+
+社区医院要举行周年活动了，三人凑在一起看介绍活动内容的小册子。
+
+@char qiang.standard avatar:qiang pos:23,0,49.80
+@char liu.smile avatar:liu pos:48,0,49.80
+@char wang.smile avatar:wang pos:80,0,49.80
+
+wang: 哇，这次活动好丰富啊，“投壶”、“你画我猜”、“帽子接球”、“套娃”，看着好有趣呀，还有很多奖励呢！
+
+@char wang.surprise
+
+liu: 是的呀，此外，还有很多知识问答小竞赛，我们大展身手的时候到啦！
+
+@char liu.confident
+
+wang: 啊…不光有游戏，还得考试？？
+
+@char wang.shocked
+
+liu: 哈哈，老王，检验你有没有记住医生话的时候到啦！
+
+@char liu.laugh
+
+wang: 这有什么难的！我现在药吃得可好了，这种事情难不住我的。
+
+@char wang.confident
+
+qiang: 这都啥活动啊，听着怪怪的！看介绍，都是跟疾病有关的知识问答嘛。
+
+@char qiang.confused
+
+liu: 强哥你刚刚还说想去参加活动，对挑战很感兴趣，怎么听到知识问答就不高兴了？
+
+@char liu.concerned
+
+qiang: 我又没病，这些东西在我的理解范围之外了，我去干什么！
+
+@char qiang.resist
+
+; 题干
+
+大刘会怎么回应强哥呢？
+
+; 选项A 如果这是正确选项 set:Q1=1 （如果本题是第二道选择题Q2，以此类推Q3、Q4、Q5）如果这是错误选项 set:Q1=0 goto:.1Wrong
+
+@choice 强哥，这活动看着挺有意思的，我们一起去看看吧 set:Q1=1
+
+; 选项B
+
+@choice 行吧，强哥，你爱去不去，你不去的话，那就我和老王去 set:Q1=0
+
+; 选项C
+
+@choice 强哥，你可真是病得不轻啊 set:Q1=0
+
+@stop
+
+; 选择题结束标志
+
+# 1Finish
+
+wang: 强哥，你不会是怕输所以不敢去吧？
+
+@char wang.smile
+
+qiang: 你瞎说啥什么？！去就去，谁怕谁！
+
+@char qiang.shocked
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back gymarea id:xiaoQu
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 1-3
+
+大刘、老王和强哥三人趁天气好又锻炼了一会儿。
+
+@char qiang.standard avatar:qiang pos:23,0,49.80
+@char liu.smile avatar:liu pos:48,0,49.80
+@char wang.smile avatar:wang pos:80,0,49.80
+
+liu: 我感觉这次活动挺好的，花样也多，还有隐藏奖励。
+
+@char liu.enthusiastic
+
+wang: 只要有吃的，就足够吸引我了！
+
+@char wang.smile
+
+liu: 老王呀，那要是奖品不是吃的，你还会参加吗？
+
+@char liu.confused
+
+wang: 哎呀大刘，怎么连你也不相信我！
+
+@char wang.resist
+
+qiang: 哼！你俩看着吧，这活动让我参加，那肯定是第一！
+
+@char qiang.confident
+
+liu: 这样好了，强哥和老王一起打个赌，看看你俩谁能赢，我做见证人。
+
+@char liu.encouraging
+
+qiang: 这个不错！
+
+@char qiang.smile
+
+wang: 可以，怎么赌，大刘给个说法！
+
+@char wang.smile
+
+liu: 就赌赌谁赢的比赛奖品多，如果老王输了，就买一周的菜去强哥家，强哥主厨，老王负责打下手，菜钱和洗碗也老王负责。强哥输了，反之。
+
+@char liu.standard
+
+wang: 就这样，愿赌服输。
+
+@char wang.serious
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back outsideDay id:yangguang
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 2-1
+
+大刘、强哥和老王先后来到了社区医院，院门口的横幅和红毯等装饰十分醒目
+
+@char qiang.standard avatar:qiang pos:23,0,49.80
+@char liu.smile avatar:liu pos:48,0,49.80
+@char wang.smile avatar:wang pos:80,0,49.80
+
+wang: 这医院的装饰不错哦，活动看起来还挺隆重的！
+
+@char wang.surprise
+
+qiang: 不错！你俩就看着我是怎么赢的。
+
+@char qiang.confident
+
+liu: 强哥看来是精心准备呀，信心十足的！
+
+@char liu.encouraging
+
+qiang: 我摊牌，我的目标就是当今天活动的top one，把游戏奖励全拿光。
+
+@char qiang.confident
+
+wang: 那可不一定，我准备得也很充分！大刘，你准备得如何？
+
+@char wang.confident
+
+liu: 嘿嘿卖个关子！
+
+@char liu.smile
+
+wang: 哈哈哈，大刘真有你的
+
+@char wang.laugh
+
+qiang: 时间差不多了，我们进去吧
+
+@char qiang.standard
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back activityroom id:yangguang
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 2-2
+
+活动室内井然有序，工作人员正在引导大伙有序参加活动。
+
+@char qiang.standard avatar:qiang pos:23,0,49.80
+@char liu.smile avatar:liu pos:48,0,49.80
+@char wang.smile avatar:wang pos:80,0,49.80
+
+qiang: 哇，这么多摊位，这么多活动，让人眼花缭乱啊，先参加哪个呢？
+
+@char qiang.surprise
+
+wang: 挺有意思，咱们三个按同一顺序走吧，这样有个照应
+
+@char wang.encouraging
+
+qiang: 有啥照应呀，你忘了我们之间的打赌了？这次我可不会帮你！
+
+@char qiang.resist
+
+liu: 强哥，别这么严肃嘛，老王也没说要我们帮忙呀！
+
+@char liu.encouraging
+
+qiang: 可以按同一顺序走，帮是不可能帮的！
+
+@char qiang.standard
+
+三人先来到“投壶”环节，每人5支标签，需要在一定距离外投进壶中。
+
+强哥先拔头筹，第一个进行游戏，1支，2支，3支，4支，5支，5支全中！
+
+@char qiang.laugh
+
+qiang: 不错！开门红！
+
+wang: 好，这下轮到我了……看我先投一个！唉，怎么没中
+
+@char wang.nervous
+
+qiang: 老王，你这手不够稳啊
+
+@char qiang.confused
+
+wang: 我也不想呀，我的手就是抖呀，瞄不准！哎...我...这投得好歪...
+@hide wang
+@char wangAnimation.helplessnoloop avatar:wang pos:80,0,49.80
+
+最后老王投中了2个...
+@hide wangAnimation
+@char wang.helpless pos:80,0,49.80
+
+qiang: 老王，你这不行啊，手这么抖
+
+@char qiang.concerned
+
+liu: 没事没事，我们去下一项吧
+
+@char liu.encouraging
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back handicraftarea id:yangguang
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 2-3
+
+三人又来到“症状词汇描述”的摊位，这里需要先抽取词汇，再对词汇进行相应的描述，词库里有焦虑、抑郁、幻视、幻听、妄想、激惹、木僵、夸大……
+
+老王自告奋勇，第一个参加活动！
+
+@char qiang.standard avatar:qiang pos:23,0,49.80
+@char liu.smile avatar:liu pos:48,0,49.80
+@char wang.confident avatar:wang pos:80,0,49.80
+
+wang: 我运气很好的，看我来抽一个！妄想！
+
+@char wang.enthusiastic
+
+wang: 这个简单！妄想呢，就是妄自菲薄的想象，意思就是我们有时总会做白日梦，觉得自己太没用，但是这些都是想象，不会成真的，只要我们行动起来，就可以改变！
+
+@char wang.serious
+
+qiang: 老王，你这个解释好啊，哈哈哈
+
+@char qiang.laugh
+
+wang: 那是，这可是我经过思考的结果
+
+@char wang.confident
+
+; 题干
+
+接下来是大刘了，大刘抽到的题目是焦虑，你觉得大刘会如何解释焦虑？
+
+; 选项A 如果这是正确选项 set:Q1=1 （如果本题是第二道选择题Q2，以此类推Q3、Q4、Q5）如果这是错误选项 set:Q1=0 goto:.1Wrong
+
+@choice 一种情绪状态，通常表现为紧张、担忧、不安或恐惧，常伴随着对未来事件的担忧或对不确定性的恐惧 set:Q2=1
+
+; 选项B
+
+@choice 一种超能力，使人能够预测未来事件 goto:.2Wrong set:Q2=0
+
+; 选项C
+
+@choice 一种稳定的情绪状态，不受外部环境的影响 goto:.2Wrong set:Q2=0
+
+@stop
+
+; 选择题结束标志
+
+# 2Finish
+
+wang: 大刘，表现得不错啊，我很欣赏你
+
+@char wang.encouraging
+
+liu: 嘿嘿，谢谢夸奖，毕竟我也是做了些准备的
+
+@char liu.smile
+
+qiang: 接下来看我的了，啊哈，我抽到了幻视！...咳咳...幻视的意思就是我看到了一个大家都看不到、事实上也并不存在的东西
+
+@char qiang.laugh
+
+哇...现场很多人都为强哥绘声绘色的解释鼓起了掌
+
+qiang: 啊哈哈哈，过奖过奖，谢谢大家！
+
+@char qiang.laugh
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back classroom id:yangguang
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 2-4
+
+随后的活动，大家都在欢声笑语中度过，三人一路顺利过关斩将，不知觉间，来到了最后一个摊位
+
+@char qiang.standard avatar:qiang pos:23,0,49.80
+@char liu.smile avatar:liu pos:48,0,49.80
+@char wang.concerned avatar:wang pos:80,0,49.80
+
+wang: 药物疗效监测题？这我不是很了解啊，我又不是医生，怎么知道疗效监测啊！
+
+@char wang.helpless
+
+qiang: 嘿嘿！老王，咱俩打赌了，你要是现在认输可还来得及。
+
+@char qiang.smile
+
+wang: 哼..我运气可不是吹的，看我给你来个“蒙的全对”！
+
+@char wang.confident
+
+与此同时，大刘也拿起了题。
+
+; 题干
+
+以下哪些方法可以监测药物疗效呢？
+
+; 选项A 如果这是正确选项 set:Q1=1 （如果本题是第二道选择题Q2，以此类推Q3、Q4、Q5）如果这是错误选项 set:Q1=0 goto:.1Wrong
+
+@choice 通过自评量表和他评量表对患者的情况进行评估 set:Q3=1
+
+; 选项B
+
+@choice 只凭患者自己的感觉 set:Q3=0
+
+; 选项C
+
+@choice 定期复诊，让医生进行症状学评估，以及血药浓度监测 set:Q3=1
+
+@stop
+
+; 选择题结束标志
+
+# 3Finish
+
+qiang: 诶...老王，你干嘛，怎么还偷瞄我的答案呢！
+
+@char qiang.shocked
+
+wang: 我哪有，你自己不是也看我了，我看你才是做贼心虚的那个！
+
+@char wang.angry
+
+qiang: 诶...不讲理了嘿！
+
+@char qiang.angry
+
+liu: 哈哈哈哈...
+
+@char liu.laugh
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back activityroom id:yangguang
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 3-1
+
+时光飞逝，活动不知不觉就到了尾声，工作人员正在统计结果。
+
+@char qiang.standard avatar:qiang pos:40,0,49.80
+@char liu.smile avatar:liu pos:60,0,49.80
+@char wang.smile avatar:wang pos:80,0,49.80
+
+医生：下面我宣布！本轮的三等奖是老王，二等奖是大刘，一等奖就是！！
+
+@char drjin.standard pos:20,0,49.80
+
+qiang: 哈哈哈，接下来就轮到我了！
+
+@char qiang.laugh
+
+wang: 那不一定是你
+
+@char wang.resist
+
+liu: 强哥今天活动很给力的！
+
+@char liu.encouraging
+
+qiang: 罢了罢了，就让老王做最后的挣扎吧！
+
+@char qiang.smile
+
+医生：一等奖就是，没错，一等奖属于强哥！
+
+@char drjin.standard
+
+@bgm clap loop:false
+
+台下传来了一阵雷鸣般的掌声
+
+qiang: 啊哈哈哈，谢谢大家，这次我积极准备了，所以才有这样的好成绩，大家也都很厉害呢！
+
+@char qiang.laugh
+
+; 题干
+
+这时老王会对强哥说什么？
+
+; 选项A 如果这是正确选项 set:Q1=1 （如果本题是第二道选择题Q2，以此类推Q3、Q4、Q5）如果这是错误选项 set:Q1=0 goto:.1Wrong
+
+@choice 强哥，你好厉害啊！ set:Q4=1
+
+; 选项B
+
+@choice 不就拿个第一嘛，有什么厉害的！ set:Q4=0
+
+; 选项C
+
+@choice 为啥我不是第一！ set:Q4=0
+
+@stop
+
+; 选择题结束标志
+
+# 4Finish
+
+qiang: 大刘，今天玩得高兴，晚上来我家吃饭，哈哈哈，老王买菜去！
+
+@char qiang.laugh
+
+wang: 哼，强哥，晚上菜做得好吃一点，别糟蹋我的菜了
+
+@char wang.resist
+
+qiang: 哈哈哈，好好
+
+@char qiang.laugh
+
+在一片欢声笑语中，活动圆满落下了帷幕，大家正在有序离场，金医生叫住了老王。
+
+@char drjin.standard avatar:drjin pos:20,0,49.80
+
+drjin: 老王呀，你有空吗？暂时耽误你一些时间，我们去诊室聊聊吧。
+
+@char drjin.standard
+
+wang: 哦？好的，金医生。
+
+@char wang.confused
+
+@char qiang.standard
+
+@char wang.smile
+
+三人面面相觑，大刘和强哥决定陪老王一起去，三人跟着医生去了诊室
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back consultationroom id:hospital
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 3-2
+
+在诊室中，医生跟大伙寒暄了几句，便切入了正题。
+
+@char qiang.standard avatar:qiang pos:40,0,49.80
+@char liu.smile avatar:liu pos:60,0,49.80
+@char wang.smile avatar:wang pos:80,0,49.80
+@char drjin.standard pos:20,0,49.80
+
+drjin: 大家今天的表现都很不错，强哥的状态极佳，大刘稳中有进，老王诙谐幽默，不过我不知道大家有没发现老王做游戏时有些手抖呀？
+
+@char drjin.remind
+
+wang: 是呀，我就跟你们说我这是发挥失常，不然第一名肯定是我！
+
+@char wang.resist
+
+liu: 我也发现了，在投壶的时候老王的手一直在抖。
+
+@char liu.standard
+
+drjin: 嗯嗯，今天这个活动除了让大家放松放松之外，也是想检测和巩固一下大家的疾病知识，看看大家康复得如何了，这不，就发现了老王手抖的问题！
+
+@char drjin.serious
+
+liu: 原来如此，如果出现这方面的表现，还是需要及时跟医生联系。
+
+@char liu.remind
+
+; 题干
+
+这时老王会说什么？
+
+; 选项A 如果这是正确选项 set:Q1=1 （如果本题是第二道选择题Q2，以此类推Q3、Q4、Q5）如果这是错误选项 set:Q1=0 goto:.1Wrong
+
+@choice 这可能是药物的副作用，我得去找医生问问 set:Q5=1
+
+; 选项B
+
+@choice 不就是手抖嘛，这点小毛病就不用跑一趟了吧 goto:.5Wrong set:Q5=0
+
+; 选项C
+
+@choice 反正也不碍什么事，过一阵再去看医生吧 goto:.5Wrong set:Q5=0
+
+@stop
+
+; 选择题结束标志
+
+# 5Finish
+
+drjin: 你们真是一点就通。
+
+@char drjin.smile
+
+wang: 谢谢金医生！我明天就去精卫找医生看看手抖的问题！
+
+@char wang.serious
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back diningroom id:qiangHome
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 3-3
+
+从诊室出来后，三人一同来到强哥家，强哥做了一桌子美味佳肴招待大家
+
+@char qiang.smile avatar:qiang pos:23,0,49.80
+@char liu.smile avatar:liu pos:48,0,49.80
+@char wang.smile avatar:wang pos:80,0,49.80
+
+wang: 你看，要是我不手抖肯定轻松拿下，我得好好监测一下我的药物疗效，下次再战。
+
+@char wang.confident
+
+qiang: 好呀，今天先饱餐一顿，下次有机会再赌一次。你俩想吃什么自己夹，可别跟我客气啊！
+
+@char qiang.enthusiastic
+
+三人在欢笑声中度过了美妙的一天。
+
+qiang: 老王，别光顾着吃！待会可是要洗碗的你！
+
+@char qiang.smile
+
+; 隐藏所有角色
+
+@hideChars
+
+; 医生小贴士(更新！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！)
+
+@printer doc
+
+@char doc avatar:doc visible:false
+
+; 修改具体内容即可
+
+doc: 蓝医生小贴士
+
+doc: 监测药物的效果是一种客观的指标，能帮助我们掌握疾病变化的方式，以下方法可以帮助患者监测药物疗效：
+
+doc: （1）量表：[br]①自评量表[br]1)精神症状相关：BPRS（简明精神症状量表），SCL-90；[br]2)抑郁症状相关：SDS（抑郁自评量表）；[br]3)焦虑症状相关：SAS;自评人格量表：EPQ
+
+doc: ②他评量表[br]1)抑郁相关：HAMD（汉密尔顿抑郁量表）；[br]2)焦虑相关：HAMA；[br]3)药物副作用量表：TESS，[br]4)认知量表MOCA；[br]5)躁狂量表、YB强迫量表
+
+doc: （2）复诊：[br]①定期复诊，让相关医生进行症状学评估，进行药物的血药浓度监测。
+
+doc: 什么时间段推荐进行药物监测？
+
+doc: 1.初次发病时
+
+doc: 2.出院后每2周定期复查
+
+doc: 3.长期服用药物，每半年可进行一次。
+
+doc: 俗话说知己知彼百战百胜，如果我们更好的了解自身病情的症状是什么、用药之后自身的变化有哪些。那么我们也就能更好地判断病情的变化，更加深刻地了解自己，及时就医。
+
+; 结束(更新！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！)
+
+; 所有除了#Wrong内容结束后调用,打开积分面板
+
+@showUI GameFinish
+
+; 播放胜利音乐
+
+@bgm Gwin loop:false
+
+; 引号里改成故事名字
+
+@set StoryName="马虎的老王"
+
+@set OneStoryScore=Q1+Q2+Q3+Q4+Q5
+
+@set OneStoryScore=OneStoryScore*60
+
+@stop
+
+; 以下内容放代码最后，没错，在结束那一块后面
+
+# 2Wrong
+
+; 错误提示
+
+焦虑是一种情绪状态，通常表现为紧张、担忧、不安或恐惧，常伴随着对未来事件的担忧或对不确定性的恐惧
+
+@goto .2Finish
+
+# 5Wrong
+
+; 错误提示
+
+服药期间身体出现不适，要及时联系医生哦！
+
+@goto .5Finish

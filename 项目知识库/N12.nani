@@ -1,0 +1,499 @@
+; 设置默认对话框
+
+@printer wp
+
+; 修改为标题画面UI名字
+
+@showUI S12Title
+
+@wait 1
+
+; 播放标题音乐
+
+@bgm S12T loop:false
+
+@wait 3
+
+; 修改为第一个场景，场景名.文件夹
+
+@back lawn1 id:park
+
+; 修改为标题画面UI名字
+
+@hideUI S12Title
+
+; 1-1
+
+建国、强哥、大刘相约一起看世界杯决赛，今年的世界杯在大洋彼岸的巴西举行，比赛基本上都是北京时间的晚上或凌晨。
+
+小组赛可以看第二天转播，到了决赛了，作为头号足球迷的大刘无论如何也要看一场直播。大家相约在公园，讨论看直播的场地和准备工作。
+
+@char liu.smile avatar:liu pos:20,0,49.9
+
+@char jian.smile avatar:jian pos:50,0,50
+
+@char qiang.standard avatar:qiang pos:75,0,51
+
+liu: 建国，强哥，说好了陪我看决赛，可不能临阵脱逃啊。
+
+@char qiang.smile avatar:qiang pos:75,0,51
+
+qiang: 没问题！我也爱看足球比赛，但我喜欢看比赛的时候吃点东西，没点吃的喝的，总觉得看比赛缺点啥。
+
+@char jian.concerned avatar:jian pos:50,0,50
+
+jian: 可是决赛在凌晨1点，我怕熬不住啊。
+
+liu: 你们都到我家来看吧，保证你熬得住！我准备好酒和下酒菜。啤酒、黄酒、白酒，你们喜欢喝啥？
+
+jian: 我就不喝了，医生说吃精神科药物，尤其是安眠药，可不能喝酒。
+
+@char qiang.confused avatar:qiang pos:75,0,51
+
+qiang: 建国，你也太小心了，偶尔喝一点儿应该没事。何况有好吃的，不喝点酒，多扫兴啊！
+
+建国应该怎么说？
+
+; 选项A 如果这是正确选项 set:Q1=1 （如果本题是第二道选择题Q2，以此类推Q3、Q4、Q5）如果这是错误选项 set:Q1=0 goto:.1Wrong
+
+@choice 那行吧，少喝一点 goto:.1Wrong set:Q1=0
+
+; 选项B
+
+@choice 喝酒不好吧，我们还在吃药呢，我带点果汁吧 set:Q1=1
+
+; 选项C
+
+@choice 好，今天破例，咱们喝个痛快。 goto:.1Wrong set:Q1=0
+
+@stop
+
+# 1Finish
+
+liu: 建国，放心吧，我心里有数，不会喝多的，就是提提神。走，咱们去超市采购！
+
+@showUI LoadingUI
+
+; 隐藏所有
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back drinks id:market
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 2-1
+
+建国、强哥、大刘相约来超市买东西，一边走一边看。
+
+@char liu.happy avatar:liu pos:20,0,49.9
+
+@char jian.happy avatar:jian pos:50,0,50
+
+@char qiang.enthusiastic avatar:qiang pos:75,0,51
+
+qiang: 我要喝啤酒，再买点花生米，顺便再买点薯片和辣条。
+
+@char liu.concerned avatar:liu
+
+liu: 强哥，你这买太多了，要控制体重啊！刘医生上次说要注意多运动，你可别忘了。
+
+@char jian.remind avatar:jian
+
+jian: 是啊强哥，上次常规体检，你可是血压高血糖高血脂高，三高人群可不能吃这么多。
+
+@char qiang.resist avatar:qiang
+
+qiang: 这都是小毛病，何况我这也没买多少啊，你们别管我。
+
+liu: 好吧好吧。
+
+jian: 大刘，你睡不好觉第二天就容易发脾气，喝了酒会影响睡眠节律，对身体伤害很大的。
+
+jian: 而且你上次体检是不是肝功能有点小问题？酒精可伤肝了，还是别喝酒了。
+
+如果你是大刘，你打算怎么办？
+
+@choice 感到生气，建国可太扫兴了 goto:.2Wrong set:Q2=0
+
+; 选项B
+
+@choice 听从建国的劝说 set:Q2=1
+
+; 选项C
+
+@choice 少喝点，难得一次 goto:.2Wrong set:Q2=0
+
+@stop
+
+# 2Finish
+
+@char liu.smile avatar:liu
+
+liu: 你说得对，身体健康更重要。那我喝点别的饮料吧。
+
+@char qiang.confused avatar:qiang
+
+qiang: 大刘，你这么快就动摇啦，真不行。
+
+; 2-2
+
+大家走到了饮品区
+
+@char qiang.enthusiastic avatar:qiang
+
+qiang: 啤酒和花生米都拿好了，你们俩挑好了没有？我还买了一点五香兰花豆，小时候的味道！
+
+@char liu.surprise avatar:liu
+
+liu: 嘿，兰花豆我也爱吃，就是吃多了爱放屁。我准备买点咖啡，喝咖啡提神，看球有精神。
+
+@char jian.concerned avatar:jian
+
+jian: 白天喝点儿挺好的，晚上喝咖啡会不会睡不着觉啊，算了，我还是不喝了。
+
+liu: 没关系建国，大不了就不睡了，明天再补觉呗。
+
+qiang: 就是就是，一天不睡不要紧。
+
+@char jian.remind avatar:jian
+
+jian: 你们俩忘记上次王医生做的睡眠科普啦？
+
+你觉得正确的睡眠知识有哪些？
+
+@choice 大脑和身体有昼夜节律，要作息规律，在相对固定的时间入睡和起床。 set:Q3=1
+
+; 选项B
+
+@choice 第二天补觉打破了正常的睡眠节律，造成睡眠紊乱。 set:Q3=1
+
+; 选项C
+
+@choice 人类每天都需要睡眠，经常熬夜易诱发心脑血管疾病，是猝死的高危因素。 set:Q3=1
+
+@stop
+
+# 3Finish
+
+@char liu.standard avatar:liu
+
+liu: 想起来了，医生是这么说的。不过偶尔一次应该没关系。我拿两瓶咖啡，大家分着喝，谁困了就喝点。
+
+qiang: 挺好，万一困了我也能喝点。
+
+jian: 好吧好吧，那我去买点水果。
+
+@showUI LoadingUI
+
+; 隐藏所有
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back diningroom id:liuHome
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 2-3
+
+大家采购好食物，一同来到大刘家，大刘准备好了晚饭，三个人坐在桌前，准备开饭。
+
+@char liu.standard avatar:liu pos:20,0,49.9
+
+@char jian.standard avatar:jian pos:50,0,50
+
+@char qiang.standard avatar:qiang pos:75,0,51
+
+qiang: 大刘，建国，咱们仨上次看球还是好几年前，来，干一杯。
+
+liu: 是啊，真怀念小时候踢球的场景啊，现在只能看球了。我得多多锻炼身体，早日重回绿茵场，干杯。
+
+@char jian.enthusiastic avatar:jian
+
+jian: 大刘，你年轻那会儿球技真不赖，是我们宛平小镇的罗纳尔多啊，现在虽然年纪长了，技术还在，明天就能去绿茵场，来，干了这杯。
+
+liu: 谢谢，谢谢，咱们再干一杯。
+
+qiang: 你什么时候踢球叫上我们，咱一起踢球，这杯我干了。
+
+@char jian.remind avatar:jian
+
+jian: 强哥，喝慢点儿，这杯喝完差不多了，晚上还有一顿药得吃呢。
+
+@char qiang.resist avatar:qiang
+
+qiang: 我可没病，我才不吃那药呢。
+
+@char liu.encouraging avatar:liu
+
+liu: 强哥，你看你又开始犯倔了，咱该吃的药可还得吃啊。
+
+@char jian.encouraging avatar:jian
+
+jian: 是呀，强哥。
+
+@char qiang.smile avatar:qiang
+
+qiang: 别管我，我最近好着呢，根本不用吃药。
+
+@char liu.concerned avatar:liu
+
+liu: 强哥，你要再不听话，我们可又得打电话给刘医生让他来说你了。你还记得上次刘医生怎么说的吗？ 
+
+@char jian.serious avatar:jian
+
+jian: 是呀强哥，刘医生上次可是因为你不吃药严肃批评你来着，还嘱咐你之后一定要坚持吃药。
+
+qiang: 哎呀，知道了，你俩真唠叨，我吃药还不行吗。高兴的时候你俩非要提这些扫兴的事，来喝酒喝酒。
+
+@hide liu
+
+@char liuAnimation.cheernoloop avatar:liu
+
+liuAnimation: 来，不提了，喝喝喝。
+
+@showUI LoadingUI
+
+; 隐藏所有
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back nightroom id:liuHome
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 2-4
+
+大家酒足饭饱，收拾好桌子，穿好喜欢的队服，准备看球。而此时强哥已经睡着了。
+
+@char liu.standard avatar:liu pos:20,0,49.9
+
+@char jian.standard avatar:jian pos:50,0,50
+
+@char qiang.standard avatar:qiang pos:75,0,51
+
+qiang: 呼噜…呼噜…
+
+@char liu.surprise avatar:liu
+
+liu: 诶，强哥呀，球赛还没开始，你咋就睡着了！
+
+@char jian.shocked avatar:jian
+
+jian: 两瓶啤酒上头了。强哥，醒一醒，球赛快开始啦。
+
+qiang: 什么……哎呦……我头痛，想吐，你们饶了我吧，我得睡一会儿。
+
+@char liu.helpless avatar:liu
+
+liu: 醉成这样了！强哥你可别吐沙发上啊，这是垃圾桶。真是的，说好一起看球，先倒了一个。
+
+@char liu.concerned avatar:liu
+
+liu: 唉，真拿强哥没办法，我现在这心慌慌的，有点担心他。建国，你说今天这顿酒会不会对身体产生什么影响啊？早知道不让他喝了。
+
+@char jian.standard avatar:jian
+
+jian: 现在担心也没用了，明天陪他去找刘医生检查一下。你也别担心了，咱们看球吧。
+
+@showUI LoadingUI
+
+; 隐藏所有
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back gate id:park
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 3-1
+
+第二天，建国、强哥、大刘相约去社区医院做身体常规检查，没想到从来不迟到的大刘今天却迟到了。
+
+@char jian.standard avatar:jian pos:50,0,50
+
+@char qiang.concerned avatar:qiang pos:75,0,51
+
+jian: 强哥，你今天感觉怎么样？昨天可有点儿吓人啊。
+
+qiang: 我感觉不是很舒服，今天我看到一个新闻推送说抗精神病药物、安定类药物和酒同服对身体伤害很大，搞不好要命的，而且酒精不仅加重肝脏负担还让大脑变得迟钝。我就不该吃那顿药！
+
+@char jian.serious avatar:jian
+
+jian: 强哥，你说反了，不是不该吃药，而是不该喝酒！诶，怎么大刘还没到啊？他从来不迟到的。
+
+@char qiang.confused avatar:qiang
+
+嘟嘟嘟…
+
+@char liu.call pos:20,0,49.9
+
+liu: 喂？
+
+结合大刘的性格，猜猜今天他为什么会迟到？
+
+@choice 大刘忘订闹钟了 goto:.4Wrong set:Q4=0
+
+; 选项B
+
+@choice 大刘喝了咖啡，昨晚一宿没睡，现在熬不住了 set:Q4=1
+
+; 选项C
+
+@choice 大刘故意惩罚强哥，让他尝尝失望的滋味 goto:.4Wrong set:Q4=0
+
+@stop
+
+# 4Finish
+
+qiang: 大刘你怎么还没到啊？出什么事儿了吗？我和建国在公园等你一起去检查身体呢。
+
+liu: 哎呀！怎么打个盹就到了下午了，我这就过来。
+
+@hide liu
+
+一段时间后……
+
+; 3-2
+
+@char jian.smile avatar:jian pos:50,0,50
+
+@char qiang.smile avatar:qiang pos:75,0,51
+
+@char liu.sad avatar:liu pos:-20,0,49.9
+
+@animate liu posX:-20,20 time:0,1
+
+liu: 建国、强哥，不好意思啊，让你们久等了。
+
+@char jian.encouraging avatar:jian
+
+jian: 没事儿，以前都是你等我们，我们偶尔等你一次，不用不好意思。
+
+@char qiang.concerned avatar:qiang
+
+qiang: 大刘，你这黑眼圈有点重啊，昨晚没睡好吗？
+
+@char liu.helpless avatar:liu
+
+liu: 别提了，以后咱们晚上可千万不能喝咖啡，昨晚我整宿没睡。脑子兴奋得不行，眼睛睁得像铜铃，心脏噗噗乱跳，熬到早上才有困的感觉，结果打个盹，就到下午了。
+
+@char jian.remind avatar:jian
+
+jian: 是呀，晚上不能吃含有兴奋作用的饮料或者食物。出来活动活动也好，不然白天睡多了，晚上又睡不着了。
+
+@char qiang.smile avatar:qiang
+
+qiang: 对了，昨天的比赛结果怎么样啊？
+
+@char liu.surprise avatar:liu
+
+liu: 嘿嘿，就猜到你会问，昨晚你睡着了之后，我们已经把精彩片段录下来啦，你看！
+
+大刘拿出手机给强哥看。
+
+强哥此时会对大刘和建国说什么？
+
+@choice 太感谢了，兄弟！ set:Q5=1
+
+; 选项B
+
+@choice 多此一举，我自己会看回放的。 goto:.5Wrong set:Q5=0
+
+@stop
+
+# 5Finish
+
+@char jian.laugh avatar:jian
+
+jian: 回去再看吧，我们先去医院做个检查，不要让李医生等久了。
+
+几人哈哈大笑，一起向社区医院走去。
+
+@printer doc
+
+@char doc avatar:doc visible:false
+
+; 修改具体内容即可
+
+doc: 蓝医生小贴士
+
+doc: 长期服用抗精神病药物需谨慎使用酒精、咖啡等含有中枢神经抑制或兴奋的食物，酒精造成的神经系统抑制或兴奋可能会诱发病情波动。此外，酒精和药物都要通过肝脏代谢，加重肝脏负担，影响药物的血药浓度和治疗反应。应该做到以下几点：
+
+doc: （1）服用抗精神病药物、安定类药物、抗抑郁药物期间，不饮酒。
+
+doc: （2）咖啡、浓茶的饮品尽量少摄入，或者保证在上午摄入，避免对睡眠造成影响。
+
+doc: （3）如若饮酒，定期检查，确保身体各项指标正常。
+
+@showUI GameFinish
+
+; 播放胜利音乐
+
+@bgm Gwin loop:false
+
+; 引号里改成故事名字
+
+@set StoryName="不做酒肉朋友"
+
+@set OneStoryScore=Q1+Q2+Q3+Q4+Q5
+
+@set OneStoryScore=OneStoryScore*60
+
+@stop
+
+# 1Wrong
+
+; 错误提示
+
+服用抗精神病药的时候不能饮酒，酒和药都会影响肝脏，可不要为了面子，损害自己的身体啊
+
+@goto .1Finish
+
+# 2Wrong
+
+; 错误提示
+
+建国虽然扫兴，但毕竟是为了我的身体好，医生可强调过服用抗精神药的时候不能喝酒，而且我的肝本来就有点问题，还是不喝酒了。
+
+@goto .2Finish
+
+# 2Wrong
+
+; 错误提示
+
+吃抗精神病药的时候医生强调不能喝酒，回头我晚上又该睡不着觉了。虽然是难得一次，我还是不喝了。
+
+@goto .2Finish
+
+# 4Wrong
+
+; 错误提示
+
+大刘昨天晚上喝了咖啡，晚上熬夜了，估计昨晚没睡好，今天熬不住了。
+
+@goto .4Finish
+
+# 5Wrong
+
+; 错误提示
+
+大刘真义气，不仅没怪我昨晚扫兴，还把精彩片段录下来了。
+
+@goto .5Finish

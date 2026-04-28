@@ -1,0 +1,216 @@
+@printer wp
+@showUI S05Title
+@wait 1
+@bgm S05T loop:false
+@wait 3
+@back gymarea id:xiaoQu
+@hideUI S05Title
+@set Q1=0
+@set Q2=0
+@set Q3=0
+@set Q4=0
+@set Q5=0
+
+@char liu pos:70,0,49.80 pose:ns
+@char jian pos:30,0,49.80 pose:ns
+@char qiang pos:50,0,49.80 pose:ns
+@fx fadein time:2
+@bgm A05_1
+
+@char liu.concerned
+liu: 哎，以往来参加活动琴姐都很热情的，刚才琴姐都没跟我们打招呼，这是发生什么事了吗？
+@char jian.enthusiastic
+jian: 别多想，琴姐赶着接小月放学呢！@char qiang.standard pose:ns (转向强哥)强哥，来下盘棋？
+@char qiang.sad
+qiang: 算了……我上次说错话让琴姐误会了，琴姐都不理我了。
+@char jian.concerned
+jian: 琴姐最近忙孩子升学，不是针对你。
+@char qiang.panicked
+qiang: 不，她肯定觉得我不好，说话不靠谱……
+
+@choice "悦姐不理我是不是觉得我不好，我应该搞清楚原因。" set:Q1=1 do:@stop
+@choice "悦姐可能只是太忙了，算了。" set:Q1=0 do:goto:.1Wrong
+@choice "悦姐不应该故意针对我。" set:Q1=0 do:goto:.1Wrong
+
+# 1Finish
+@char qiang.standard pose:ns
+@char jian.standard pose:ns
+
+@char liu.remind
+liu: 强哥，琴姐朋友圈你看了没？她儿子要考重点初中，最近肯定顾不上咱们。
+@char qiang.confused
+qiang: 啊？我、我没看……
+@char jian.remind
+jian: 琴姐上周还夸你手巧呢！她要是真嫌弃你，能让你教小月？
+@char qiang.sad
+qiang: 有病的人，做什么都会被嫌弃。
+@char jian.confident
+jian: 你要是这么想，我得带你去认识一个人，她之前给了我很大帮助呢！
+@char qiang.confused
+qiang: 这……会有帮助吗？
+
+@goto LoadingUI
+@wait 1
+@back lawn2 id:park
+@hideUI LoadingUI
+@bgm A05_2
+
+@char liu hide:true
+@char qiang pos:30,0,49.80 pose:ns
+@char drjin pos:50,0,49.80 pose:ns
+@char jian pos:70,0,49.80 pose:ns
+
+@char jian.standard
+jian: 先喝口水，慢慢来。
+@char drjin.standard
+drjin: 试试记录你的想法，再问自己：“证据是什么？”
+@char qiang.confused
+qiang: 想法是……琴姐觉得我不好所以不理我。证据……琴姐不理我的证据？她上周还夸我做的模型好。
+@char jian.smile
+jian: 对啊！你模型做得超棒，琴姐还说要请你教小月呢！那这个就可以写在“反驳证据”这一栏里。
+@char qiang.nervous
+qiang: 可我一紧张就结巴……
+
+@choice "记录问题并用表格帮助寻找证据，理清想法" set:Q2=1 do:@stop
+@choice "直接质问悦姐是否讨厌自己" set:Q2=0 do:goto:.2Wrong
+@choice "躲在家里不再社交" set:Q2=0 do:goto:.2Wrong
+
+# 2Finish
+@char jian.standard pose:ns
+@char qiang.standard pose:ns
+
+@char drjin.remind
+drjin: 如果感到紧张就双手放在膝盖上，闭眼吸气5秒——像这样！
+@char qiang.standard
+qiang: 呼…好像胸口松了点？
+@char jian.laugh
+jian: 我去年在超市不小心打碎酱油瓶，愣在原地好久都不知道干什么，大脑一片空白！金医生后来就教我这个方法，之后再遇到这样的意外情况我就能冷静下来处理了！
+@char drjin.smile
+drjin: 对！空话不如尝试一次管用。明天教小月，你如果感到紧张就想想今天我们说的！要是结巴超三次我请火锅，没超建国请！
+@char qiang.confident
+qiang: 三次？我上次演讲就结巴两次！
+@char jian.thumb
+jian: 偏心！他后半段讲得比新闻联播还顺溜！
+
+@char qiang.worry
+qiang: 可万一明天……
+@char drjin.serious
+drjin: 没有“万一”，只有“试试”。现在闭上眼睛，想象明天教小月的场景——模型零件摆好，你拿起齿轮说：“第一步，我们先对准卡槽。”
+@char qiang.standard
+qiang: (跟着念，手上也跟着做动作)第一步，先对准卡槽……好像……也没那么可怕
+@char jian.enthusiastic
+jian: 嗐，你模型做得比公园大刘还溜！明天教完小月，咱去烧烤摊庆祝，我请客！
+
+@choice "列举具体反驳证据" set:Q3=1 do:@stop
+@choice "忽略负面情绪" set:Q3=0 do:goto:.3Wrong
+@choice "夸大支持证据。" set:Q3=0 do:goto:.3Wrong
+
+# 3Finish
+@char qiang.standard pos:30,0,49.80 pose:ns
+@char drjin.standard pos:50,0,49.80 pose:ns
+@char jian.standard pos:70,0,49.80 pose:ns
+
+@sfx phoneRing
+@char qin.call
+qin: 强哥，明天能教小月做模型吗？
+@char qiang.confident
+qiang: 好……好的！我准备一下！
+
+@choice "对着镜子练习说话" set:Q4=1 do:@stop
+@choice "让大壮替自己教" set:Q4=0 do:goto:.4Wrong
+@choice "干脆不去了" set:Q4=0 do:goto:.4Wrong
+
+# 4Finish
+@char drjin.smile
+drjin: 刚好，我们来练习一下，明天一定没问题的！
+@char qiang.panicked
+qiang: 第、第一步……不行，声音都在抖！
+@char drjin.remind
+drjin: 不要着急，齿轮、轴承、螺丝……这些零件从不会嘲笑你。试试把小月想象成拼图时的建国，他连正反面都分不清，你不也教会了？
+@char qiang.standard
+qiang: 齿轮、轴承、螺丝……这些零件从不会嘲笑我。
+@char drjin.smile
+drjin: 对，想想我们从哪里开始？
+@char qiang.enthusiastic
+qiang: （深吸一口气，模仿金医生引导时的语气）“小月，我们先从最酷的涡轮开始——”
+
+@goto LoadingUI
+@wait 1
+@back living id:ajieHome
+@hideUI LoadingUI
+@bgm A05_3
+@char jian hide:true
+@char drjin hide:true
+@char qin pos:70,0,49.80 pose:ns
+@char qiang pos:30,0,49.80 pose:ns
+@char xiaoyue pos:50,0,49.80 pose:ns
+
+@char xiaoyue.enthusiastic
+xiaoyue: 叔叔！这个转起来像火星车！
+@char qiang.standard
+qiang: 没错！下一步我们把火星车变成……
+@char qiang.panicked
+qiang: 变、变成……
+
+@choice "停下来深呼吸几秒" set:Q5=1 do:@stop
+@choice "硬着头皮继续讲" set:Q5=0 do:goto:.5Wrong
+@choice "找借口逃跑" set:Q5=0 do:goto:.5Wrong
+
+# 5Finish
+@char qiang.standard
+qiang: 变成会动的“真的火星车”！
+@char qin.concerned
+qin: 强哥你看，孩子笔记记得比我还认真。
+
+@char qin.smile
+qin: 多亏你，小月可崇拜你了！
+
+@hideChars
+@back black
+@printer default
+旁白: 回家后，强哥将表格贴在床头，心想“下次再紧张，我再按照表格想想，事情没有我想得这么糟……当然，如果需要帮助，还得求助于金医生这样的专业人士”。
+
+; --- Wrong Answer Feedback ---
+
+# 1Wrong
+@printer wp
+旁白: 逃避寻找事实真相，可能会加深误解哦！
+@goto .1Finish
+
+# 2Wrong
+@printer wp
+旁白: 冲动行动可能让关系更僵哦！
+@goto .2Finish
+
+# 3Wrong
+@printer wp
+旁白: 忽略和夸大都会放大失败。
+@goto .3Finish
+
+# 4Wrong
+@printer wp
+旁白: 临阵脱逃会让人更焦虑哦！
+@goto .4Finish
+
+# 5Wrong
+@printer wp
+旁白: 硬撑可能导致结巴更严重哦！
+@goto .5Finish
+
+; --- Dr. Lan Tips ---
+
+@hideChars
+@printer doc
+@char doc avatar:doc visible:false
+doc: 蓝医生小贴士
+doc: 1. 自动想法（思维）：瞬间出现在大脑中不利于问题解决的想法，用“想法（思维）检查表”记录想法，可以理清思路，纠正错误决定，帮助寻找真正能解决问题的最佳方法。
+doc: 2. 情绪暂停技术：出现紧张、烦躁等焦虑情绪时，深呼吸5秒，打断错误的自我怀疑的循环。
+doc: 3. 核心信念修正：通过反复练习，将“我做不到”转化为“我可以试试”。
+
+; --- Score Calculation and Finish ---
+@showUI GameFinish
+@bgm Gwin loop:false
+@set StoryName="做想法的主人"
+@set OneStoryScore=Q1+Q2+Q3+Q4+Q5
+@set OneStoryScore=OneStoryScore*60
+@stop

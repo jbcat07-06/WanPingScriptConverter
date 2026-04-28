@@ -1,0 +1,163 @@
+@printer wp
+@showUI S18Title
+@wait 1
+@bgm S18T loop:false
+@wait 3
+@back yangguang activityroom id:yangguang
+@hideUI S18Title
+@resetState
+@char yue pos:30,0,49.80 pose:ns
+@char yumei pos:70,0,49.80 pose:ns
+@char lan pos:50,0,49.80 pose:ns
+
+; 初始化 Q 变量
+@set Q1=0
+@set Q2=0
+@set Q3=0
+@set Q4=0
+@set Q5=0
+
+; 故事开始
+@char yue.concerned
+yue.concerned: 兰姐，你怎么都没动呢? 看你若有所思的样子，有什么心事嘛？
+@char lan.sad
+lan.sad: 我今天状态不太好，占了个名额但没兴致做这些。
+
+; 互动问题 Q1
+; Q1 setup
+@choice "小题大做，跟着人家做就好了，还需要什么兴致！" set:Q1=0 goto:.1Wrong
+@choice "兰姐应该克服，强迫自己动手，毕竟来都来了。" set:Q1=0 goto:.1Wrong
+@choice "每个人都有心情不好的时候，这种情况确实会影响做事的动力。" set:Q1=1 stop
+# 1Finish
+@char yue.concerned
+yue.concerned: 是的兰姐，每个人都有心情不好的时候，你是不是遇到什么事情了，愿意与我们说说吗？
+@char lan.worry
+lan.worry: 哎，上午和大刘吵了几句……他说了些气话，让我觉得自己好像真的一无是处，对家里也没什么贡献。
+@char yue.encouraging
+yue.encouraging: 大刘说的一定是气话，吵架时说的话哪能当真？你为这个家付出多少，我们都看在眼里。
+
+; 互动问题 Q2
+; Q2 setup
+@choice "兰姐应该把情绪先压下去，过两天就忘了" set:Q2=0 goto:.2Wrong
+@choice "兰姐应该吵架时把话说得更绝才解气" set:Q2=0 goto:.2Wrong
+@choice "兰姐陷在消极情绪中，才会有这么多负面想法" set:Q2=1 stop
+# 2Finish
+@char yue.concerned
+yue.concerned: 有情绪是正常的，但我们也可以试着帮自己走出来。兰姐，你现在是不是觉得胸闷，呼吸有点紧？
+@char lan.standard
+lan.standard: 嗯，像堵着块石头。
+@char yue.serious
+yue.serious: 那我们试着和这种感觉待一会儿，不推开它。来，慢慢吸气……再轻轻呼出，像叹气一样……
+@char lan.sad
+lan.sad: 比刚刚稍微放松了点，但那种难过的感觉还在。
+@char yue.remind
+yue.remind: 你看那棵树，风来了就摇，树下的石头却不动。我们也可以学着像石头一样，看着情绪来来去去，但不被它带着走。
+@char yue.standard
+yue.standard: 我有时也会摸摸身边的东西，比如袖口、桌布，触觉能让人定神。你要不也试试椅子的布料？
+
+; 互动问题 Q3
+; Q3 setup
+@choice "悦姐的方法让人觉得神神叨叨的。" set:Q3=0 goto:.3Wrong
+@choice "悦姐的方法有点小儿科，只靠呼吸和想象怎么可能解决问题。" set:Q3=0 goto:.3Wrong
+@choice "悦姐的方法很好，仿佛有种魔力让自己与情绪保持距离。" set:Q3=1 stop
+# 3Finish
+@char yue.smile
+yue.smile: 这叫正念，可以帮我们做个情绪的“旁观者”。
+@char lan.confused
+lan.confused: 我好像在哪次家属讲座里听过……确实有用。只是刚才一着急，全给忘了。
+@char yue.encouraging
+yue.encouraging: 正常，情绪上来时谁都容易忘。不过你看，你其实早就知道方法，只是需要有人提醒一下。
+@char lan.sad
+lan.sad: 可他说的那些话，我还是会往心里去……
+@char yue.serious
+yue.serious: 兰姐，他说‘一无是处’，具体是指哪件事呢？我记得昨天你还帮儿子缝了书包拉链，你当时缝得可好了，比外面裁缝做的都整齐。
+@char lan.confused
+lan.confused: 这不算什么……谁都能做。
+@char yumei.enthusiastic
+yumei.enthusiastic: 怎么可能！兰姐你经常帮邻居收快递、照看孩子，家里也打理得井井有条，我们都觉得你特别能干。
+@char yue.remind
+yue.remind: 我学过一个写“情绪日记”的方法，可以帮我们看清事情——事件（A）是吵架；当时的想法（B）是“我真的没用”；感受（C）是伤心和自我怀疑。写下来之后，可以问问自己：有没有其他可能的解释？
+@char lan.standard
+lan.standard: ……比如，他那时在气头上，话很伤人，但不一定代表事实。而且，我好像把他的话当成全部真相了。
+
+; 互动问题 Q4
+; Q4 setup
+@choice "明明就是大刘说的话很过分，为什么要找自己的问题！" set:Q4=0 goto:.4Wrong
+@choice "我觉得这样没用，应让大刘向兰姐道歉，收回他说的话。" set:Q4=0 goto:.4Wrong
+@choice "原来让自己难过的往往不是事情本身，而是我们对它的解读。" set:Q4=1 stop
+# 4Finish
+@char yue.smile
+yue.smile: 这就是情绪ABC理论的核心——我们对事件的想法决定内心的感受。
+@char lan.confident
+lan.confident: 是，我现在感觉清晰多了。我确实为家里、为邻居做了不少事，不能因为一次气话就全盘否定自己。
+@char yue.enthusiastic
+yue.enthusiastic: 那就好！兰姐你看今天的花材多新鲜，放在家里一定好看，你要不要继续做完？
+@char lan.smile
+lan.smile: 刚才我心很乱，根本没听讲解，得靠你俩带我了。
+@char yumei.enthusiastic
+yumei.enthusiastic: 没问题！我们一起做！
+@char lan.enthusiastic
+lan.enthusiastic: 今天真谢谢你们。其实这些方法讲座里都提过，只是情绪一上来，自己就乱了。
+@char yue.smile
+yue.smile: 所以平时多听、多学，关键时刻才能用得上。以后社区有心理健康讲座，咱们可以一起去。
+
+; 互动问题 Q5
+; Q5 setup
+@choice "那个太无聊了，我还是不喜欢听讲座。" set:Q5=0 goto:.5Wrong
+@choice "我学习能力差，听了也学不会" set:Q5=0 goto:.5Wrong
+@choice "以后我也要积极参加讲座，像悦姐一样帮助别人" set:Q5=1 stop
+# 5Finish
+@char lan.enthusiastic
+lan.enthusiastic: 之前看到通知我都基本无视，以后我也要去听听，这些方法很有效。
+@stop
+
+; --- 错误反馈分支 ---
+
+# 1Wrong
+@char yumei.concerned
+yumei.concerned: 不要只顾自己，也体谅一下兰姐的心情！
+@goto .1Finish
+
+# 2Wrong
+@char yue.concerned
+yue.concerned: 陷入消极情绪时，我们很难看到事情积极的一面。
+@goto .2Finish
+
+# 3Wrong
+@char yue.remind
+yue.remind: 这样的技巧称之为正念，正念技巧就是帮助我们与情绪保持距离，进行观察。
+@goto .3Finish
+
+# 4Wrong
+@char yue.concerned
+yue.concerned: 事件不是让我们难过的直接原因，想法才是！
+@goto .4Finish
+
+# 5Wrong
+@char yumei.concerned
+yumei.concerned: 积极学习心理健康知识，不仅能助人也能助己。
+@goto .5Finish
+
+; --- 蓝医生小贴士模块 ---
+@printer doc
+@char doc avatar:doc visible:false
+doc: 蓝医生小贴士
+doc: 情绪自助指南：两个改变感受的简单方法
+doc: 
+doc: 1. 正念觉察法
+doc: 情绪如天气，不必对抗，只需觉察。试试“五感锚定”：依次说出周围看到的、听到的、触摸到的事物，将注意力带回当下。呼吸时放慢节奏，情绪就会自然平缓。
+doc: 
+doc: 2. 情绪ABC：想法重塑法
+doc: 决定感受的往往不是事件本身，而是你如何看待它。换一种想法，情绪也会随之改变。
+doc: 
+doc: 当你感到低落时，可自问：
+doc: • 刚才发生了什么？（A）
+doc: • 我是怎么想的？（B）
+doc: • 有没有另一种更温和的看法？（新B）
+@hideChars
+@bgm Gwin loop:false
+@set StoryName="换个想法，心情换季"
+@set OneStoryScore=Q1+Q2+Q3+Q4+Q5
+@set OneStoryScore=OneStoryScore*60
+@showUI GameFinish
+@stop

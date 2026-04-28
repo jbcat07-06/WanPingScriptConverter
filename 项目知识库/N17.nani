@@ -1,0 +1,880 @@
+; 设置默认对话框
+
+@printer wp
+
+; 修改为标题画面UI名字
+
+@showUI S17Title
+
+@wait 1
+
+; 播放标题音乐
+
+@bgm S17T loop:false
+
+@wait 3
+
+; 修改为第一个场景，场景名.文件夹
+
+@back lakeside id:xiaoQu
+
+; 隐藏标题画面UI
+
+@hideUI S17Title
+
+; 1-1
+
+阳光明媚，温度宜人，微风和煦，又到了适合出门旅游的好时节。
+
+今天，大刘约建国、玉梅和悦姐出来，说最近天气暖和，阳光很好，想着商量选个地方一起去旅游几天，放松一下！建国到的时候，玉梅已经到了。
+
+@char yumei.handsup avatar:yumei pos:20,0,50 
+; 挥手打招呼（复用原有）
+
+@char jian.enthusiastic avatar:jian pos:120,0,51 
+; 开心问候（复用原有）
+
+@animate jian posX:120,45 time:0,2 
+
+yumei: 建国，有两天没见啦！
+
+jian: 玉梅好久不见！
+
+@char yumei.standard avatar:yumei 
+; 自然常态（复用原有）
+
+yumei: 大刘以往都很准时的，今天怎么还没到啊，要不要打个电话？
+
+嘟….嘟….嘟
+
+@char liu.call avatar:liu pos:75,0,51 
+; 通话状态（复用原有）
+
+liu: 喂，玉梅？
+
+yumei: 大刘，你怎么还没到？我们今天不是约了商量旅游的事吗？
+
+liu: 我知道的，我刚去医院配药，马上就到了。
+
+yumei: 好的大刘，我和建国等你。
+
+@hide liu
+
+@char jian.standard avatar:jian 
+; 自然常态（复用原有）
+
+jian: 诶悦姐怎么也还没到，家里是不是有什么事情耽搁了？
+
+yumei: 是呀，也可能是悦姐不爱出门不太认识路，我来打个电话问问。
+
+玉梅正准备拨打电话，悦姐出现了。
+
+@char yue.enthusiastic avatar:yue pos:120,0,49.9 
+; 开心问候（复用原有）
+
+@animate yue posX:120,75 time:0,2 
+
+yue: 不好意思啊玉梅、建国，我出门有点迟了。
+
+@char yumei.handsup avatar:yumei 
+; 挥手表示没关系（复用原有）
+
+yumei: 诶哟，没事。
+
+@showUI LoadingUI
+
+; 隐藏所有
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back lakeside id:xiaoQu
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 1-2
+
+玉梅、建国和悦姐在等待大刘，过了一会儿大刘终于赶来了。
+
+@char yumei.standard avatar:yumei pos:18,0,50 
+; 自然常态（复用原有）
+
+@char jian.enthusiastic avatar:jian pos:60,0,51 
+; 见到朋友开心（复用原有）
+
+@char yue.enthusiastic avatar:yue pos:80,0,49.9 
+; 见到朋友开心（复用原有）
+
+@char liu.sad avatar:liu pos:-20,0,51 
+; 疲惫状态（新增）
+
+@animate liu posX:-20,35 time:0,2 
+
+liu: 今天周五，明后天要放假了，所以医院配药的人很多。
+
+yumei: 那你可以下周去呀，着急什么？
+
+@char liu.concerned avatar:liu 
+; 担忧解释
+
+liu: 哎呀，前两天家里事情多没去医院，今天再不去配药，周末就要断药了。
+
+@char yumei.standard avatar:yumei 
+; 随口回应
+
+yumei: 少吃个一两天没什么关系啦！
+
+建国会和玉梅说什么？
+
+; 选项A 如果这是正确选项 set:Q1=1 （如果本题是第二道选择题Q2，以此类推Q3、Q4、Q5）如果这是错误选项 set:Q1=0 goto:.1Wrong
+
+@choice 少吃个两顿没啥影响。 goto:.1Wrong set:Q1=0
+
+; 选项B
+
+@choice 药不能随便就停了。 set:Q1=1
+
+; 选项C
+
+@choice 不说话… goto:.1Wrong set:Q1=0
+
+@stop
+
+# 1Finish
+
+@char liu.nervous avatar:liu 
+; 焦急反驳
+
+liu: 诶哟玉梅！不按时吃药，会睡不着觉，情绪也会烦躁的！
+
+@char yumei.confused avatar:yumei 
+; 怀疑不解
+
+yumei: 啊，大刘，没这么严重吧，和少吃药没关系吧。
+
+@char yue.serious avatar:yue 
+; 认真劝说
+
+yue: 是呀玉梅，少吃药会睡不着觉的。
+
+@char yumei.standard avatar:yumei 
+; 不以为然
+
+yumei: 诶哟，你俩太大惊小怪了。
+
+@char liu.serious avatar:liu 
+; 急切提醒
+
+liu: 怎么能随随便便停药、减药呢！
+
+@char yumei.angry avatar:yumei 
+; 略带不耐烦
+
+yumei: 偶尔一两次没有太大关系啦，你这个人就是太较真！
+
+@char liu.angry avatar:liu 
+; 不赞同
+
+liu: 玉梅啊，你怎么对自己的身体这么随便，对自己的毛病也是胡乱处理啊！
+
+@char yumei.angry avatar:yumei 
+; 不服气
+
+yumei: 什么胡乱处理，哎呀你怎么这么烦人，小题大做的…… 
+
+@char jian.remind avatar:jian 
+; 调解劝说
+
+jian: 好了好了俩人都别吵啦，我们先看看去哪里旅游吧。
+
+@char yue.encouraging avatar:yue 
+; 温和提议
+
+yue: 时间也差不多了。我们找个地方坐下来边吃边聊吧！
+
+@char yumei.standard avatar:yumei 
+; 平复情绪
+
+yumei: 那就先去吃饭吧！
+
+@showUI LoadingUI
+
+; 隐藏所有
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back day id:canteen
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 2-1
+
+四人来到餐厅，点完餐之后，四人边等菜边商量后续的旅行计划。
+
+@char yumei.standard avatar:yumei pos:18,0,50 
+; 放松状态
+
+@char liu.enthusiastic avatar:liu pos:35,0,51 
+; 兴致勃勃
+
+@char jian.surprise avatar:jian pos:60,0,51 
+; 期待旅行
+
+@char yue.standard avatar:yue pos:80,0,49.9 
+; 随和状态
+
+liu: 吃完饭去爬山，你们觉得怎么样？
+
+@char yumei.worry avatar:yumei 
+; 犹豫纠结
+
+yumei: 爬山啊，会不会太累了。
+
+yue: 我都可以的。
+
+liu: 那去海边看看。
+
+@char yumei.worry avatar:yumei 
+; 继续犹豫
+
+yumei: 海边是不是风太大了。
+
+liu: 那找个江南水乡吧，气候宜人。
+
+@char yumei.standard avatar:yumei 
+; 敷衍回避
+
+yumei: 再看看，再看看吧……
+
+@char liu.sad avatar:liu 
+; 略带失望
+
+liu: 菜来了，我们先吃。
+
+@char jian.standard avatar:jian 
+; 随意回应
+
+jian: 先吃饭吧。
+
+@showUI LoadingUI
+
+; 隐藏所有
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back compartment id:canteen
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 2-2
+
+终于上菜了，上菜的时候，服务员不小心把汤洒在玉梅的衣服上了。
+
+@char liu.standard avatar:liu pos:15,0,51 
+; 放松状态
+
+@char jian.standard avatar:jian pos:35,0,51 
+; 平静状态
+
+@char yumei.standard avatar:yumei pos:70,0,50 
+; 正常状态
+
+@char yue.standard avatar:yue pos:50,0,49.9 
+; 平静状态
+
+@char waiter.standard avatar:waiter pos:120,0,51 
+; 正常服务（复用原有）
+
+@animate waiter posX:120,85 time:0,2 
+@hide yumei
+@char yumeiAnimation.yumeiangrynoloop avatar:yumei pos:70,0,50 
+; 生气不满
+@char liu.surprise avatar:liu 
+; 意外惊讶
+
+yumeiAnimation: 诶，你这服务员怎么搞的，汤洒在我衣服上了！
+@hide yumeiAnimation
+@char yumei.angry pos:70,0,50 
+
+@char waiter.worry avatar:waiter 
+; 愧疚道歉
+
+waiter: 不好意思，不好意思。
+
+@char yumei.angry avatar:yumei 
+; 愤慨不满
+
+yumei: 不好意思有啥用。
+
+waiter: 我带您去卫生间清洗一下.
+
+@char yumei.angry avatar:yumei 
+; 不满抱怨
+
+yumei: 洗了也有味道啊，你们经理呢？
+
+建国会怎么做呢？
+
+@choice 和玉梅一起责备服务员。 goto:.2Wrong set:Q2=0
+
+; 选项B
+
+@choice 不说话。 goto:.2Wrong set:Q2=0 
+
+; 选项C
+
+@choice 劝说玉梅好好处理问题。 set:Q2=1 
+
+@stop
+
+# 2Finish
+
+@char liu.remind avatar:liu 
+; 调解劝说
+
+liu: 好了好了，玉梅，怎么这么大火气。
+
+@char yue.encouraging avatar:yue 
+; 安慰劝解
+
+yue: 是呀玉梅，别生气了。
+
+@char liu.concerned avatar:liu 
+; 关心担忧
+
+liu: 玉梅，你状态不对呀，你这两天有去公园里散散步吗？
+
+@char yumei.sad avatar:yumei 
+; 孤单落寞
+
+yumei: 没有，最近我儿子和女儿都出去了，就我一个人在家。
+
+@char liu.concerned avatar:liu 
+; 追问确认
+
+liu: 玉梅，说实话，你最近是不是因为家里人不在，所以就没有好好吃药？
+
+@char yumei.resist avatar:yumei 
+; 辩解防御
+
+yumei: 我的病已经好了，不需要吃药了，别管我了。
+
+@showUI LoadingUI
+
+; 隐藏所有
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back door id:yumeiHome
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 2-3
+
+吃好饭，大家陪着玉梅一起回家，大刘一个健步冲进门。
+
+@char yue.standard avatar:yue pos:85,0,49.9 
+; 放松状态
+
+@char jian.standard avatar:jian pos:65,0,51 
+; 平静状态
+
+@char liu.nervous avatar:liu pos:40,0,51 
+; 急切匆忙
+
+@char yumei.confused avatar:yumei pos:20,0,50 
+; 疑惑不解
+
+yumei: 大刘，你这么急干嘛？
+
+@char liu.concerned avatar:liu 
+; 焦急担忧
+
+liu: 玉梅，家里还有剩余的药吗？
+
+yumei: 好像还有一点点，我找找吧。
+
+@char liu.serious avatar:liu 
+; 坚持催促
+
+liu: 你先把药吃了！
+
+@char yumei.resist avatar:yumei 
+; 抗拒抵触
+
+yumei: 我真觉得自己病好了，吃了我反而想睡觉，人不精神了。
+
+@char yue.encouraging avatar:yue 
+; 耐心劝说
+
+yue: 玉梅你听话，还是把药吃了。
+
+建国会说什么呢？
+
+@choice 那就先不吃。 goto:.3Wrong set:Q3=0
+
+; 选项B
+
+@choice 不说话。 goto:.3Wrong set:Q3=0
+
+; 选项C
+
+@choice 药还是得吃，不能自己不想吃就不吃了。 set:Q3=1
+
+@stop
+
+# 3Finish
+
+@char liu.confident avatar:liu 
+; 坚决果断
+
+liu: 那好，我给金医生打个电话，听听医生什么意见吧。
+
+嘟….嘟….嘟
+
+@hide jian
+
+@hide yue
+
+@char drjin.call avatar:drjin pos:70,0,52 
+; 通话状态（复用原有逻辑）
+
+drjin: 大刘，怎么了？
+
+@char liu.concerned avatar:liu 
+; 如实告知
+
+liu: 金医生，玉梅这两天又自己随随便便把药停了。
+
+@char drjin.serious avatar:drjin 
+; 不赞同
+
+drjin: 这怎么可以，玉梅现在身体有什么不舒服吗？
+
+@char yumei.confident avatar:yumei 
+; 坚持己见
+
+yumei: 金医生，我觉得我的病已经好了，不用吃药了。
+
+@char drjin.smile avatar:drjin 
+; 耐心解释
+
+drjin: 玉梅，我跟你打个比方啊。你看那些戴眼镜的人，戴着眼镜，他们能看清楚东西；摘了眼镜，他们还能看清楚吗？你状况很不错，是因为你规律服药；如果停了药，就相当于把眼镜扔了，你可能也看不清楚了。
+
+@char liu.encouraging avatar:liu 
+; 赞同附和
+
+liu: 对呀，金医生说得对！玉梅家里人最近不在家，她觉得自己状况不错就擅自把药停了，但今天我们在外面吃饭，发现玉梅今天情绪变得很不稳定。
+
+@char yumei.worry avatar:yumei 
+; 略带烦躁
+
+yumei: 我是觉得自己好了，而且我也老记不住吃药，老是要家里人提醒，很麻烦。
+
+@char drjin.serious avatar:drjin 
+; 严肃提醒
+
+drjin: 你还是下午去医院找刘医生，看看是不是要调整药物，你可不能自行停药，自行停药很危险的。
+
+@char yumei.standard avatar:yumei 
+; 顺从答应
+
+yumei: 好的，我去看看，谢谢金医生啊。
+
+@char drjin.smile avatar:drjin 
+; 礼貌回应
+
+drjin: 不客气。
+
+@showUI LoadingUI
+
+; 隐藏所有
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back livingroom id:yumeiHome
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 2-4
+
+三人放心不下玉梅，监督玉梅吃了药。
+
+@char yue.smile avatar:yue pos:80,0,49.9 
+; 放心释然
+
+@char jian.smile avatar:jian pos:60,0,51 
+; 放心释然
+
+@char liu.smile avatar:liu pos:35,0,51 
+; 放心释然
+
+@char yumei.tired avatar:yumei pos:18,0,50 
+; 疲惫乏力
+
+liu: 玉梅你刚刚吃药，先睡一会。
+
+yumei: 好的，我睡个午觉。
+
+@char yue.remind avatar:yue 
+; 温和提醒
+
+yue: 玉梅，那你自己定个闹钟，下午别忘了去医院找刘医生。
+
+@char yumei.standard avatar:yumei 
+; 随口答应
+
+yumei: 行，知道了。
+
+建国觉得玉梅应该去医院吗?
+
+@choice 应该去。 set:Q4=1
+
+; 选项B
+
+@choice 可以再看看再说。 goto:.4Wrong set:Q4=0
+
+; 选项C
+
+@choice 不确定。 goto:.4Wrong set:Q4=0
+
+@stop
+
+# 4Finish
+
+@char liu.concerned avatar:liu 
+; 体贴提议
+
+liu: 还是我们陪你去吧，你家里也没人。
+
+@char yumei.standard avatar:yumei 
+; 礼貌推辞
+
+yumei: 没事，太麻烦了。
+
+@char yue.enthusiastic avatar:yue 
+; 热情提议
+
+yue: 没关系，我们一会来找你一起去，反正我们要去旅行，也得去多备点药。
+
+@showUI LoadingUI
+
+; 隐藏所有
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back door id:yumeiHome
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 3-1
+
+两个小时后，大刘、建国和悦姐三人来到玉梅家门口。
+
+@char yue.enthusiastic avatar:yue pos:80,0,49.9 
+; 期待见面
+
+@char jian.standard avatar:jian pos:60,0,51 
+; 平静状态
+
+@char liu.smile avatar:liu pos:35,0,51 
+; 心情愉悦
+
+咚...咚...咚...
+
+@char liu.confused avatar:liu 
+; 疑惑不解
+
+liu: 玉梅怎么不开门,人呢?
+
+咚...咚...咚...
+
+@char yue.worry avatar:yue 
+; 担忧不安
+
+yue: 玉梅不会是睡了还没醒吧？
+
+@char jian.standard avatar:jian 
+; 务实提议
+
+jian: 你给她打个电话看看。
+
+嘟...嘟...嘟...
+
+@char liu.nervous avatar:liu 
+; 急切呼喊
+
+liu: 玉梅啊，你开门。
+
+电话那头传来金医生的声音，玉梅去医院了。
+
+@showUI LoadingUI
+
+; 隐藏所有
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back jingwei id:hospital
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 3-2
+
+大刘、建国和悦姐匆匆赶到医院，在医院大门口看到了金医生。
+
+@char yue.worry avatar:yue pos:80,0,49.9 
+; 焦急担忧
+
+@char jian.concerned avatar:jian pos:60,0,51 
+; 关心担忧
+
+@char liu.worry avatar:liu pos:40,0,51 
+; 担忧不安
+
+@char drjin.standard avatar:drjin pos:18,0,50 
+; 平静回应
+
+yue: 金医生，玉梅她现在怎么样啦？
+
+@char drjin.standard avatar:drjin 
+; 如实告知
+
+drjin: 病情有反复，情绪有些不稳定。 
+
+@char liu.concerned avatar:liu 
+; 印证担忧
+
+liu: 我就知道玉梅这样会出问题！
+
+liu: 玉梅人呢？
+
+drjin: 在评估诊室门口排队呢。
+
+@char liu.enthusiastic avatar:liu 
+; 坚决行动
+
+liu: 建国、悦姐，走，咱们进去看看！
+
+@showUI LoadingUI
+
+; 隐藏所有
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back consultationroom id:hospital
+
+@wait 1
+
+@hideUI LoadingUI
+
+玉梅在评估诊室里做检查，建国、悦姐和大刘过来看看玉梅的情况。
+
+@char liu.worry avatar:liu pos:15,0,51 
+; 焦急担忧
+
+@char jian.concerned avatar:jian pos:40,0,51 
+; 关心担忧
+
+@char yue.worry avatar:yue pos:60,0,49.9 
+; 担忧不安
+
+@char yumei.sad avatar:yumei pos:85,0,50 
+; 难过委屈
+
+yue: 玉梅你怎么啦？怎么自己来医院了？
+
+@char yumei.angry avatar:yumei 
+; 激动烦躁
+
+yumei: 我在家睡觉，感觉楼上一直咚咚咚地吵，觉得大脑里有声音在骂我，我就生气了，上去找他们理论，没控制好自己的脾气就跟他们吵起来了。
+
+jian: 那怎么就来医院了呢？
+
+@char yumei.standard avatar:yumei 
+; 解释说明
+
+yumei: 邻居找了居委会调解员，金医生正好在居委会，了解情况后就建议我到去精卫中心看看医生。
+
+建国觉得玉梅需要去专科医院就诊吗？
+
+@choice 需要。 set:Q5=1
+
+; 选项B
+
+@choice 不需要。 goto:.5Wrong set:Q5=0
+
+@stop
+
+# 5Finish
+
+@char liu.standard avatar:liu 
+; 询问情况
+
+liu: 轮到你了吗？
+
+yumei: 下一个就是了。
+
+@char jian.encouraging avatar:jian 
+; 鼓励安抚
+
+jian: 那你先进诊室。
+
+@showUI LoadingUI
+
+; 隐藏所有
+
+@hideAll remove:true
+
+; 加载新场景的背景
+
+@back consultationroom id:hospital
+
+@wait 1
+
+@hideUI LoadingUI
+
+@char drliu.standard avatar:drliu pos:70,0,50 
+; 专注倾听
+
+@char yumei.nervous avatar:yumei pos:-20,0,50 
+; 紧张不安
+
+@animate yumei posX:-20,40 time:0,2
+
+@char drliu.standard avatar:drliu 
+; 如实告知
+
+drliu: 玉梅啊，前一段时间你一直按时服药，病情很稳定，本来下个月准备和你沟通进入下一个病情稳定、药量降低的疗程。现在根据评估的结果，稳定期药物调整需要延迟了。
+
+@char yumei.sad avatar:yumei 
+; 后悔愧疚
+
+yumei: 最近家里没人提醒，我老是忘记服药，后来觉得忘记吃药也没问题，就想着病好了，过两天出去旅游，带药也不方便，就停了。 
+
+@char drliu.standard avatar:drliu 
+; 耐心建议
+
+drliu: 碰到情况一定要和医生沟通，如果老是记不住服药，可以使用长效药物，一月或三月使用一次药物，但千万不能擅自停药，否则就是前功尽弃。
+
+@char drliu.serious avatar:drliu 
+; 强调提醒
+
+drliu: 如果对长期使用药物有一些想法可以和医生商量，在医生的帮助下，才能确保你的想法能安全实现。
+
+@char yumei.confident avatar:yumei 
+; 坚定表态
+
+yumei: 我知道了医生，我回去之后一定听您的话按时服药，遇到问题多和医生商量。
+
+@printer doc
+
+@char doc avatar:doc visible:false
+
+; 修改具体内容即可
+
+doc: 蓝医生小贴士
+
+doc: 精神分裂症是一种慢性疾病，需要长期规范服药治疗，但并非不可治愈。经过正规的系统治疗，经过专业评估达到了一定的疗效，而且维持治疗一定时间之后是可以在医生指导下进行药物逐渐减量。但是停药是要很慎重的，有的患者甚至需要终身服药，这要因人而异，但不能自行停药。
+
+doc: 一般来说，停药越早，复发越快，复发率越高，因不规律用药、自行减量也是多数精神分裂症患者反复发作的重要原因之一，反复发作的患者一定是需要长期服药，对于无法保证按时按量服药的患者，可以选择注射长效针剂。建议服药期间同时做到以下方面，才能为减药做准备： 
+
+doc: （1）科学合理的饮食结构，多吃水果和蔬菜
+
+doc: （2）坚持力所能及的劳动
+
+doc: （3）锻炼体质
+
+doc: （4）健康的生活方式
+
+doc: （5）定期复诊医患沟通，调整药物治疗方案
+
+doc: （6）定期复查药物浓度和生化检查
+
+doc: （7）保持良好生活态度和培养爱好，维持积极开朗心情
+
+doc: 需要注意的是，以上方法应该与医生的指导和建议相结合，不能自行停药或调整药量。精神分裂症患者的药物治疗需要长期进行，应该在医生的指导下逐步调整哦。
+
+@showUI GameFinish
+
+; 播放胜利音乐
+
+@bgm Gwin loop:false
+
+; 引号里改成故事名字
+
+@set StoryName="旅行前的风波"
+
+@set OneStoryScore=Q1+Q2+Q3+Q4+Q5
+
+@set OneStoryScore=OneStoryScore*60
+
+@stop
+
+# 1Wrong
+
+; 错误提示
+
+医生提示精神分裂症患者需要长期规范服药治疗，尤其是反复发作的患者，不能自行停药或者调整药量。
+
+@goto .1Finish
+
+# 2Wrong
+
+; 错误提示
+
+玉梅的脾气一直很好，感觉她今天有点反常，究竟是怎么回事。
+
+@goto .2Finish
+
+# 3Wrong
+
+; 错误提示
+
+调药、停药一定要听从医生的建议，不能擅自作主！
+
+@goto .3Finish
+
+# 4Wrong
+
+; 错误提示
+
+药不能随便吃，严格遵医嘱，才是对自己的健康负责。
+
+@goto .4Finish
+
+# 5Wrong
+
+; 错误提示
+
+玉梅的表现很明显是病情复发了，要及时就医呀！
+
+@goto .5Finish

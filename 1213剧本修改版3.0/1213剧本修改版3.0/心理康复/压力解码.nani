@@ -1,0 +1,171 @@
+@printer wp
+@showUI S20Title
+@wait 1
+@bgm S20T loop:false
+@wait 3
+@back lawn2 id:park
+@hideUI S20Title
+
+@char jian pos:30,0,49.80 pose:ns
+@char liu pos:65,0,49.80 pose:ns
+@char wang pos:50,0,49.80 pose:ns
+
+jian.concerned pos:30,0,49.80: 大刘，你最近脸色可不太好啊，黑眼圈都挂到下巴了！
+liu.worry pos:65,0,49.80: 别提了，连续加班一个月，孩子补习班还要接送，家里水管还漏了……
+wang.laugh pos:50,0,49.80: 你这是典型的中年危机套餐啊！
+jian.concerned pos:30,0,49.80: 大刘，上次咱们不是聊过压力的事情吗？怎么又搞成这样？
+liu.serious pos:65,0,49.80: 唉，我现在像被一堆石头压着，喘不过气，但又说不清哪块最重。
+wang.remind pos:50,0,49.80: 怪我们，上次没讲完，刚好今天咱们接着唠压力管理！
+
+; Q1: 压力管理是什么？ (C is the most comprehensive answer)
+@choice "A.提升个体的心理健康和工作效率" set:Q1=0 goto:.1Wrong
+@choice "B.缓解消除压力带来的负面影响" set:Q1=0 goto:.1Wrong
+@choice "C.对压力进行识别、评估、控制和调节的过程" set:Q1=1
+@stop
+
+# 1Finish
+liu.confused pos:65,0,49.80: 原来如此，那有什么好的方法能管理压力呢？
+jian.smile pos:30,0,49.80: 别急，找个地方坐下来慢慢聊，早餐没吃吧。
+wang.enthusiastic pos:50,0,49.80: 走，我们边吃边聊。
+
+@char jian pos:30,0,49.80 pose:ns
+@char liu pos:65,0,49.80 pose:ns
+@char wang pos:50,0,49.80 pose:ns
+
+@back day1 id:street transition:Ripple
+@char jian pos:30,0,49.80 pose:ns
+@char liu pos:65,0,49.80 pose:ns
+@char wang pos:50,0,49.80 pose:ns
+
+wang.concerned pos:50,0,49.80: 大刘，你刚说水管漏了都烦，这些小事也算压力？
+liu.angry pos:65,0,49.80: 当然！小事堆多了，比大项目还磨人！
+jian.confused pos:30,0,49.80: 那你觉得生活中哪些事最容易让人压力爆棚？
+liu.shocked pos:65,0,49.80: 房贷催款、老板甩锅、孩子成绩……哦对，还有堵车！
+@sfx HandSlap
+
+; Q2: 最容易让人压力爆棚的事？ (A is the designated answer for Q2=1)
+@choice "A.家庭经济压力" set:Q2=1
+@choice "B.工作压力" set:Q2=0 goto:.2Wrong
+@choice "C.身体健康状况" set:Q2=0 goto:.2Wrong
+@choice "D.日常琐事、家庭矛盾等" set:Q2=0 goto:.2Wrong
+@stop
+
+# 2Finish
+jian.serious pos:30,0,49.80: 每个人对于日常压力都有一定的承受能力，但如果很多压力事件在一段时间内同时发生，压力就会有积累效应。
+wang.remind pos:50,0,49.80: 比如一个人在短期内接连遇到了一系列的问题，就像大刘你，这些问题带来的压力不断积累，会让人如不堪重负的骆驼，最终可能造成心身健康问题。
+liu.worry pos:65,0,49.80: 怎么判断自己是不是被压力缠上了，出问题了呢？
+
+; Q3: 压力识别方法？ (A is the designated answer for Q3=1)
+@choice "A.身体信号：头痛、失眠、心慌、肠胃不适" set:Q3=1
+@choice "B.情绪信号：烦躁、易怒、紧张、焦虑、抑郁" set:Q3=0 goto:.3Wrong
+@choice "C.认知信号：记忆力下降、注意力不集中、优柔寡断、判断力下降" set:Q3=0 goto:.3Wrong
+@stop
+
+# 3Finish
+jian.remind pos:30,0,49.80: 我有个法子——如果你总失眠、易怒，或者胃疼查不出毛病，八成是压力作祟。
+liu.nervous pos:65,0,49.80: 是啊，我最近就有点失眠，黑眼圈都出来了。
+wang.smile pos:50,0,49.80: 所以今天咱们得好好教教你，你请客哈？
+liu.happy pos:65,0,49.80: 没问题。
+jian.enthusiastic pos:30,0,49.80: 其实这些我们也是请教了金医生才知道的。今天我也当一回大刘的医生了。
+wang.concerned pos:50,0,49.80: 大刘，你最想了解啥？我们有的放矢。
+liu.confused pos:65,0,49.80: 道理多少懂点儿，可怎么预防这些破事儿压垮人？
+
+; Q4: 生活中预防压力的技巧？ (A is the designated answer for Q4=1)
+@choice "A.健康生活基础：规律作息、充足睡眠、营养均衡、适度运动" set:Q4=1
+@choice "B.时间管理、问题解决、就事论事、学会果断" set:Q4=0 goto:.4Wrong
+@choice "C.积极乐观、兴趣爱好转移注意力、劳逸结合" set:Q4=0 goto:.4Wrong
+@choice "D.掌握社交技能、改善认知、学习放松技巧、学会求助" set:Q4=0 goto:.4Wrong
+@stop
+
+# 4Finish
+liu.shocked pos:65,0,49.80: 有这么多方法啊。我都快记不住了。
+jian.confident pos:30,0,49.80: 放心，你看，我的小本本上都记着呢。到时候咱们一起制作一张卡片什么的。你们觉得哪些应对方式最管用？哪些是坑？
+wang.angry pos:50,0,49.80: 我有时候会剪纸放松一下，但有人抽烟酗酒，越搞越糟！
+liu.sad pos:65,0,49.80: 我试过憋着不说，结果差点和老婆吵崩……
+
+; Q5: 那你们平时都是怎么缓解压力的？ (A is the designated answer for Q5=1)
+@choice "A.好友聚会、聊天" set:Q5=1
+@choice "B.运动：跑步、瑜伽、健身等" set:Q5=0 goto:.5Wrong
+@choice "C.看书、音乐、电影等感兴趣的事情" set:Q5=0 goto:.5Wrong
+@choice "D.去看医生" set:Q5=0 goto:.5Wrong
+@stop
+
+# 5Finish
+jian.enthusiastic pos:30,0,49.80: 那咱们总结个“压力生存指南”吧，每人贡献一条！
+wang.thumb pos:50,0,49.80: 定期运动，别让身体生锈！
+liu.confident pos:65,0,49.80: 学会说“不”，别当老好人！
+jian.remind pos:30,0,49.80: 写压力日记，把石头一块块搬开！
+
+@back day2 id:street transition:Fade
+@char jian pos:30,0,49.80 pose:ns
+@char liu pos:65,0,49.80 pose:ns
+@char wang pos:50,0,49.80 pose:ns
+
+wang.concerned pos:50,0,49.80: 大刘，感觉怎么样？
+liu.smile pos:65,0,49.80: 今天聊完，感觉心里松快多了。
+jian.serious pos:30,0,49.80: 刚刚你们聊到了剪纸和酗酒发泄压力。大刘，为什么剪纸可以，酗酒不可取？
+liu.helpless pos:65,0,49.80: 老王，你看建国又考我。得了，建国兄，请说。
+wang.enthusiastic pos:50,0,49.80: 因为喝酒就是逃避解决问题，是不合理的缓解压力方式啊。
+liu.confused pos:65,0,49.80: 做自己感兴趣的事来缓解压力是合理的。那还有什么是合理与不合理的？
+jian.remind pos:30,0,49.80: 通常来说，合理应对方式叫积极策略，不合理应对方式叫消极策略。
+
+; Q6: 不合理应对方式（消极策略）有哪些？ (A is the designated answer for Q6=1)
+@choice "A.逃避与压抑：拖延任务、沉迷娱乐游戏、物质滥用（酗酒）" set:Q6=1
+@choice "B.指责与推诿：职场甩锅、忽略情感需求" set:Q6=0 goto:.6Wrong
+@choice "C.过度自我批评：设定不切实际的高标准、过度自责懊悔" set:Q6=0 goto:.6Wrong
+@choice "D.情绪化反应：暴怒、暴饮暴食、过度消费" set:Q6=0 goto:.6Wrong
+@stop
+
+# 6Finish
+liu.sad pos:65,0,49.80: 唉，原来我踩了这么多坑啊。
+jian.encouraging pos:30,0,49.80: 压力这玩意，就像影子，你跑它也跑，但转过身，光就在前面。
+wang.cheer pos:50,0,49.80: 下周末爬山去！谁放鸽子谁请客！
+@sfx Clap
+@wait 1
+@hideChars
+@goto .Tips
+
+; --- 错误反馈区 ---
+
+# 1Wrong
+jian.remind: 压力管理不仅仅是提升效率或缓解负面影响，它是一个对压力进行识别、评估、控制和调节的综合过程。
+@goto .1Finish
+
+# 2Wrong
+jian.remind: 压力来源多种多样，房贷、工作、健康问题甚至日常琐事都可能累积压力，让你爆棚。
+@goto .2Finish
+
+# 3Wrong
+jian.remind: 压力识别涉及身体、情绪和认知三个层面的信号。如果感觉头痛、易怒或记忆力下降，都需要警惕。
+@goto .3Finish
+
+# 4Wrong
+jian.remind: 预防压力的技巧包括保持健康生活基础、高效的时间管理、积极乐观的心态以及掌握社交技能并学会求助。
+@goto .4Finish
+
+# 5Wrong
+jian.remind: 缓解压力的方式多种多样，包括寻求社交支持、进行运动、发展兴趣爱好，以及必要时去看医生。
+@goto .5Finish
+
+# 6Wrong
+jian.remind: 消极策略包括逃避、指责、过度自我批评和情绪化反应。这些方式都会让问题更糟。
+@goto .6Finish
+
+; --- 蓝医生小贴士模块 ---
+
+# Tips
+@printer doc
+@char doc avatar:doc visible:false
+doc: 蓝医生小贴士
+doc: 管理日常压力是一个综合性的过程，涉及心理调适、生活方式调整以及寻求外部支持等多个方面。
+doc: 以下是一些实用的策略，帮助你更好地管理日常压力：
+doc: 1. 压力是生活的一部分，接受它的存在，而不是试图逃避或否认。
+doc: 2. 保持健康的生活习惯，发展自己的兴趣爱好，劳逸结合。 
+doc: 3. 学习深呼吸、冥想、瑜伽、肌肉放松等放松技巧。
+doc: 4. 保持乐观的心态，避免消极的自我对话。当发现自己难以应对压力时，试着与身边的亲朋好友、专业人士分享你的感受。
+@showUI GameFinish
+@bgm Gwin loop:false
+@set StoryName="压力解码"
+@set OneStoryScore=Q1+Q2+Q3+Q4+Q5+Q6
+@set OneStoryScore=OneStoryScore*60
+@stop

@@ -1,0 +1,176 @@
+@printer wp
+@showUI S18Title
+@wait 1
+@bgm S18T loop:false
+@wait 3
+@back classroom id:yangguang
+@hideUI S18Title
+@set Q1=0
+@set Q2=0
+@set Q3=0
+@set Q4=0
+
+; 第一幕：阳光心园教室
+@char jian standard pos:30,0,49.80 pose:ns
+@char liu concerned pos:70,0,49.80
+liu: 建国，老王今天又没来。
+@char jian worry
+jian: 他是不是有啥事了
+@char liu worry
+liu: 建国，要不我们一会去老王家看看他吧？
+@char jian enthusiastic
+jian: 可以，我们快走吧！
+@hideChars
+@wait 1
+
+; 第二幕：老王家客厅
+@back living1 id:wangHome
+@char jian standard pos:20,0,49.80 pose:ns
+@char liu concerned pos:45,0,49.80
+@char wang resist pos:75,0,49.80
+liu: 老王，你怎么在家也不去俱乐部啊？
+wang: 关你什么事？
+@char liu shocked
+liu: 老王，你怎么说话的，怎么个把月不见脾气比我还差了。
+@char wang angry
+wang: 怎么？你们来干嘛？
+@char liu serious
+liu: 我们是关心你，怕你出事，所以来看看你。
+@char wang helpless
+wang: 唉……
+@char liu encouraging
+liu: 怎么啦？和我们说说吧？
+@char wang worry
+wang: 我头昏昏沉沉的，非常不舒服，没力气，晚上睡不着，白天又很困，根本不想出门，也不想见人。
+@char liu panicked
+liu: 啊？是不是病了？走，我们去医院看看。
+@char jian standard
+jian: 你是不是失眠了
+@char wang sad
+wang: 我这情况都有一个月了，睡觉特别不好，每天晚上躺在床上，怎么都睡不着，有时候能睁着眼睛到天亮，有时候好不容易睡着了，又一直做梦，醒来更累了，还容易生气暴躁。
+
+; 互动问题 1
+老王描述的“彻夜难眠、多梦易醒、醒来更累”属于哪种类型的睡眠问题？
+@choice "正常的偶尔失眠" set:Q1=0 goto:.1Wrong
+@choice "睡眠障碍，可能是复发先兆" set:Q1=1 stop
+@choice "只是白天睡太多" set:Q1=0 goto:.1Wrong
+# 1Finish
+
+@char liu remind pos:45,0,49.80
+liu: 老王，你最近有按时吃药吗？
+@char wang confused pos:75,0,49.80
+wang: 有吧，我不太记得了。
+@char liu angry
+liu: 你这人我还不了解，肯定没有，老是忘记。
+@char wang resist
+wang: 那又怎样，我经常吃的。
+@char liu serious
+liu: 要按时按量才行。
+
+; 互动问题 2
+不规律服药可能对睡眠产生什么影响？
+@choice "会让睡眠更好" set:Q2=0 goto:.2Wrong
+@choice "没有影响" set:Q2=0 goto:.2Wrong
+@choice "可能导致睡眠结构紊乱，加重失眠" set:Q2=1 stop
+# 2Finish
+
+@char liu concerned pos:45,0,49.80
+liu: 可是你现在明显状态不对，你明天去门诊问问医生吧。
+@char wang helpless pos:75,0,49.80
+wang: 我不去，走不动。
+@char liu encouraging
+liu: 那下周的俱乐部，我和建国来接你，我们一起去，下周刘医生来，我们问问她。
+@char wang standard
+wang: 到时候再说吧。
+@hideChars
+@wait 1
+
+; 第三幕：老王家客厅 (一周后)
+@back living1 id:wangHome
+@char jian standard pos:20,0,49.80 pose:ns
+@char liu smile pos:45,0,49.80
+@char wang resist pos:75,0,49.80
+liu: 老王，走吧，我们一起去俱乐部。
+wang: 我走不动，你们去吧。
+
+; 互动问题 3
+建国会如何做？
+@choice "自己走" set:Q3=0 goto:.3Wrong
+@choice "坚持劝老王一起" set:Q3=1 stop
+@choice "劝一会儿，不行就自己走" set:Q3=0 goto:.3Wrong
+# 3Finish
+
+@char liu standard
+@char wang resist
+@char jian standard pose:ns
+大刘是个急性子，直接上去拉起老王往外走。
+@hideChars
+@wait 1
+
+; 第四幕：阳光心园俱乐部 (刘医生在场)
+@back classroom id:yangguang
+@char drliu serious pos:75,0,49.80
+@char wang confused pos:45,0,49.80
+@char liu concerned pos:20,0,49.80 pose:ns
+病友会轮到老王发言时，他说了自己这一个月来的情况和苦恼，想咨询刘医生这是什么情况。
+drliu: 这是典型的睡眠障碍，应该属于复发的先兆症状之一，长此以往可能会导致你的病情复发，到时候可能会比前一次更严重。
+@char wang confused
+wang: 那是为什么会这样呢？
+@char drliu remind
+drliu: 有可能是因为没有按时按量服药，或者因为一些原因，比如饮食不规律，经常吃辛辣、刺激性的食物，或者经常饮酒、喝咖啡等，导致之前的药对你效果不好了。
+
+; 互动问题 4
+以下哪种生活习惯可能加重睡眠障碍？
+@choice "晚上喝浓茶或咖啡" set:Q4=1 stop
+@choice "睡前适度散步" set:Q4=0 goto:.4Wrong
+@choice "可能导致睡眠结构紊乱，加重失眠" set:Q4=0 goto:.4Wrong
+# 4Finish
+
+@char wang shocked pos:45,0,49.80
+wang: 原来是这样。
+@hideChars
+@wait 1
+老王回去之后，反思了自己平时有意无意的漏服药和饮食放纵的情况，并设置了服药提醒闹钟，决心以后按时按量服药。
+@wait 1
+
+; 错误反馈区
+
+# 1Wrong
+@char drliu remind pos:50,0,49.80
+drliu: 持续出现的入睡困难、睡眠浅、多梦易醒等是典型的睡眠障碍，在康复期需警惕其作为复发先兆的可能。
+@goto .1Finish
+
+# 2Wrong
+@char drliu remind pos:50,0,49.80
+drliu: 精神类药物需保持血药浓度稳定，不规律服药易导致症状波动，睡眠障碍常是首发表现之一。
+@goto .2Finish
+
+# 3Wrong
+@char drliu smile pos:50,0,49.80
+drliu: 同伴支持更有利于患者病情的康复！
+@goto .3Finish
+
+# 4Wrong
+@char drliu remind pos:50,0,49.80
+drliu: 刺激性饮品、饮食不节、作息紊乱都可能干扰睡眠，康复期患者应尤其注意晚间饮食与作息规律。
+@goto .4Finish
+
+; 结尾模块：蓝医生小贴士
+@hideChars
+@printer doc
+@char doc avatar:doc visible:false
+
+doc: 蓝医生小贴士
+doc: 睡眠障碍是精神分裂症康复期常见的复发先兆之一，常表现为持续入睡困难、睡眠浅、多梦易醒、早醒等。这些症状不仅影响日间功能，也可能预示着病情的波动。康复期患者应重视睡眠变化，并注意以下几点：
+doc: ①保持规律服药，避免漏服或自行调药；
+doc: ②建立稳定的作息习惯，避免夜间刺激性饮食；
+doc: ③如持续出现睡眠问题，应及时记录并联系医生进行评估；
+doc: ④睡眠障碍是可干预的，早期识别与处理有助于防止病情复发。
+doc: 记住，良好的睡眠是康复的“守门人”。
+
+@showUI GameFinish
+@bgm Gwin loop:false
+@set StoryName="睡个好觉"
+@set OneStoryScore=Q1+Q2+Q3+Q4
+@set OneStoryScore=OneStoryScore*60
+@stop

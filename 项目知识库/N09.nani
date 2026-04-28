@@ -1,0 +1,256 @@
+; 设置默认对话框
+@printer wp
+
+; 调用标题画面
+@showUI S09Title
+; ----------------
+; 隐藏标题画面
+@wait 1
+@bgm S09T loop:false
+@wait 3
+@back park1 id:park
+@hideUI S09Title
+
+; 1-1
+; 地点：小区
+今天大刘约建国到强哥家去做客，大刘听说强哥要备考当地的公务员考试导致压力大，想小聚一下缓解下强哥的压力。两人带着买好的美食，约好在小区门口见！
+@char liu.standard avatar:liu pos:30,0,49.80
+@char jian.smile avatar:jian pos:70,0,49.80
+liu: 建国，好久不见！
+
+; 问题一
+建国是否向大刘打招呼
+@choice 大刘，来得挺早 set:Q1=1
+@choice 大刘，你还是老样子，这么开朗 set:Q1=1
+@choice 不打招呼 goto:.1Wrong set:Q1=0
+@stop
+# 1Finish
+
+liu: 强哥最近在备考公务员，忙得很，咱都好久没聚了。
+@char jian.encouraging avatar:jian pos:70,0,49.80
+jian: 是啊，今天我们得好好聚聚，听说强哥最近学习可有冲劲了，我们要帮他劳逸结合一下！
+
+; 转场UI
+@showUI LoadingUI
+@hideAll remove:true
+@back day1 id:street
+@wait 1
+@hideUI LoadingUI
+
+; 1-2
+; 地点：街道
+
+@hide jian
+@hide liu
+@char liuAnimation.smile&saynoloop pos:30,0,49.80
+@char jianAnimation.smile&saynoloop pos:70,0,49.80
+
+大刘跟建国朝强哥家走去，一路上，两人有说有笑。大刘突然想起了什么，把身上的小药盒和随身携带的小水杯拿了出来。
+@hide liuAnimation
+@hide jianAnimation
+@char liu.medicine avatar:liu pos:30,0,49.80
+@char jian.enthusiastic avatar:jian pos:70,0,49.80
+jian: 大刘，这是准备吃药了啊？
+liu: 对啊，想着待会儿买吃的没时间吃。现在时间也差不多了，就把它们吃了呗。
+jian: 你可真认真呀，大刘，你这样都没漏吃过吧？
+liu: 那当然！要不然我怎么这十几年都没再发病。脑子清爽的感觉多好！
+@char jian.thumb avatar:jian pos:70,0,49.80
+jian: 我就佩服你这点，对这种小事说到做到！我偶尔都会漏吃几顿。
+@char liu.encouraging avatar:liu pos:30,0,49.80
+liu: 这可不是小事，你会这么说，说明意识还不够。要不要我给你分享点经验？
+
+; 问题二
+建国会如何回答大刘？
+@choice 好的呀，我还真想多了解一些大刘的经验。 set:Q2=1
+@choice 我没兴趣，我不像大刘这么自律。 goto:.2Wrong set:Q2=0
+@choice 听听无妨，把大刘的优点都借鉴一下，之后我自己也会更加重视一些！ set:Q2=1
+@stop
+# 2Finish
+
+liu: 我觉得最重要的就是严格按照医生的建议服药！
+@char jian.confused avatar:jian pos:70,0,49.80
+jian: 这我懂！但我还是没有那种坚持的劲儿哇！
+liu: 哈哈哈，建国，你的意思是没办法形成习惯去吃药是吗？我觉得你说的这个疑问特别好。
+@char liu.remind avatar:liu pos:30,0,49.80
+liu: 我觉得吃药这件事，与其说拿一日三餐来作比喻，用刷牙这件事来比喻更贴切。刷牙一开始也不是你的本能，那你为啥现在每天都坚持刷呢？
+jian: 嗯...可能是因为长时间的循环往复吧，到那个时间点，就想起来了。
+liu: 对啦，吃药也是这样！
+@char jian.smile avatar:jian pos:70,0,49.80
+jian: 哦...原来如此
+liu: 我还在手机上设置了闹钟来提醒，这样对我来说吃药就变简单了。
+
+; 转场UI
+@showUI LoadingUI
+@hideAll remove:true
+@back dining id:ajieHome
+@wait 1
+@hideUI LoadingUI
+
+; 2-1
+; 地点：强哥家--书房
+聊着聊着，大刘和建国来到了强哥家中。
+@back studyroom id:qiangHome
+强哥的客厅还算整洁，可大刘和建国一进书房，就被纸篓旁堆满的垃圾，以及污浊的空气弄得直皱眉头。
+@char liu.shocked pos:20,0,49.8
+@char qiang.smoke avatar:qiang pos:50,0,49.8
+@char jian.shocked pos:80,0,49.8
+liu: 强哥，你这屋子也太乱了吧，不知道的人还以为进了垃圾场呢！
+qiang: 嘿嘿，这不是太专心看书了嘛，但是我现在一点儿都看不进去，所以抽点烟提提神...这不就顾及不了周围的环境了嘛。
+jian: 强哥，你可真有点“废寝忘食”了。
+qiang: 你就别学大刘再挖苦我了，来来，看看你们都带了啥好吃的。
+@char liu.smile pos:20,0,49.8
+@char jian.smile pos:80,0,49.8
+liu: 香酥鸭配啤酒！都是你喜欢的。我感觉还少了点东西，建国要不再点个外卖吧。
+
+; 问题三
+建国还会选择点些什么外卖？
+@choice 再来两瓶可乐 goto:.3Wrong set:Q3=0
+@choice 再点一些水果 set:Q3=1
+@choice 海鲜就酒，越喝越有！ goto:.3Wrong set:Q3=0
+@stop
+# 3Finish
+@char qiang.laugh pos:50,0,49.8
+qiang: 还是你们懂我！
+
+; 转场UI
+@showUI LoadingUI
+@hideAll remove:true
+@back night id:canteen
+@wait 1
+@hideUI LoadingUI
+
+; 2-1
+; 地点：强哥家-餐厅
+过了会儿，建国、大刘和强哥都吃得正起劲，强哥又续上一杯啤酒，跟建国和大刘抱怨读书辛苦。
+@char liu.cheer pos:20,0,49.8
+@char jian.smile pos:80,0,49.8
+@char qiang.laugh pos:50,0,49.8
+@char qiang.helpless pos:50,0,49.8
+qiang: 大刘，我这最近学习真不容易啊，一开始还想着没啥问题，这越学越是觉得心里没底。
+liu: 你怎么学的啊，这个学习主要还是看记忆呗，有这么困难吗？
+qiang: 唉，大刘，我哪有你这么精力旺盛呀，我学得都烦躁了，这知识它不进脑子啊！这几天睡也睡不好了。
+@char jian.shocked pos:80,0,49.8
+@char liu.shocked pos:20,0,49.8
+liu: 啊？心情变差、睡觉还不好？强哥，你有按时吃药吗？
+@char qiang.confused pos:50,0,49.8
+qiang: 吃药？吃什么药？我身体挺好的啊，一点病都没有啊！
+@char liu.angry pos:20,0,49.8
+liu: 什么？你不吃药了？！
+
+; 问题四
+建国此时该怎么办？
+@choice 提议继续吃菜 goto:.4Wrong set:Q4=0
+@choice 不说话，静观两人的举止 goto:.4Wrong set:Q4=0
+@choice 给大刘递一杯饮料，安抚他坐下 set:Q4=1
+@stop
+# 4Finish
+
+; 2-3
+; 地点：强哥家-餐厅
+@char qiang.concerned pos:50,0,49.8
+qiang: 我自己身体啥样我知道，何必生这么大的气啊！
+@char liu.sad pos:20,0,49.8
+liu: 我看到你这样，就想起之前的自己，那时我走了很多弯路，我只是不想让你走我的老路，知道吗！
+liu: 前段时间，你说你想考试，我就想起当时“大病初愈”的我，也想立马投入原来的工作。父母也信任我，我对自己也有信心，出院了只要坚持吃药，我就跟正常人一样！但我高估了自己的毅力。
+qiang: 然后呢？
+liu: 就跟你一样呀，全身心地投入工作，有时也会加班到很迟，吃饭开始变得不规律，自然服药也开始不规律，虽然坚持吃着药，但是，烟抽的越来越凶，遇到事情多了脾气也变得暴躁，睡眠质量也不太好！
+jian: 没想到大刘也有这样的时候。
+liu: 是的呀，然而我还觉得没啥，继续工作，直到有一天跟同事吵起架来，当晚整夜不睡，我妈就发现我不太好了，说我开始自言自语，于是我就又去住院了呀。
+liu: 所以我看到强哥这样，立马就警惕起来了，你这一会心情不好，那一会睡觉不好，归根结底，还是你没有认真严格地服药！
+qiang: 大刘，咱俩可不一样，你这是不规律服药，我是压根没病，不用服药啊！ 
+@char liu.serious pos:20,0,49.8
+liu: 有病没病的，我们谁说了都不算，你明天跟我去一趟医院，我们让医生判断！
+@char jian.serious pos:80,0,49.8
+
+; 问题五
+这时建国会说什么？
+@choice 这几天下雨，也不急着去 goto:.5Wrong set:Q5=0
+@choice 默不作声 goto:.5Wrong set:Q5=0
+@choice 是啊，刻不容缓一定得去看医生 set:Q5=1
+@stop
+# 5Finish
+
+
+; 转场UI
+@showUI LoadingUI
+@hideAll remove:true
+@back clinic id:hospital
+@wait 1
+@hideUI LoadingUI
+
+; 3-1
+; 地点：医院
+@char liu.worry pos:40,0,49.9
+@char jian.worry pos:80,0,49.8
+@char qiang.standard pos:60,0,49.8
+@char drliu.standard pos:20,0,49.8 avatar:drliu
+第二天大刘和建国陪着强哥去了医院
+drliu: 强哥，你最近怎么不好了？
+@char qiang.helpless pos:60,0,49.8
+qiang: 我最近读书读得晕头转向，记忆力也不好，知识点总也记不住，还总是觉得烦躁，睡觉睡不好，烟还抽得多。
+drliu: 你最近有按时服药吗？
+qiang: 我最近挺好的，不用吃药。
+drliu: 难怪你出现这么多问题，再不好好吃药小心复发啊，根据你说的情况，我再给你调整一下药物，这次可要好好吃药，再擅自停药，后果可不堪设想啊！
+@char liu.nervous pos:40,0,49.9
+liu: 有没有什么方法，让强哥更好吃药？
+@char jian.remind pos:80,0,49.8
+jian: 我知道一些方法，比如去社区或者医院参加服药技能训练，不仅可以增加一些服药相关的知识，还可以认识一些朋友、医生，一起督促吃药。
+drliu: 建国说的很对，最重要的当然是这种疾病的复发，会导致大脑变笨，说的难听一点，随着复发次数增多，疾病会愈发破坏大脑！
+@char jian.smile pos:80,0,49.8
+@char qiang.shocked pos:60,0,49.8
+qiang: 什么！那我现在算疾病复发吗？这就是我学习学不进去的原因！？
+@char drliu.remind pos:20,0,49.8
+drliu: 目前你处于疾病的先兆阶段，这次是大刘建国发现的早，经过一段时间规律的服药，把你现在的状态稳住就行。
+qiang: 原来如此，吓死我了！
+@char jian.worry pos:80,0,49.8
+drliu: 而且随着疾病复发的次数增多，之前吃的药可能就不那么有效了，这样就导致最后疾病根本没法控制。那你想要的生活，可就都没有了。
+@char qiang.resist pos:60,0,49.8
+qiang: 啊！我向往的美好生活不能离我而去！
+drliu: 最后要提醒的，也是你这次出现先兆症状的罪魁祸首，就是你吃药不规律，没有维持住你体内药物的血药浓度，而血药浓度仅仅下降25%，就可能会出现疾病复发！
+drliu: 也就是说，你4天里有1天忘记吃，复发风险就大大提高了！显然，随着吃药的时间延长，越是容易出现侥幸心理，放松了意识防线，结果就是疾病再次复发。
+@char liu.encouraging pos:40,0,49.9
+liu: 强哥，知道了吧，为啥我这么生气！
+@char qiang.sad pos:60,0,49.8
+qiang: 知道了，我痛定思痛，以后一定严格要求自己！
+@char jian.smile pos:80,0,49.8
+
+@printer doc
+@char doc avatar:doc visible:false
+doc: 蓝医生小贴士
+doc: 坚持服药对于精神疾病患者来说是非常重要的，尤其需要注意以下三个方面：
+doc: 1. 坚持服药必须要克服药物所带来的一些副作用的影响
+doc: 2. 坚持服药必须要认识疾病复发的后果和药物药代动力学基本知识
+doc: 3. 坚持服药必须要接受自身所患精神疾病的事实
+doc: 坚持服药的道路可谓是艰难的，这种艰难体现在你需要改变先前的生活模式而发展出一种与疾病共存甚至是抗争的模式。
+doc: 希望你在没有方向时多多寻找别人的帮助，这些社会支持可以来自你的父母、亲人、附近的医生、心理热线等多方面。
+; 所有内容结束后调用，打开积分面板
+@showUI GameFinish
+
+; 播放胜利音乐
+@bgm Gwin loop:false
+
+; 引号里改成故事名字
+@set StoryName="大意失荆州"
+@set OneStoryScore=Q1+Q2+Q3+Q4+Q5
+@set OneStoryScore=OneStoryScore*60
+@stop
+
+# 1Wrong
+好久不见好友了，和他打个招呼吧！
+@goto .1Finish
+
+# 2Wrong
+借鉴别人的成功经验有利于自己进步哦！
+@goto .2Finish
+
+# 3Wrong
+可乐啤酒伤身，多来点新鲜水果，补充维C，有利于身体健康！
+@goto .3Finish
+
+# 4Wrong
+朋友闹矛盾了，帮他们调解一下吧。
+@goto .4Finish
+
+# 5Wrong
+吃药是大事，也向大刘和强哥表个态吧。
+@goto .5Finish

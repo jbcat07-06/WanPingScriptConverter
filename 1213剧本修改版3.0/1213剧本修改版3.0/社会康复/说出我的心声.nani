@@ -1,0 +1,427 @@
+@hideAll remove:true
+@set StoryName="说出我的心声"
+@set OneStoryScore=0
+@printer wp
+
+@showUI LoadingUI
+@showUI S05Title
+@stop
+
+# Start
+@hideUI S05Title
+@hideUI LoadingUI
+@back living1 id:wangHome transition:Fade duration:2
+
+@char xiaoyue.enthusiastic avatar:xiaoyue pos:50,0,49.80
+xiaoyue: 爸爸，今天天气好凉快，你带我出去玩玩吧！
+
+@char wang.helpless avatar:wang pos:75,0,49.80
+wang: 我不想去，让你妈妈带你去，我在家待着。
+
+@char xiaoyue.sad avatar:xiaoyue
+xiaoyue: 暑假都快结束了，你一次都没带我出去玩过，别人都是一家子去的，你总是不去。
+@sfx cry_child_01 volume:0.5 wait:false
+@char xiaoyue.sad avatar:xiaoyue
+
+@char qin.angry avatar:qin pos:25,0,49.80
+qin: 你看你整天没一句话，孩子难得让你陪她一次，你还拒绝她，孩子多伤心?
+
+老王虽然也自责，但是一句话也没说
+@hide char:xiaoyue
+@hide char:wang
+@hide char:qin
+
+@back gateInside id:wangHome
+
+琴姐打电话给社区金医生
+
+@char qin.panicked avatar:qin pos:50,0,49.80
+qin: 金医生，老王整天一句话也没有，小月叫他出去也不肯，他是不是病情加重了？你说怎么办啊？
+
+@char drjin.remind avatar:drjin visible:false
+drjin: 他药按时吃么？晚上睡眠好吗？有没有什么其他异常?
+
+@char qin.helpless avatar:qin
+qin: 药按时吃的，其他都还好，就是每天不说话，也不搭理人。
+
+@char drjin.concerned avatar:drjin visible:false
+drjin: 嗯嗯，你先别着急，这样吧，你等会让他来康复中心，我跟他聊聊。
+
+@char qin.standard avatar:qin
+qin: 好，我马上跟他说。
+@hide char:qin
+
+# Q1
+建国不爱说话是病情复发了么？
+@choice "A、是。" set:Q1=0 goto:.Q1Wrong
+@choice "B、不是。" set:Q1=0 goto:.Q1Wrong
+@choice "C、不一定。" set:Q1=1 goto:.Q1Correct
+
+# Q1Correct
+@label Q1Correct
+也可能因疾病自卑或者本身不善于表达。
+@goto .A1Finish
+
+# Q1Wrong
+@label Q1Wrong
+@goto .A1Finish
+
+# A1Finish
+@hideAll remove:true
+@wait 1
+
+# 第二幕
+@back lawn2 id:yangguang transition:Fade duration:2
+
+琴姐陪着老王来到了康复中心，金医生刚出来接老王，大刘从老王后面跑出来，啪打了老王的后脑勺，老王很生气，盯着大刘看，却一句话也没说，金医生把大刘叫了过来。
+
+@char drjin.concerned avatar:drjin pos:50,0,49.80
+@char wang.angry avatar:wang pos:30,0,49.80
+@char liu.standard avatar:liu pos:70,0,49.80 visible:false
+
+drjin: 老王，你看起来很生气，你有什么想跟大刘说的吗？
+
+@char wang.nervous avatar:wang
+wang: （略显紧张，沉默了好一会）大刘，你……你为什么打我？
+
+@char liu.smile avatar:liu
+@animate liu posX:70,60 time:0,0.5
+liu: 老王，我跟你闹着玩的。
+
+@char drjin.encouraging avatar:drjin
+drjin: 老王，没事，你被打的感觉是什么样的？你跟大刘说一下。
+
+@char wang.serious avatar:wang
+wang: 大刘，你打我我很生气，我不喜欢人家打我头。
+
+@char drjin.remind avatar:drjin
+drjin: 大刘，你需要跟老王说什么？
+
+@char liu.sad avatar:liu
+liu: 老王，对不起，我不是故意的。
+
+@char wang.standard avatar:wang
+wang: 哦，没关系。
+
+@char drjin.smile avatar:drjin
+drjin: 老王，你跟大刘说出了感受，是不是会感觉好很多？以后有情绪可以表达出来。
+
+@char wang.smile avatar:wang
+wang: 嗯嗯，我不生气了。
+
+# Q2
+@hide char:drjin
+@hide char:liu
+@hide char:wang
+
+建国挨打了需要表达出来么？
+@choice "A、对老王打回去。" set:Q2=0 goto:.Q2Wrong
+@choice "B、要表达出来。" set:Q2=1 goto:.Q2Correct
+@choice "C、不用计较。" set:Q2=0 goto:.Q2Wrong
+
+# Q2Correct
+@label Q2Correct
+勇于表达感受，避免矛盾升级。
+@goto .A2Finish
+
+# Q2Wrong
+@label Q2Wrong
+@goto .A2Finish
+
+# A2Finish
+@hideAll remove:true
+@wait 1
+@back activityroom id:yangguang transition:Fade duration:2
+
+大家在聊的间隙，来到了康复中心大厅
+
+@char jian.enthusiastic avatar:jian pos:70,0,49.80
+@char wang.confused avatar:wang pos:30,0,49.80
+
+jian: 老王，你今天你也来啦？太好啦，以前叫你都不来。
+
+@char wang.nervous avatar:wang
+wang: (有些尴尬地)是……是啊……
+
+@char jian.smile avatar:jian
+jian: 老王，你对什么活动有兴趣？我带你去参加。
+
+@char wang.confused avatar:wang
+wang: 我……我也不知道。
+
+@char drjin.standard avatar:drjin pos:50,0,49.80
+drjin: 建国，老王难得来，今天把他交给你哦，你做他导师。
+
+@char jian.enthusiastic avatar:jian
+jian: 好来，老王，我先带你各个地方看看呗。
+
+@char wang.standard avatar:wang
+wang: 好的。
+
+@char jian.remind avatar:jian
+jian: 等下你看到哪里的活动你有兴趣，你跟我说，我带你去参加。
+
+建国带老王每个活动看了一遍，回到大厅，询问老王
+
+@char jian.standard avatar:jian
+jian: 老王，你想去参加哪个活动？你告诉我，我带你去。
+
+@char wang.worry avatar:wang
+wang: 我……想去糕点房看看。
+
+@hide char:drjin
+@hide char:jian
+@hide char:wang
+@wait 1
+
+@back consultationroom id:yangguang image:bakery transition:Fade duration:2
+; NOTE: Assuming "bakery" is a specific image ID for the糕点房 within the yangguang location.
+
+@char jian.concerned avatar:jian pos:70,0,49.80
+@char wang.worry avatar:wang pos:30,0,49.80
+@char chen.smile avatar:chen pos:50,0,49.80 visible:false
+; Chen叔 definition: Chen is already defined as 'chen' in the DB.
+
+jian: 陈叔，这是老王，他想跟您学一下。
+
+@char chen.smile avatar:chen
+chen: 欢迎呀，老王你想学习什么糕点？
+
+@char wang.worry avatar:wang
+wang: 我……也不知道会不会做，怕做坏了。
+
+@char chen.encouraging avatar:chen
+chen: 没事，建国以前也不会做，现在有几个点心他做的可好了。
+
+@char jian.concerned avatar:jian
+jian: 老王，你别紧张，跟着学，有什么地方不明白可以问陈叔。
+
+@char wang.nervous avatar:wang
+wang: 我不知道怎么问……
+
+@char jian.encouraging avatar:jian
+jian: 没事的，老王，你想问什么都可以。
+
+@char chen.smile avatar:chen
+chen: 老王，你想做糕点给谁吃呀？
+
+老王一开始沉默，不好意思开口
+
+@char jian.serious avatar:jian
+jian: 老王，你要勇于表达自己，以前我也不爱说话，我妻子父母一直不开心，现在我经常和他们聊天，家庭关系好很多。
+
+@char wang.standard avatar:wang
+wang: 嗯嗯。
+
+@char chen.standard avatar:chen
+chen: 没事，慢慢来，大家还不熟，熟悉了话就多了。
+
+随着陈叔指导进行，老王做的很认真，而且做的还不错，陈叔表扬了他。
+
+@char wang.smile avatar:wang
+wang: 陈叔，我其实是想做学了做给老婆孩子吃，想她们开心。
+
+@char chen.smile avatar:chen
+chen: 对呀，爱就要表达出来么。
+
+# Q3
+@hide char:chen
+@hide char:jian
+@hide char:wang
+
+你觉得多表达会改善家庭关系么？
+@choice "A、家人会一直爱你，不用表达" set:Q3=0 goto:.Q3Wrong
+@choice "B、表达了也不会改善" set:Q3=0 goto:.Q3Wrong
+@choice "C、需要表达" set:Q3=1 goto:.Q3Correct
+
+# Q3Correct
+@label Q3Correct
+多表达沟通，让家人了解你的想法，可以一起解决困难。
+@goto .A3Finish
+
+# Q3Wrong
+@label Q3Wrong
+@goto .A3Finish
+
+# A3Finish
+@hideAll remove:true
+@wait 1
+@back consultationroom id:yangguang image:library transition:Fade duration:2
+; NOTE: Assuming "library" is a specific image ID for the康复中心图书馆.
+
+@char jian.enthusiastic avatar:jian pos:70,0,49.80
+@char wang.worry avatar:wang pos:30,0,49.80
+@char drliu.concerned avatar:drliu pos:50,0,49.80 visible:false
+
+jian: 老王，这里图书馆的书还可以借回家看呢，你找找？
+
+@char drliu.concerned avatar:drliu
+drliu: 建国你好，你想看什么书？我帮你找找？
+
+@char jian.smile avatar:jian
+jian: 刘医生，这是老王，他第一次来，你给他找本书回家看？
+
+@char wang.worry avatar:wang
+wang: 我也不知道我要看什么。
+
+@char drliu.concerned avatar:drliu
+drliu: 没事，你看看这里有历史的、地理的……书籍，你对哪个比较感兴趣？
+
+@char wang.confused avatar:wang
+wang: 我想想……我喜欢看古装电视？这算吗？
+
+@char drliu.laugh avatar:drliu
+drliu: 这样呀，要不给你拿本历史书？你可以看看，比电视剧更精彩。
+
+@char wang.smile avatar:wang
+wang: 哦，好的。
+
+# Q4
+@hide char:drliu
+@hide char:jian
+@hide char:wang
+
+你建议建国有想法需要说出来么？
+@choice "A、不用说，自己知道就好。" set:Q4=0 goto:.Q4Wrong
+@choice "B、看情况。" set:Q4=0 goto:.Q4Wrong
+@choice "C，适当地表达出来。" set:Q4=1 goto:.Q4Correct
+
+# Q4Correct
+@label Q4Correct
+适当地跟家人、朋友表达，可以融洽关系，自己也会快乐。
+@goto .A4Finish
+
+# Q4Wrong
+@label Q4Wrong
+@goto .A4Finish
+
+# A4Finish
+@char drliu.standard avatar:drliu pos:50,0,49.80
+drliu: 如果你看完了，下次再来找我，我再给你找其他书。
+
+@hide char:drliu
+@hide char:jian
+@hide char:wang
+@wait 1
+
+@back consultationroom id:yangguang transition:Fade duration:2
+
+@char drjin.standard avatar:drjin pos:50,0,49.80
+@char wang.nervous avatar:wang pos:30,0,49.80
+
+金医生: 老王，你今天来康复中心，感觉如何，我们聊聊？
+
+@char wang.nervous avatar:wang
+wang: 我不知道怎么跟别人说话，也不会有话题。
+
+@char drjin.concerned avatar:drjin
+drjin: 你看，今天大刘拍你，如果不说出来，情绪是不是不好？
+
+@char wang.standard avatar:wang
+wang: 嗯嗯，是的，我说出来就舒服了。
+
+@char drjin.remind avatar:drjin
+drjin: 这样大刘知道你不开心，下次也不会这么做了。
+
+@char wang.worry avatar:wang
+wang: 金医生，我见到陌生人我更不敢说话。
+
+@char drjin.concerned avatar:drjin
+drjin: 嗯，可以说说你担心什么？
+
+@char wang.confused avatar:wang
+wang: 我不知道该说些什么，还有说错了别人会不会生气？
+
+# Q5
+@hide char:drjin
+@hide char:wang
+
+你觉得金医生需要帮助建国哪些方面？
+@choice "A、给予支持、鼓励，指导沟通方法" set:Q5=1 goto:.Q5Correct
+@choice "B、不用帮助" set:Q5=0 goto:.Q5Wrong
+@choice "C、让他自己慢慢领悟" set:Q5=0 goto:.Q5Wrong
+
+# Q5Correct
+@label Q5Correct
+病人很多表达方式欠缺、自卑，加以鼓励和指导，会在沟通方面事半功倍。
+@goto .A5Finish
+
+# Q5Wrong
+@label Q5Wrong
+@goto .A5Finish
+
+# A5Finish
+@char drjin.smile avatar:drjin pos:50,0,49.80
+@char wang.smile avatar:wang pos:30,0,49.80
+
+drjin: 今天第一次见到陈叔，也和建国、刘医生说了不少话，是不是觉得交流也没那么困难？
+
+@char wang.smile avatar:wang
+wang: 是的，他们人都很好。
+
+@char drjin.encouraging avatar:drjin
+drjin: 是呀，你可以慢慢地学会跟别人沟通，不着急。
+
+@hide char:drjin
+@hide char:wang
+@wait 1
+
+# 第三幕
+@hideAll remove:true
+@back living1 id:wangHome transition:Fade duration:2
+
+@char qin.standard avatar:qin pos:25,0,49.80
+@char wang.smile avatar:wang pos:75,0,49.80
+@char xiaoyue.surprise avatar:xiaoyue pos:50,0,49.80 visible:false
+
+qin: 老王，你觉得康复中心怎么样？
+
+@char wang.smile avatar:wang
+wang: 挺好的，(犹豫了一会儿后) 我想跟你和小月道个歉，让你们伤心了。
+
+@char xiaoyue.surprise avatar:xiaoyue
+xiaoyue: 爸爸，你好像变了一个人！
+
+@char wang.concerned avatar:wang
+wang: 是呀，爸爸一直生活在自己世界，不愿意沟通，没想过会伤害你们。
+
+小月扑过去抱住了老王的脖子，琴姐也很感动。
+@char xiaoyue.laugh avatar:xiaoyue
+@char qin.smile avatar:qin
+
+@char qin.smile avatar:qin
+qin: 只要你一点点变好，我们就很开心了。
+
+@char wang.remind avatar:wang
+wang: 嗯，我以后有事要多和你们说说，多陪陪女儿。
+
+@char qin.enthusiastic avatar:qin
+qin: 好，我们一家人以后越变越好。
+
+@char xiaoyue.laugh avatar:xiaoyue
+xiaoyue: 爸爸，我爱你！
+
+@hideAll remove:true
+
+@set OneStoryScore=(Q1+Q2+Q3+Q4+Q5)*20
+@wait 1
+@set StoryName="说出我的心声"
+
+@printer doc
+@char doc.standard avatar:doc visible:false
+doc: 蓝医生小贴士
+
+doc: 在日常生活中免不了要与他人沟通，恰当的沟通方式可以表达自我需求、同时拉近人与人之间的距离。
+doc: 1. 学会表达自己的情绪，让他人知道自己的需求和边界。
+doc: 2. 学会表达善意，消除人与人的隔阂。
+doc: 3. 学会与他人沟通也是了解自己的重要一步。
+
+@hide char:doc
+@printer wp
+
+@showUI GameFinish
+@stop
+
+# N05Finish
+@hideAll remove:true
+@stop

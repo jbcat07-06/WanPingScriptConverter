@@ -1,0 +1,318 @@
+@printer wp
+@showUI S18Title
+@wait 1
+@bgm S18T loop:false
+@wait 3
+@back living id:ajieHome
+@hideUI S18Title
+@set Q1=0
+@set Q2=0
+@set Q3=0
+@set Q4=0
+@set Q5=0
+@char jian visible:false
+@char wang visible:false
+@char liu visible:false
+@char yue visible:false
+@char doc avatar:doc visible:false
+
+; 第一幕：电话邀约
+@back living id:ajieHome
+@char yue.standard pos:50,0,49.80
+
+narr: 悦姐家中好久没什么人气了，最近手也痒，想组组局，见见老友，搓搓麻将。
+narr: 悦姐忙活了半天家务，终于有空闲的时光，看到客厅内刚擦好的麻将桌，心里起了想法。
+
+@sfx phone_ring
+narr: 嘟...嘟...嘟...
+
+@char yue.standard pos:50,0,49.80 pose:ns
+wang.standard: 喂，哪位啊？
+
+yue.standard: 我啊，你悦姐。你们在干啥，怎么听着这热闹啊？
+
+wang.enthusiastic: 哈哈哈，我和建国、大刘在看篮球赛呢，都打到加时赛，现在激动的很！
+
+yue.concerned: 是嘛，看来我电话打来的不是时候，本来想着约你们来我家打麻将呢！
+
+wang.laugh: 哈哈哈，悦姐，手痒了啊，没问题，我跟他俩说一下，看完球赛就来。
+
+@char wang.standard pos:50,0,49.80 pose:ns
+jian.enthusiastic: 悦姐，两队比分咬的可紧了，看完我们就来！
+
+yue.smile: 好啊，我这边也在收拾收拾，等你们过来
+
+liu.confused: 哎呦，这球怎么不进？
+
+wang.standard: 好的，悦姐，待会见！
+
+@char yue visible:false
+@char wang visible:false
+@char jian visible:false
+@char liu visible:false
+@stop
+
+; 第二幕：球赛争论与互动问题1
+@back living id:ajieHome
+@char yue.smile pos:70,0,49.80
+@char liu.angry pos:30,0,49.80
+@char jian.enthusiastic pos:50,0,49.80
+@char wang.standard pos:10,0,49.80
+
+narr: 一行人来到悦姐家，大刘对刚刚失败的球队愤愤不平。
+
+liu.angry: 哎呦，刚刚那个5号球员怎么不传球啊，得个2分球也能追平比分，竟是要投三分。
+
+jian.enthusiastic: 我倒觉得他很有自信，你看他今天的状态多好，前面比分能追上全靠5号！
+
+@char jian.enthusiastic pos:50,0,49.80 pose:ns
+wang.standard: 大刘，很少见你这么认真激动嘛。
+
+@char liu.angry pos:30,0,49.80 pose:ns
+yue.smile: 今天兴致很高呦。
+
+@char yue.smile pos:70,0,49.80 pose:ns
+wang.laugh: 对呀，你看把大刘看得激动的。
+
+jian.standard: 不过5号确实有点自负了，其实传过队友机会更好。
+
+@char jian.standard pos:50,0,49.80 pose:ns
+yue.encouraging: 对呀，大刘别激动了，来搓两把麻将，转移注意力一下。
+
+liu.resist: 要是我，我肯定传了，不至于像他那样没有自知之明。
+
+narr: 建国听到“自知之明”四个字，心里一动。他想起康复课上医生说过，识别症状后要有应对策略。
+
+; --- 互动问题 Q1 ---
+# 1Start
+narr: 以下哪种做法属于有效的症状应对策略？
+@choice "尽量独处，避免与人交流" set:Q1=0 goto:.1Wrong
+@choice "写症状日记，记录发生时的情境与感受" set:Q1=1
+@choice "立即停药，看症状是否消失" set:Q1=0 goto:.1Wrong
+@stop
+
+# 1Finish
+@char jian.standard pos:50,0,49.80 pose:ns
+@char liu.resist pos:30,0,49.80 pose:ns
+yue.surprise: 哎呦，自知之明！大刘这句话说得好。我刚好想到一个麻将输牌的惩罚。
+
+@char yue.surprise pos:70,0,49.80 pose:ns
+liu.confused: 啊？
+
+yue.enthusiastic: 那就是谁输了，就袒露一下自己的发毛病时的症状是什么。
+
+@char yue.enthusiastic pos:70,0,49.80 pose:ns
+wang.cheer: 这个提议好！
+
+; 第三幕：悦姐自述症状与互动问题2
+@char wang.cheer pos:10,0,49.80 pose:ns
+@char liu.confused pos:30,0,49.80 pose:ns
+@char jian.standard pos:50,0,49.80 pose:ns
+@char yue.enthusiastic pos:70,0,49.80 pose:ns
+
+narr: 麻将哗哗哗的开始了，在一番斗智斗勇的运筹中，悦姐故意先输了一局。
+
+yue.smile: 哎呦，瞧我这臭牌，既然是我提议的，我先说一个，来手别停，我一边打一边说。（悦姐麻利地开始洗牌）
+
+@char yue.smile pos:70,0,49.80 pose:ns
+wang.confused: 这是新鲜事，我确实也不知道悦姐不稳定了是什么样的？
+
+@char wang.confused pos:10,0,49.80 pose:ns
+liu.nervous: 我呀，别看现在好好的，有时也会有不稳定的时候。
+
+@char liu.nervous pos:30,0,49.80 pose:ns
+yue.serious: 我呀，别看现在好好的，有时也会有不稳定的时候。
+
+@char yue.serious pos:70,0,49.80 pose:ns
+wang.encouraging: 嗯嗯，深有同感！
+
+yue.worry: 有的时候，我一个人去取钱的时候，看见头上有摄像头，我就在想这个摄像头里面的人是不是要监视我，我就很小心翼翼。
+
+@char yue.worry pos:70,0,49.80 pose:ns
+wang.standard: 嗯嗯。
+
+yue.standard: 有的时候呢，走在路上，有个陌生人看了我一眼，我就感觉我心里想的话都被他听见了。
+
+@char yue.standard pos:70,0,49.80 pose:ns
+liu.confused: 什么话？
+
+yue.laugh: 害，不怕你笑话，我在想他穿的也太不得体了。
+
+@char yue.laugh pos:70,0,49.80 pose:ns
+liu.smile: 哈哈，这不就是我吗？壹万！
+
+yue.encouraging: 有的时候我觉得这个想法奔出来很奇怪，但是我意识到这是我自己特有的症状，于是我就不去听信这个想法。
+
+; --- 互动问题 Q2 ---
+# 2Start
+@char jian.concerned pos:50,0,49.80
+narr: 建国听了悦姐的话，若有所思。悦姐这种对待症状的态度，反映了她对症状的哪种态度？
+@choice "否认症状存在" set:Q2=0 goto:.2Wrong
+@choice "接纳并与之共存，但不被其控制" set:Q2=1
+@choice "完全相信症状是真实的" set:Q2=0 goto:.2Wrong
+@stop
+
+# 2Finish
+@char jian.standard pos:50,0,49.80 pose:ns
+yue.enthusiastic: 唉，这牌我吃一手
+
+@char yue.enthusiastic pos:70,0,49.80 pose:ns
+wang.confident: 嗯嗯，悦姐，厉害，不但能熟悉自己的症状，还是对抗它，了不起。我三条。
+
+@char wang.confident pos:10,0,49.80 pose:ns
+yue.extra_smile: 那当然，我胡了，大刘，该轮到你了！
+
+; 第四幕：大刘自述症状与互动问题3
+@char yue.extra_smile pos:70,0,49.80 pose:ns
+@char wang.confident pos:10,0,49.80 pose:ns
+@char jian.standard pos:50,0,49.80 pose:ns
+
+liu.nervous: 我的糗事嘛，老王和建国都知道。
+
+@char liu.nervous pos:30,0,49.80 pose:ns
+yue.enthusiastic: 这不是我还不知道嘛
+
+@char yue.enthusiastic pos:70,0,49.80 pose:ns
+wang.encouraging: 你看人家悦姐多爽快，瞧你这扭扭捏捏的。
+
+@char wang.encouraging pos:10,0,49.80 pose:ns
+liu.standard: 好吧，我先说一下医生告诉我的，我当时状态不好，说我有幻听，钟情妄想，关系妄想和被害妄想
+
+yue.surprise: 哦哦，展开说说
+
+@char yue.surprise pos:70,0,49.80 pose:ns
+liu.worry: 我当时真觉得可真实了，撇清我不规律吃药这个因素，当时我就是觉得那个女主播人美声甜，对我很好，然后去打羽毛球时，就是听到有别人的声音要跟我对话。
+
+@char liu.worry pos:30,0,49.80 pose:ns
+wang.remind: 还很留恋那种感觉是吧！你瞧瞧，当时若不是发现你不对劲及时，都要跟陌生人起冲突了！
+
+; --- 互动问题 Q3 ---
+# 3Start
+narr: 大刘提到自己曾在症状影响下差点与人冲突。你认为在什么情况下，应该主动联系医生或信任的人？
+@choice "症状偶尔出现，但不影响生活" set:Q3=0 goto:.3Wrong
+@choice "症状持续一周以上，且干扰日常功能" set:Q3=1
+@choice "感觉症状很有趣，想多体验一下" set:Q3=0 goto:.3Wrong
+@stop
+
+# 3Finish
+liu.smile: 嘿嘿，这倒是，现在想想确实很荒唐，但是不打不相识，这不认识了林有德这个球友，也不赖嘛！
+
+@char liu.smile pos:30,0,49.80 pose:ns
+wang.angry: 哼！
+
+@char wang.angry pos:10,0,49.80 pose:ns
+yue.laugh: 老王也别太严格，大刘现在不是好好的。
+
+narr: 麻将继续中...
+
+; 第五幕：休息与互动问题4, 5
+@char jian visible:false
+@char wang visible:false
+@char liu visible:false
+@char yue visible:false
+@wait 1
+
+@char yue.smile pos:70,0,49.80
+@char wang.enthusiastic pos:30,0,49.80
+@char liu.enthusiastic pos:50,0,49.80
+@char jian.standard pos:10,0,49.80
+
+yue.smile: 打了也累了，来吃吃我刚买的西瓜。
+
+@char yue.smile pos:70,0,49.80 pose:ns
+wang.enthusiastic: 好，我来帮忙切
+
+@char wang.enthusiastic pos:30,0,49.80 pose:ns
+liu.cheer: 哇，有西瓜吃！
+
+yue.extra_smile: 这边还有葡萄、苹果，随便吃。
+
+@char yue.extra_smile pos:70,0,49.80 pose:ns
+liu.smile: 今天老王的手气倒是很旺嘛，我还挺想知道老王哥有啥症状！
+
+@char liu.smile pos:50,0,49.80 pose:ns
+wang.nervous: ....我的症状啊，我这边告诉你呗
+
+; --- 互动问题 Q4 (关于同伴支持的插入题) ---
+# 4Start
+@char wang.nervous pos:30,0,49.80 pose:ns
+narr: 建国想起老王之前提醒大刘“不规律吃药”的事。关于药物管理，以下哪种说法最正确？
+@choice "感觉好了就可以停药" set:Q4=0 goto:.4Wrong
+@choice "药物需长期规律服用，即使感觉良好" set:Q4=1
+@choice "药量可根据症状自行调整" set:Q4=0 goto:.4Wrong
+@stop
+
+# 4Finish
+@char jian.standard pos:10,0,49.80 pose:ns
+yue.laugh: 哎哎，老王哥，别这么积极呀，等下次输牌再说不迟。
+
+@char yue.laugh pos:70,0,49.80 pose:ns
+wang.smile: 哈哈哈，悦姐说的是
+
+@char wang.smile pos:30,0,49.80 pose:ns
+jian.confused: 悦姐这是啥意思？
+
+@char jian.confused pos:10,0,49.80 pose:ns
+liu.standard: 建国，你也有糊涂的时候啊，悦姐让我们以后常来陪她搓麻将呢。
+
+@char liu.standard pos:50,0,49.80 pose:ns
+wang.laugh: 哈哈哈！
+
+; --- 互动问题 Q5 (关于药物管理的插入题) ---
+# 5Start
+narr: 悦姐暗示了以后常来相聚，表达了同伴支持的意愿。在同伴支持小组中，最好的互动态度是？
+@choice "强迫老王说出来，指出症状的危害" set:Q5=0 goto:.5Wrong
+@choice "耐心等待，表达理解，不强求分享" set:Q5=1
+@choice "假设老王没有症状，跳过这个话题" set:Q5=0 goto:.5Wrong
+@stop
+
+# 5Finish
+@char wang visible:false
+@char liu visible:false
+@char jian visible:false
+@char yue visible:false
+
+; --- 错误反馈区 ---
+
+# 1Wrong
+@char doc.remind
+doc: 写症状日记有助于识别触发因素与模式；独处可能加重孤立感，擅自停药可能导致症状反复。
+@goto .1Finish
+
+# 2Wrong
+@char doc.remind
+doc: 接纳症状是康复的一部分，识别症状并选择不跟随其指示，是有效的自我管理策略。
+@goto .2Finish
+
+# 3Wrong
+@char doc.remind
+doc: 症状若持续存在并影响生活、社交或安全，应及时寻求专业支持，避免情况恶化。
+@goto .3Finish
+
+# 4Wrong
+@char doc.remind
+doc: 精神类药物需在医生指导下长期规律服用，擅自停药或调药可能导致症状复发或加重。
+@goto .4Finish
+
+# 5Wrong
+@char doc.remind
+doc: 同伴支持的关键是提供一个安全和尊重的环境，强迫分享可能会破坏信任和小组气氛。
+@goto .5Finish
+
+; --- 结尾模块：蓝医生小贴士 ---
+
+@back black
+@printer doc
+@char doc avatar:doc visible:false
+doc: 蓝医生小贴士
+doc: 精神分裂症的常见症状有：被监视感（感觉有人在监控自己），思维被洞悉感（陌生人会知道自己内心在想什么）、关系妄想、被害妄想等。
+doc: 精分患者的精神症状是丰富的，每个人的症状可能都有不同，平日处于康复期的精分患者需警惕自身是否有症状上的波动，若发现症状后，可适当评估自身状况做出应对措施。
+doc: 需要注意的是，发现自身症状时应该与医生的指导和建议相结合，不能自行停药或调整药量。
+doc: 关键词：症状管理；自我接纳；同伴支持；规律治疗
+
+@showUI GameFinish
+@bgm Gwin loop:false
+@set StoryName="欢快的谈心"
+@set OneStoryScore=Q1+Q2+Q3+Q4+Q5
+@set OneStoryScore=OneStoryScore*60
+@stop

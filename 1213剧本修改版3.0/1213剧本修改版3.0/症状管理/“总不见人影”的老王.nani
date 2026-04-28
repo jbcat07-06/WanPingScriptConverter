@@ -1,0 +1,216 @@
+@printer wp
+@showUI S18Title
+@wait 1
+@bgm S18T loop:false
+@wait 3
+@back xiaoQu/gymarea id:xiaoQu
+@hideUI S18Title
+@resetState
+@set Q1=0
+@set Q2=0
+@set Q3=0
+@set Q4=0
+@set Q5=0
+@char jian visible:false
+@char wang visible:false
+@char liu visible:false
+@char yue visible:false
+@char drliu visible:false
+@char strangerm visible:false
+
+@bgm Q16Music loop:true volume:0.4
+; 场景描述：小区健身器材处
+@char liu.standard pos:70,0,49.80 pose:ns
+@char jian.standard pos:30,0,49.80
+
+liu: 是建国啊，好巧啊！你这是刚从医院回来吗？
+@char jian.smile pos:30,0,49.80
+jian: 对大刘，好巧啊，你这是在做八段锦吗？
+@char liu.enthusiastic pos:70,0,49.80
+liu: 哈哈是呀，我在家闲着也是闲着，就出来锻炼锻炼身体，天气很好，出来晒晒太阳感觉挺好！说起来，阳光心园今天下午是不是组织了活动来着，悦姐好几天前就发了通知，叫我们去参加，建国你今天下午会参加吗？
+
+; Q1: 建国会怎么说？ (C is correct)
+@choice "A、关你什么事？" set:Q1=0 goto:.1Wrong
+@choice "B、沉默、不说话……" set:Q1=0 goto:.1Wrong
+@choice "C、是呀，我去的。" set:Q1=1 @stop
+
+# 1Finish
+@char jian.standard pos:30,0,49.80
+jian: 对，今天下午是合唱活动，我今天下午去参加的，虽然我唱歌一般。咱们几个里面唱歌最好的是老王，不知道他下午在不在……
+@char liu.worry pos:70,0,49.80
+liu: 说起来，我好像很久都没见到老王了，他最近不在家吗？这老王，总是见不着人影。
+@char jian.concerned pos:30,0,49.80
+jian: 不知道呀，也没听说他们家最近出远门了，我也好几次心园活动都没见过他了。
+@char liu.happy pos:70,0,49.80
+liu: 哎呀不管了！不知道他是不是又一直窝在家里了，说不定下午他就出现了，哪次唱歌活动他缺席了呀！肯定会出现的。
+@char jian.smile pos:30,0,49.80
+jian: 嗯，说不定会看见他的。
+@char jian.enthusiastic pos:30,0,49.80
+jian: 那大刘，我就先回家了，下午见。
+@char liu.cheer pos:70,0,49.80
+liu: 好！下午见建国！
+@hideChars
+@wait 1
+
+; -----------------------------------------------
+; 第二幕：阳光心园
+@back yangguang/classroom id:yangguang
+@sfx GuitarPlay
+@char liu.standard pos:10,0,49.80 pose:ns
+@char jian.standard pos:30,0,49.80 pose:ns
+@char wang.sleepy pos:50,0,49.80
+@char yue.standard pos:70,0,49.80 pose:ns
+@char strangerm.standard pos:90,0,49.80 pose:ns
+@bgm HapyTime loop:true volume:0.5
+@print "旁白：阳光心园里正举办着大合唱活动，众人拿着歌谱和歌词，围坐在一起，有一位伴奏的吉他声，人们的歌声和弹奏的吉他声交相应和，中间却传来一个不太和谐的呼噜声。"
+
+strangerm: “有人放烟花，有人追晚风……”
+wang: 呼噜噜……
+strangerm: ……
+
+@char yue.concerned pos:70,0,49.80
+yue: 老王！怎么回事呀？这不是你很喜欢的歌吗，你怎么睡着了？昨晚没睡好吗？
+@char liu.worry pos:10,0,49.80
+liu: 是啊老王！你这呼噜声都打扰到我们唱歌了！
+@char wang.nervous pos:50,0,49.80
+wang: 不好意思，嘿嘿，我最近也不知道怎么回事，晚上失眠睡不好，白天老是犯困，今天定了闹钟来心园也差点迟到了。
+@char jian.concerned pos:30,0,49.80
+jian: 老王，你是不是最近白天喝咖啡或者喝茶了，怎么会突然失眠睡不好了？
+@char liu.confused pos:10,0,49.80
+liu: 是啊，我记得你一直能吃能睡的，怎么就突然失眠了？
+
+; Q2: 服药时能喝咖啡、茶或酒吗？ (C is correct)
+@choice "A、不能喝酒，但可以喝茶或咖啡" set:Q2=0 goto:.2Wrong
+@choice "B、都可以喝" set:Q2=0 goto:.2Wrong
+@choice "C、都不能喝" set:Q2=1 @stop
+
+# 2Finish
+@char wang.confused pos:50,0,49.80
+wang: 我也不知道呀，我也记得之前我睡觉可好了，也不喝茶也不喝咖啡的，怎么就突然睡不好了。
+@char yue.worry pos:70,0,49.80
+yue: 老王，你这样的症状是不是有一段时间了，好几次活动我都没看见你。
+@char wang.helpless pos:50,0,49.80
+wang: 是啊，我本来之前有好几次都准备来了，已经定好闹钟了，但是白天犯困又睡过头了，嘿嘿，所以就错过了好几次咱们的活动。
+@char jian.concerned pos:30,0,49.80
+jian: 老王，你这个症状不太对呀，你最近有忘记吃药吗？
+@char wang.nervous pos:50,0,49.80
+wang: 建国你怎么知道，嘿嘿，有几次白天睡过了我就忘记吃药了，吃药的时间不是很固定。
+@char yue.serious pos:70,0,49.80
+yue: 老王，我建议你还是去刘医生那里复诊一下吧，你是不是也很久没去医院了呀？
+@char wang.resist pos:50,0,49.80
+wang: 我是有好几个月都没去医院了，药还够吃，我寻思去一趟也挺麻烦，就准备过一段时间再去。
+
+; Q3: 你认为老王很久没去医院复诊的做法对吗？ (B is correct)
+@choice "A、对，药够吃所以不用去医院" set:Q3=0 goto:.3Wrong
+@choice "B、不对，应该定期去医院复诊" set:Q3=1 @stop
+@choice "C、对的，反正出现的问题不严重" set:Q3=0 goto:.3Wrong
+
+# 3Finish
+@char jian.remind pos:30,0,49.80
+jian: 是呀老王，今天我去医院复诊配药的时候，刘医生还在说，好像很久都没见到你了，你还是赶紧去医院一趟，看看刘医生是怎么说的。
+@char liu.serious pos:10,0,49.80
+liu: 是呀老王，这老睡不着犯困可不是小事，赶紧约个号去刘医生门诊看看吧！
+@char wang.standard pos:50,0,49.80
+wang: 好吧听你们的，我会预约刘医生的门诊的。
+@char jian.enthusiastic pos:30,0,49.80
+jian: 老王你快手机上预约吧，正好刘医生明天上午也有门诊。
+@char wang.confused pos:50,0,49.80
+wang: ……好吧，正好明天上午还有名额，预约好了，我明天就去一趟。
+@char yue.encouraging pos:70,0,49.80
+yue: 好的，那我们接着练习合唱吧，刚刚只学了第一句，后面的还是有点难唱的。
+@char strangerm.standard pos:90,0,49.80
+strangerm: 好的。
+strangerm: “有人放烟花，有人追晚风……”
+@hideChars
+@wait 1
+
+; -----------------------------------------------
+; 第三幕：精神卫生中心
+@back hospital/consultationroom id:hospital
+@bgm ClinicSound loop:true volume:0.5
+@char drliu.standard pos:70,0,49.80 pose:ns
+@char wang.nervous pos:30,0,49.80
+@print "旁白：老王预约了刘医生上午的门诊号，用五个闹钟终于让自己成功地赶上了刘医生的门诊，匆匆忙忙感到医院挂号。诊室门口正好响起了老王的名字，老王敲了敲门，进了诊室。"
+
+drliu: 是老王啊，好像很久没看见你了，你今天来复诊呀。
+@char wang.smile pos:30,0,49.80
+wang: 嘿嘿是的刘医生，是很久没见您了。
+drliu: 老王你最近有什么症状吗？
+
+; Q4: 老王会怎么回答？ (A is correct)
+@choice "A、最近有点失眠，晚上睡不着，白天容易犯困" set:Q4=1 @stop
+@choice "B、没什么问题，是建国他们让我来的" set:Q4=0 goto:.4Wrong
+@choice "C、我来配点药" set:Q4=0 goto:.4Wrong
+
+# 4Finish
+@char wang.worry pos:30,0,49.80
+wang: 我大概最近两个星期晚上有点失眠、白天老是犯困，但我白天也没喝茶喝咖啡，晚上酒也不喝，最近因为白天犯困所以错过了几顿药。
+@char drliu.standard pos:70,0,49.80
+drliu: 你这两周有没有熬夜呀？
+@char wang.helpless pos:30,0,49.80
+wang: 噢有的，我之前熬夜看了几天欧冠联赛，后来晚上到点也睡不着了，白天补觉感觉也难受。
+
+; Q5: 刘医生会怎么评价老王熬夜的行为？ (B is correct)
+@choice "A、熬夜看球赛，能获得快乐" set:Q5=0 goto:.5Wrong
+@choice "B、熬夜会影响睡眠和昼夜节律，对身体有很大的损害" set:Q5=1 @stop
+@choice "C、熬夜没有大问题" set:Q5=0 goto:.5Wrong
+
+# 5Finish
+@char drliu.serious pos:70,0,49.80
+drliu: 是呀，不能熬夜，熬夜对身体的损害特别大，昼夜节律会紊乱的，同时也会增加猝死的风险。不按时服药的危害也很大的。老王你记得要规律睡眠、按时吃药啊。
+@char wang.standard pos:30,0,49.80
+wang: 好的刘医生，我回去尽量早点睡觉，尽量不熬夜。
+@char drliu.remind pos:70,0,49.80
+drliu: 这样吧，我帮你调整一下药物，看说明按时吃药。老王，这次一定记得要定期来门诊复诊啊，上一次我见你还是两个月之前，你看如果你定期来复诊，出现了这些症状我马上能够及时给你调整药物，帮助你减轻症状。定期来门诊复诊是很重要的，一定要记住！
+@char wang.smile pos:30,0,49.80
+wang: 好的刘医生，我记住了嘿嘿，我一定及时来门诊复查，之前想着药量够就偷个懒了嘿嘿。
+@char drliu.serious pos:70,0,49.80
+drliu: 这个懒可偷不得。
+@char wang.standard pos:30,0,49.80
+wang: 好的。
+@hideChars
+@wait 1
+@bgm stop
+
+; -----------------------------------------------
+; 错误跳转模块
+
+# 1Wrong
+@print "人际交往中言语交谈需要保持尊重"
+@goto .1Finish
+
+# 2Wrong
+@print "服药时不能喝咖啡、也不能喝茶和酒，咖啡和茶中都有咖啡因，咖啡因会影响药物疗效，酒精也会影响药物疗效。"
+@goto .2Finish
+
+# 3Wrong
+@print "定期去医院复诊非常重要，出现了症状要及时去医生看诊，不能因为药够吃就长期不去找医生复诊。"
+@goto .3Finish
+
+# 4Wrong
+@print "回答要准确描述自己的症状，症状是什么、程度如何、发生时间、变化规律以及可能的影响因素，不是原因和目的"
+@goto .4Finish
+
+# 5Wrong
+@print "熬夜会影响睡眠和昼夜节律，对身体有很大的危害。"
+@goto .5Finish
+
+; -----------------------------------------------
+; 蓝医生小贴士模块
+
+@printer doc
+@char doc avatar:doc visible:false
+
+doc: 蓝医生小贴士
+doc: 在精神疾病治疗中，定期复诊是维持病情稳定、保障治疗效果的关键环节，定期前往医院复诊能够让医生及时帮助患者，复诊的重要性在于：
+doc: （1）动态监测病情变化：捕捉病情变化的信号，识别药物副作用，预防病情复发
+doc: （2）精准调整治疗方案：包括药物剂量优化、治疗方案变化、个体化干预等
+doc: 定期复诊的时间间隔应该按照实际情况，和医生共同商议确定。
+doc: 【关键词】定期复诊；及时服药；减少熬夜
+
+@showUI GameFinish
+@bgm Gwin loop:false
+@set StoryName="“总不见人影”的老王"
+@set OneStoryScore=Q1+Q2+Q3+Q4+Q5
+@set OneStoryScore=OneStoryScore*60
+@stop

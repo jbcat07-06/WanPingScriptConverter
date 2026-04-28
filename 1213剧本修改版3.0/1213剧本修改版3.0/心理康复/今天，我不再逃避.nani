@@ -1,0 +1,217 @@
+@printer wp
+@showUI S18Title
+@wait 1
+@bgm S18T loop:false
+@wait 3
+@back xiaoQu lawn2 id:xiaoQu
+@hideUI S18Title
+
+; 变量初始化
+@set Q1=0
+@set Q2=0
+@set Q3=0
+@set Q4=0
+@set Q5=0
+
+; 第一幕：小区长椅
+@back xiaoQu lawn2 id:xiaoQu
+@char liu.standard pos:30,0,49.80
+
+@print "阳光微热，小区花坛边，大刘正坐在长椅上喝水，等老王。不远处传来跑步声，老王穿着运动服，满头大汗地跑来。"
+
+@char wang.worry pos:70,0,49.80
+wang.worry: 大刘，哎呀……这三圈跑得我快原地升天了！
+
+@char liu.standard pos:30,0,49.80
+liu.standard: 你这是玩命呢，还是锻炼？
+
+@char wang.smile pos:70,0,49.80
+wang.smile: 医生不是说我体重又上来了吗？我寻思得动起来点。说实话，动了之后，人还真清爽些。
+
+@char liu.encouraging pos:30,0,49.80
+liu.encouraging: 我也是。之前不运动的时候，总觉得心里堵着慌。现在身体舒服多了，心也不那么烦了。
+
+@print "这时，不远处两个邻居边下棋边小声议论。"
+
+@sfx whisper
+@print "路人男: 你看，那个穿运动服的是不是那谁？以前住过院……"
+@print "路人女: 对对，就是他。听说是精神病，好几年了。还在小区里晃悠，也没人管。"
+@sfx default
+
+@char liu.angry pos:30,0,49.80
+liu.angry: 哼，他们又在嚼舌根子！
+
+@choice "马上过去质问并制止他们" set:Q1=0 goto:.1Wrong
+@choice "忍下情绪，避免冲突，视情况后续沟通" set:Q1=1 stop:true
+@choice "假装没听见，完全忽略他们的存在" set:Q1=0 goto:.1Wrong
+
+# 1Finish
+@char wang.encouraging pos:70,0,49.80
+wang.encouraging: 听见了。但你别冲动。咱们没做错什么，他们爱说什么，就让他们说去。
+
+@char liu.sad pos:30,0,49.80
+liu.sad: 可他们说得太难听了，好像我们是定时炸弹，随时会炸。
+
+@char wang.confident pos:70,0,49.80
+wang.confident: 想想看，要是现在冲过去吵，不正中他们下怀吗？他们更要说我们“情绪不稳”。忍过这一时，路还长。咱们一步一步来，慢慢让他们看见——我们和他们一样，是正常人。
+
+@choice "立即反击，证明自己没问题" set:Q2=0 goto:.2Wrong
+@choice "分析场合，理性沟通或选择离开" set:Q2=1 stop:true
+@choice "忍气吞声，忍一时风平浪静" set:Q2=0 goto:.2Wrong
+
+# 2Finish
+
+; 第二幕：超市
+@hideChars
+@back market delishop id:market transition:Crossfade
+
+@char liu.standard pos:30,0,49.80
+@char wang.standard pos:70,0,49.80
+@char waiter.standard pos:50,0,49.80
+
+@print "两人边聊边走进小区超市。"
+
+@char waiter.smile pos:50,0,49.80
+waiter.smile: 哟，老王哥，大刘哥，今天看起来精神特别好！
+
+@char liu.smile pos:30,0,49.80 pose:ns
+@char wang.smile pos:70,0,49.80 pose:ns
+liu.smile: 刚刚老王在操场跑疯了，我跟着练。
+
+@char wang.enthusiastic pos:70,0,49.80
+wang.enthusiastic: 医生说我指标超了，要减肥降压。这不，就得动起来嘛！
+
+@print "他们各拿了一瓶水，准备结账。此时邻居阿姨走进来，听见两人说话，神情变得微妙。"
+
+@char strangerw.worry pos:10,0,49.80 visible:false
+@sfx whisper
+@print "路人女: （小声对另一个顾客）那俩人……是不是听说精神不太正常？怎么就让他们自由走动啊，万一有点什么事，我孙女天天可都从这个门口过啊。"
+@sfx default
+
+@char wang.worry pos:70,0,49.80
+@print "声音不大，但被老王听见了。他脸色微变。"
+
+@choice "回避话题，别引起更多关注" set:Q3=0 goto:.3Wrong
+@choice "强调自己已经“好了”" set:Q3=0 goto:.3Wrong
+@choice "诚实面对病史，表达正在康复" set:Q3=1 stop:true
+
+# 3Finish
+@char wang.serious pos:70,0,49.80
+wang.serious: 大姐，我们确实是病人，但我们在治疗、在康复，也有医生和家属照看。我们只是像普通人一样，买瓶水、晒晒太阳。
+
+@char liu.confident pos:30,0,49.80
+liu.confident: 我们不想给别人添麻烦，但咱也不想被人当“危险品”看待。
+
+@char waiter.encouraging pos:50,0,49.80
+waiter.encouraging: 阿姨，他们每次来说话都客客气气，自己结账，排队比谁都规矩。比起你家那爱喝酒闹事的叔叔，我还更放心他们呢。
+
+@char strangerw.helpless pos:10,0,49.80 visible:false
+@print "路人女: 那……也好，咱也别老是想太多。你们……保重身体。"
+
+@choice "建立自我接纳，区分“他人偏见”与“自我价值”" set:Q4=1 stop:true
+@choice "反复与他人争辩，要求对方改变态度" set:Q4=0 goto:.4Wrong
+@choice "假装没事，把所有不满憋在心里" set:Q4=0 goto:.4Wrong
+
+# 4Finish
+@hideChars
+@back xiaoQu night2 id:xiaoQu transition:Crossfade
+
+; 第三幕：小区长椅（夜晚）
+@char wang.sad pos:70,0,49.80
+@char liu.standard pos:30,0,49.80
+
+@print "晚饭后，天色渐暗。老王和大刘坐在小区花坛边的长椅上。"
+
+@char wang.sad pos:70,0,49.80
+wang.sad: 其实我最怕晚上。白天听见什么，我还能笑着回应；可一到夜里，那些话就一直堵在心里，好像还在耳畔萦绕，控制不住地想。
+
+@print "他望向远处渐渐暗下去的天际，几声归巢的鸟鸣掠过，仿佛在催促这漫长的一天快点结束。"
+
+@choice "写日记，表达内心感受" set:Q5=1 stop:true
+@choice "一个人待着发呆冷静" set:Q5=0 goto:.5Wrong
+@choice "强迫自己想点别的事转移注意力" set:Q5=0 goto:.5Wrong
+
+# 5Finish
+@char liu.concerned pos:30,0,49.80
+liu.concerned: 我懂。我以前也是，一句话、一件小事，能让我晚上翻来覆去想到半夜。白天是别人说我，晚上就变成我自己在“攻击”自己。
+
+@char wang.nervous pos:70,0,49.80
+wang.nervous: 对，就是这样……越想越觉得自己多余，像个异类。有时候我真害怕，再这样想下去，会不会又被拖回从前那种状态……
+
+@char liu.remind pos:30,0,49.80
+liu.remind: 你知道这是啥吗？我的“夜间树洞”。以前我难受到快炸的时候，也不敢跟人说，就全都写下来。写烦了，眼泪也掉了，反倒能睡着了。
+
+@char wang.confused pos:70,0,49.80
+wang.confused: 你这是……写日记？
+
+@char liu.confident pos:30,0,49.80
+liu.confident: 不用写得像文章，也别管通不通。就写“我现在觉得什么”“到底在怕什么”“谁让我难受了”……一直写到笔都提不动了，心也就空了。这时候再关灯睡觉，像给脑子清了次垃圾。
+
+@char wang.serious pos:70,0,49.80
+wang.serious: 我从来没写过……总觉得大男人写这个，像在承认自己很脆弱，扛不住。
+
+@char liu.encouraging pos:30,0,49.80
+liu.encouraging: 那不是脆弱，是给自己一个安全的出口。我们怕晚上，其实怕的不是黑，是怕心里没人陪、没人懂。那咱就让纸和笔陪着。
+
+@char wang.happy pos:70,0,49.80
+wang.happy: 好，我今晚就试试。就写一句——“我害怕别人用眼神定义我”……要是还能写，就再多写几句，就当跟自己说说话。
+
+@char liu.smile pos:30,0,49.80
+liu.smile: 对，就这样开始。明天早上我们再互相问问，看看写下来后心情是不是轻松一点。
+
+@print "两人相视，眼中多了一丝期待。他们并肩而坐，夜幕下的小区，仿佛也在聆听他们的约定。"
+
+@goto .Tips
+
+; --- 错误处理模块 ---
+
+# 1Wrong
+@hideChars
+@print "情绪稳定是康复的重要体现，当场对质、完全逃避都不利于改善误解。"
+@showChars
+@goto .1Finish
+
+# 2Wrong
+@hideChars
+@print "遇到污名时，理智判断场合再选择是否沟通，是成熟的应对方式。"
+@showChars
+@goto .2Finish
+
+# 3Wrong
+@hideChars
+@print "坦诚自身经历并表达康复过程，有助于建立健康自我形象与他人理解。"
+@showChars
+@goto .3Finish
+
+# 4Wrong
+@hideChars
+@print "建立自我接纳，有助于在面对偏见时保持心理韧性和尊严。"
+@showChars
+@goto .4Finish
+
+# 5Wrong
+@hideChars
+@print "单独发呆或强行转移注意易造成情绪压抑或延迟爆发。"
+@showChars
+@goto .5Finish
+
+; --- 蓝医生小贴士 ---
+# Tips
+@hideChars
+@printer doc
+@char doc avatar:doc visible:false
+
+doc: 蓝医生小贴士
+
+doc: 精神病康复者应理性在面对社会偏见时，应理性表达、科学调节情绪，并主动寻求支持系统，具体可采取以下策略：
+doc: 1、在日记里写出心里话有助于理清思绪，释放压力，是安全有效的情绪出口。
+doc: 2、规律作息、适当锻炼能提升身体状态，缓解药物副作用和焦虑情绪。
+doc: 3、主动倾诉，和信任的人聊聊，能减少孤独感，增强支持感。
+doc: 4、面对偏见，保持自信，别人的看法不是你的定义，坚持稳定治疗，你依然是值得尊重的人。
+
+@showUI GameFinish
+@bgm Gwin loop:false
+@set StoryName="今天，我不再逃避"
+@set OneStoryScore=Q1+Q2+Q3+Q4+Q5
+@set OneStoryScore=OneStoryScore*60
+@stop

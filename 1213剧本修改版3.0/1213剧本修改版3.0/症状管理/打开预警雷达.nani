@@ -1,0 +1,230 @@
+@printer wp
+@showUI S18Title
+@wait 1
+@bgm S18T loop:false
+@wait 3
+@back xiaoQu id:gymarea
+@hideUI S18Title
+
+; Variable initialization
+@set Q1=0
+@set Q2=0
+@set Q3=0
+@set Q4=0
+@set Q5=0
+
+; Character setup (assuming cashier is a defined asset)
+@char cashier color:#999999 avatar:cashier
+
+; 第一幕：小区与超市
+
+旁白: 今天是老王请客的日子，约好的十点，建国提前到了，看到强哥穿着运动服兴奋的小跑过来。
+
+@char qiang.enthusiastic pos:30,0,49.80
+@char jian.worry pos:70,0,49.80 pose:ns
+
+qiang.enthusiastic: 好久不见，建国!老王呢，怎么还没有来？
+jian.worry: 老王……电话没人接……
+qiang.confused: 老王怎么回事儿，刚还打电话说要比我先到呢？
+jian.remind: 大刘，你慢点走！
+@char liu.angry pos:50,0,49.80
+
+qiang.laugh: 大刘，怎么比我慢啊？
+liu.angry: 唉，很是气人，刚才感觉有人盯着我看，还对我吐口水。
+
+; --- Q1 互动问题 ---
+@choice "具体发生了什么呀？" set:Q1=1 goto:.1Finish
+@choice "太气人了，走一起去干他！" set:Q1=0 goto:.1Finish
+@choice "不说话…" set:Q1=0 goto:.1Finish
+
+# 1Finish
+旁白: 强哥和建国面面相觑。
+
+qiang.worry: 后来呢？那人怎么说？
+liu.resist: 他说下次不随地吐痰了，没有针对我的意思。真是气人！
+qiang.standard: 没事儿就好。我们去那边的超市买点东西。
+
+; 场景切换到超市
+@back market id:delishop transition:fade
+@hideChars
+
+旁白: 大刘一进超市就问售货员。
+
+@char liu.standard pos:30,0,49.80
+@char cashier.smile pos:70,0,49.80
+
+liu.standard: 这个牛奶什么价格？
+cashier.smile: 这个近期打折促销，要比平时便宜不少！
+liu.angry: 什么意思？看不起我，觉得我没钱吗？真是气人。
+@char cashier.confused pos:70,0,49.80 motion:turnAway
+cashier.confused: 我没这个意思，只是给你推荐一下而已！莫名其妙！
+liu.angry: 你站住，什么莫名其妙，是不是看不起人？
+
+@char qiang.worry pos:50,0,49.80
+@char jian.worry pos:80,0,49.80 pose:ns
+
+旁白: 听到大刘的大嗓门，气愤的声音，强哥和建国赶紧过来了
+
+qiang.worry: 大刘，你怎么了？别发脾气，牛奶还买吗？
+liu.standard: 当然要买啊。
+qiang.worry: 建国，大刘最近啥情况？
+
+; --- Q2 互动问题 ---
+@hideChars
+@char qiang.worry pos:30,0,49.80
+@char liu.standard pos:70,0,49.80
+@char jian pos:50,0,49.80
+
+@choice "有点疑神疑鬼的，感觉老王是复发的前兆" set:Q2=1 goto:.2Finish
+@choice "他就是想太多了" set:Q2=0 goto:.2Wrong
+@choice "不知道" set:Q2=0 goto:.2Wrong
+
+# 2Wrong
+liu.standard: 别瞎说！我觉得挺好的，你看明明就是她看不起人嘛。
+@goto .2Finish
+
+# 2Finish
+@char qiang.serious pos:30,0,49.80
+@char liu.resist pos:70,0,49.80
+@char jian.worry pos:50,0,49.80 pose:ns
+
+qiang.serious: 大刘，你最近是不是经常脾气比较大，疑神疑鬼的？
+liu.resist: 别瞎说！我觉得挺好的，你看明明就是她看不起人嘛。
+qiang.worry: 大刘，我觉得你最近状态不对劲儿啊，老实说，最近还在吃药吗？
+liu.helpless: 药吃多了不舒服！我减了一半，感觉挺好的。
+qiang.remind: 今天连续发了两次脾气，刚刚的情况，我可是看在眼里，你自己想想，这跟你刚发病的时候像不像？
+liu.worry: 好像是的，那怎么办啊？
+qiang.standard: 大刘，你再想想，等会儿问问老王。
+
+; 场景切换到老王家
+@back wangHome id:living1 transition:fade
+@hideChars
+
+; 第二幕：老王家
+@char wang.enthusiastic pos:20,0,49.80
+@char qiang.smile pos:40,0,49.80
+@char liu.smile pos:60,0,49.80
+@char jian.standard pos:80,0,49.80
+
+wang.enthusiastic: 欢迎欢迎，进来随便坐！人来就行了，还买什么牛奶水果，下次不许这样了！
+qiang.smile: 一点小心意。很久不见。
+liu.smile: 老王，家里搞得真干净。
+wang.enthusiastic: 大刘，你最近怎么样呀？看起来心情很不错啊。
+liu.worry: 哪里啊，刚在楼下还差点跟超市店员吵起来了。
+wang.confused: 强哥，建国，大刘这是怎么回事呀？
+qiang.standard: 大刘，还是你自己说吧！
+liu.angry: 我就觉得那店员看不起我，觉得我没钱。来的路上也是那个家伙盯着我看， 还对我吐口水，想起来就有点气人。强哥和建国觉得我是少吃了药，有点复发的前兆的意思。
+wang.serious: 你以前发病的时候，也有过这样的情况吗？
+liu.resist: 是的，那时候冲动起来还要跟人干架！现在只是发点儿脾气而已。
+wang.remind: 大刘，刚才了解了事情的经过，回想起我以前的经历还有医生的话，你这还真是复发的前兆。
+qiang.worry: 那该怎么办？建国，你知道吗？
+
+; --- Q3 互动问题 ---
+@char jian pos:50,0,49.80
+
+@choice "赶紧去看医生" set:Q3=0 goto:.3Wrong
+@choice "可以先把减的药恢复过来" set:Q3=1 goto:.3Finish
+@choice "不知道" set:Q3=0 goto:.3Wrong
+
+# 3Wrong
+liu.standard: 医生好像说过，吃药不舒服可以调整剂量，但不是自己说了算。
+@goto .3Finish
+
+# 3Finish
+@char wang.call pos:20,0,49.80
+
+wang.call: 大刘，你下一次门诊什么时候？来不及了，你赶紧联系医生，好好汇报病情，看看医生怎么调整治疗方案。
+liu.nervous: 好吧。我现在就打电话。
+wang.remind: 大刘，一五一十的跟医生说，你是从什么时候开始减药的，减了多少，为什么想减药？现在有什么样的情绪变化？把今天发生的事情也说一下。
+liu.standard: 好吧。
+
+; 大刘打电话
+@hideChars
+@char liu.worry pos:50,0,49.80 motion:walkAway
+旁白: （大刘在阳台上跟医生在电话沟通，10分钟后大刘一脸愁容的回来）
+@char liu.helpless pos:50,0,49.80
+@char qiang.worry pos:30,0,49.80
+@char wang.standard pos:70,0,49.80 pose:ns
+
+qiang.worry: 医生怎么说？
+liu.helpless: 医生说我药减的有点多，让我先把药加到之前的剂量，三天之后再联系。不过，这需要其他人监督和督促我，要建立什么预警机制，我听不太懂，还需要人督促什么的。我家里就一个人，怎么搞啊？
+qiang.smile: 没事儿，监督和督促这事儿，可以找我跟建国啊。大刘，到时候别嫌我们烦就行了。
+wang.confident: 这个预警机制我知道的，也不是很复杂的。
+qiang.standard: 建国，你给说说？
+
+; --- Q4 互动问题 ---
+@char jian pos:50,0,49.80
+@char qiang.standard pos:30,0,49.80 pose:ns
+@char liu.helpless pos:70,0,49.80 pose:ns
+
+@choice "不知道" set:Q4=0 goto:.4Finish
+@choice "其实就是病情监测，出现了病情波动怎么处理的一个流程" set:Q4=0 goto:.4Finish
+@choice "需要用到帮助识别诱发事件的《患者病情诱发事件记录表》和识别病情复发预兆症状的《先兆症状检查表》，还有就是谁来监督，监督的频率问题，或者是主动汇报，汇报的频率和时间" set:Q4=1 goto:.4Finish
+
+# 4Finish
+@char wang.smile pos:70,0,49.80
+
+wang.smile: 大刘，建国说的不错，刚好我这里有这两个表格，也有预警机制流程。我去拿。
+
+旁白: 老王起身去房间里拿资料，拿好资料，给老王、建国、大刘一人一份。
+@char wang.standard pos:70,0,49.80
+
+liu.standard: 谢谢老王。
+wang.encouraging: 正好吃饭前，我们帮大刘看看这个机制流程，帮大刘监测监督一下。
+liu.confused: 好的。我正迷糊，有些地方不知道怎么写。
+qiang.enthusiastic: 我和建国都很乐意帮忙。
+
+; 第三幕：老王家（机制讨论）
+@char wang.standard pos:30,0,49.80
+@char liu.standard pos:50,0,49.80
+@char qiang.remind pos:70,0,49.80 pose:ns
+
+wang.standard: 大刘，还有哪里不知道怎么写？
+liu.standard: 主要分五个部分，分别是病情监测、自我管理能力、专业帮助、心理调适和支持体系。病情监测有这两个表格，专业帮助我知道是尽快联系精神科医生，支持体系就是家人朋友嘛。还有另外两个部分，有些地方不太清楚。
+qiang.remind: 大刘，对了，有了家人朋友的支持与督促，有问题及时跟医生汇报病情，你这次可是没做好哦。
+liu.embarrassed: 这不在学习嘛。
+qiang.confused: 建国，自我管理和心理调适你知道吗？
+
+; --- Q5 互动问题 ---
+@char jian pos:50,0,49.80
+
+@choice "不知道" set:Q5=0 goto:.5Wrong
+@choice "老王这次就是自我管理没搞好，自行减药出现的问题。" set:Q5=1 goto:.5Finish
+@choice "自我管理就是自己管好自己，心理调适特指通过自我放松、自我调节情绪等技巧，管理自己的情绪行为。" set:Q5=1 goto:.5Finish
+
+# 5Wrong
+jian.standard: 自我管理就是自己管好自己，心理调适特指通过自我放松、自我调节情绪等技巧，管理自己的情绪行为。
+@goto .5Finish
+
+# 5Finish
+@char liu.surprise pos:50,0,49.80
+@char qiang.smile pos:70,0,49.80
+
+liu.surprise: 好吧。原来你们知道的这么多啊！
+qiang.smile: 老王知道得最多，也做得最好，所以你看恢复也是最好的。
+@char wang.confident pos:30,0,49.80
+wang.confident: 那倒是。大刘，刚开始我也是像你一样，疾病慢慢教会了我要自己管理好自己。
+qiang.encouraging: 是的，大刘，以后有什么事情多联系多沟通。
+jian.happy: 我也借此机会完善了自己的康复流程体系，今天真是个好日子。
+qiang.smile: 是的，真是个好日子。
+liu.smile: 太阳出来了，天气真好。
+
+; 结尾模块：蓝医生小贴士
+@hideChars
+@back black transition:fade
+@printer doc
+@char doc avatar:doc visible:false
+
+doc: 蓝医生小贴士
+doc: 精神疾病复发预兆的识别和应对是精神疾病管理的重要环节。以下是一些建议，帮助您更好地识别和应对复发预兆：
+doc: （1）建立监测机制，定期复查和评估病情。
+doc: （2）加强自我管理能力，做好心理调适，严格遵守医生的治疗方案和用药要求，避免自行停药或调整药量。
+doc: （3）如果出现了明显的复发预兆，应该及时寻求专业帮助。
+doc: （4）建立支持体系，包括家人、朋友、同事等。
+
+@showUI GameFinish
+@bgm Gwin loop:false
+@set StoryName="打开预警雷达"
+@set OneStoryScore=Q1+Q2+Q3+Q4+Q5
+@set OneStoryScore=OneStoryScore*60
+@stop

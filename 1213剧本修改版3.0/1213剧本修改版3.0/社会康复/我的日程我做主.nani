@@ -1,0 +1,224 @@
+@printer wp
+@showUI S19Title
+@wait 1
+@bgm S19T loop:false
+@wait 3
+@back yangguang activityroom id:yangguang
+@hideUI S19Title
+@set Q1=0
+@set Q2=0
+@set Q3=0
+@set Q4=0
+@set Q5=0
+
+@char jian.worry pos:30,0,49.80 pose:ns
+@char wang.standard pos:70,0,49.80 pose:ns
+@char yumei.sad pos:50,0,49.80 pose:ns
+@char drjin.standard pos:20,0,49.80
+@bgm S05
+@camera zoom:1.0 time:3
+
+drjin: 今天咱们聊聊如何制定个人日程表。大家先说说自己每天的安排？
+@char wang.standard pos:70,0,49.80
+wang: 我啊……每天睡到自然醒，饿了就吃饭，困了就睡觉，其他时间刷手机呗！
+@char yumei.sad pos:50,0,49.80
+yumei: 我早上起来发呆，闲的时候就会插插花……但是总插得不太好看。
+@char jian.worry pos:30,0,49.80
+jian: 我按医生说的，每天吃药、散步，但是……经常忘时间。上个月走到公园门口，突然忘了要干啥，又……又原路返回了。
+@char drjin.encouraging pos:20,0,49.80
+drjin: 看来大家需要制定一份适合自己的日程表！
+
+; 互动问题 Q1
+@choice "随便写几点起床就行" set:Q1=0 goto:.1Wrong
+@choice "结合自己的习惯和能力，别定太难的目标" set:Q1=1
+@choice "完全照搬别人的日程表" set:Q1=0 goto:.1Wrong
+@s
+
+# 1Finish
+
+@char wang.confused pos:70,0,49.80
+wang: 哎金医生，要是写“刷手机三小时”算不算日程？
+@char drjin.smile pos:20,0,49.80
+drjin: 算！但你可以试试改成“刷手机两小时，剩下时间散步十分钟”——慢慢来嘛。
+@char yumei.encouraging pos:50,0,49.80
+yumei: 那像插花一样，先定个小目标，比如“每天早起十分钟”。
+@char drjin.enthusiastic pos:20,0,49.80
+drjin: 玉梅说的很好，我们可以先定个小目标，尝试三天，然后再看实际情况进行调整。
+
+@back ajieHome living id:ajieHome
+@char drjin remove
+@wait 0.5
+@char jian.serious pos:30,0,49.80 pose:ns
+@char wang.laugh pos:70,0,49.80 pose:ns
+@char yumei.confused pos:50,0,49.80 pose:ns
+
+@char wang.laugh pos:70,0,49.80
+wang: 诶，建国，你写这么详细干嘛？早上7点起床，7点半吃药……这也太死板了！跟坐牢似的！
+@char yumei.confused pos:50,0,49.80
+yumei: 我觉得建国写得挺清楚的……就是不知道能不能做到。上周我写“插花一小时”，结果剪了十分钟就又开始发呆了，唉。
+@char jian.serious pos:30,0,49.80
+jian: 金医生不是说先试三天，然后再调整嘛。
+@char wang.confused pos:70,0,49.80
+wang: 诶，玉梅，你日程表上画这么多花干嘛？怕自己看不懂字？
+@char yumei.smile pos:50,0,49.80
+yumei: 花能让我心情好，画上花就像看到任务在开花，我也有动力去做。
+@char jian.standard pos:30,0,49.80
+jian: 我……我也画了个小太阳在“散步”旁边。
+@char wang.laugh pos:70,0,49.80
+wang: 唉，那万一下雨呢！你这小太阳也没有用了！
+
+; 互动问题 Q2
+@choice "生气摔本子，放弃制定" set:Q2=0 goto:.2Wrong
+@choice "直接不理老王" set:Q2=0 goto:.2Wrong
+@choice "耐心解释日程表对自己的帮助" set:Q2=1
+@s
+
+# 2Finish
+
+@char wang.smile pos:70,0,49.80
+wang: 哎，你这人……还挺较真。行行行，你写你的！那玉梅，你这能给我画个“酱香饼”不？提醒我每天都要吃酱香饼！
+@char yumei.tired pos:50,0,49.80
+yumei: 老王，真拿你没办法！
+
+@back hospital consultationroom id:hospital
+@char wang remove
+@char yumei remove
+@char drjin.smile pos:20,0,49.80 pose:ns
+@char drliu.standard pos:70,0,49.80 pose:ns
+@char jian.worry pos:40,0,49.80
+@wait 0.5
+
+@char drjin.smile pos:20,0,49.80
+drjin: 建国，你写得很好呀！就是我觉得可以再加一点弹性时间，比如散步后休息10分钟，这样实施起来可能更加容易！
+@char drliu.standard pos:70,0,49.80
+drliu: 对，日程表不是军训表，要允许自己偶尔调整。
+@char jian.worry pos:40,0,49.80
+jian: 那如果没完成，是不是就意味着我失败了啊……上个月我有一天只完成两项任务……
+
+; 互动问题 Q3
+@choice "“做不到就放弃吧”" set:Q3=0 goto:.3Wrong
+@choice "“偶尔失误很正常，继续努力就好”" set:Q3=1
+@choice "“太没用了，必须严苛执行”" set:Q3=0 goto:.3Wrong
+@s
+
+# 3Finish
+
+@char drliu.encouraging pos:70,0,49.80
+drliu: 建国不用太担心，就像药物需要调整剂量，日程也需要磨合，完成70%就是很大的进步了，完成比完美更重要！
+@char jian.smile pos:40,0,49.80
+jian: 嗯，刘医生说得对，那我决定今天要把“发呆”改成“看云十分钟”！
+@char drliu.smile pos:70,0,49.80
+drliu: 看云好！云飘走了，烦恼也跟着飘走了。
+
+@back yangguang activityroom id:yangguang
+@char drjin remove
+@char drliu remove
+@char jian.standard pos:30,0,49.80 pose:ns
+@char wang.nervous pos:70,0,49.80 pose:ns
+@char yumei.happy pos:50,0,49.80 pose:ns
+@wait 0.5
+
+@char wang.nervous pos:70,0,49.80
+wang: 哎呀，我第一天就睡过头了，干脆就不想写了！第二天手机掉床缝里，闹钟响到没电我都没听到！
+@char yumei.happy pos:50,0,49.80
+yumei: 我又加了“每天画画半小时”，虽然只完成两天，但画完给雏菊涂色时，发现手不抖了！还是挺开心的！
+@char wang.shocked pos:70,0,49.80
+wang: 你这也太卷了吧！
+@char jian.encouraging pos:30,0,49.80
+jian: 老王，你可以试试我和玉梅的方法，把任务画成小图标。比如“吃药”画个药丸，“散步”画只小乌龟。
+@char wang.angry pos:70,0,49.80
+wang: 让我写下来都够难的了，更别说让我画画了！
+
+; 互动问题 Q4
+@choice "从最简单的任务开始，比如定个闹钟" set:Q4=1
+@choice "你太懒了，没救了" set:Q4=0 goto:.4Wrong
+@choice "别听医生的，自己怎么开心怎么来" set:Q4=0 goto:.4Wrong
+@s
+
+# 4Finish
+
+@char jian.encouraging pos:30,0,49.80
+jian: 老王，你可以先定个起床闹钟，慢慢来嘛。
+@char wang.nervous pos:70,0,49.80
+wang: 行吧，明天我再试最后一次，还是做不到我可就不写了！
+
+@back xiaoQu lakeside id:xiaoQu
+@char jian.standard pos:30,0,49.80 pose:ns
+@char yumei.smile pos:50,0,49.80 pose:ns
+@char wang.enthusiastic pos:70,0,49.80
+@wait 0.5
+
+@char wang.enthusiastic pos:70,0,49.80
+wang: 快看！我连写三天了！昨天还还散步了十分钟！厉害吧！
+@char yumei.surprise pos:50,0,49.80
+yumei: 老王你真的早起啦！
+@char jian.enthusiastic pos:30,0,49.80
+jian: 真不错！我就说你一定可以做到的吧，老王!
+
+; 互动问题 Q5
+@choice "完全模仿建国和玉梅的日程" set:Q5=0 goto:.5Wrong
+@choice "靠医生每天打电话监督" set:Q5=0 goto:.5Wrong
+@choice "从最简单的任务开始，逐步增加" set:Q5=1
+@s
+
+# 5Finish
+
+@char wang.confident pos:70,0,49.80
+wang: 我现在可是“日程表行家加画家”！明天我要加个“喂猫十分钟”！
+@char yumei.confident pos:50,0,49.80
+yumei: 我现在把“发呆”改成“插花”，也不会整天没事做，只顾着担心自己的病会不会复发了，生活充实起来之后感觉心情都好多了！
+@char jian.smile pos:30,0,49.80
+jian: 看来日程表对我们康复真的有用，我们一起去找金医生分享一下我们的日程表吧。
+@char wang.cheer pos:70,0,49.80
+@char yumei.smile pos:50,0,49.80
+wang: 好！我们现在就去吧！
+yumei: 好！我们现在就去吧！
+
+@stop
+; --- 错误处理模块 ---
+
+# 1Wrong
+@char drjin.remind pos:20,0,49.80
+drjin: 个性化日程能减少挫败感，提高执行率！
+@goto .1Finish
+
+# 2Wrong
+@char jian.remind pos:30,0,49.80
+jian: 沟通能减少误解，坚持自己的节奏更重要！
+@goto .2Finish
+
+# 3Wrong
+@char drliu.remind pos:70,0,49.80
+drliu: 康复是渐进过程，自我接纳比完美更重要！
+@goto .3Finish
+
+# 4Wrong
+@char jian.remind pos:30,0,49.80
+jian: 正向鼓励比指责更能激发行动力！
+@goto .4Finish
+
+# 5Wrong
+@char jian.remind pos:30,0,49.80
+jian: 成功来自循序渐进的自我激励，而非外部压力！
+@goto .5Finish
+
+; --- 蓝医生小贴士 ---
+@hideChars
+@back white
+@printer doc
+@char doc avatar:doc visible:false
+
+doc: 蓝医生小贴士
+doc: 关于制定个人日程，您需要知道：
+doc: （1）个性化设计：根据自身作息、能力调整，避免照搬他人计划。
+doc: （2）弹性时间：预留休息间隙，应对突发状况，减少挫败感。
+doc: （3）正向反馈：完成小目标后及时奖励自己。
+doc: （4）社会支持：加入互助小组或寻求家人提醒，能显著提高执行率。
+doc: 制定个人日程通过结构化任务和渐进目标设定能够帮助我们重新建立生活秩序，也有利于提升药物依从性，要记住：“完成比完美更重要”，每一次小目标的实现都是迈向康复的一大步！
+
+@showUI GameFinish
+@bgm Gwin loop:false
+@set StoryName="我的日程我做主"
+@set OneStoryScore=Q1+Q2+Q3+Q4+Q5
+@set OneStoryScore=OneStoryScore*60
+@stop

@@ -1,0 +1,541 @@
+; 设置默认对话框
+
+@printer wp
+
+; 调用标题画面
+
+@showUI S03Title
+
+; ----------------
+
+; 隐藏标题画面
+
+@wait 1
+
+@bgm S03T loop:false
+
+@wait 3
+
+@back day2 id:street
+
+@hideUI S03Title
+
+; 1-1
+
+今日天朗气清，正值周五，悦姐一家决定今晚吃顿好的。
+
+@char lichen.smile avatar:lichen pos:30,0,49.9
+
+@char yue.smile avatar:yue pos:60,0,49.9
+
+lichen: 妈，我好久没跟你一起出来买菜啦。
+
+yue: 是啊，一会儿想吃什么都给你买！
+
+@char lichen.enthusiastic avatar:lichen pos:30,0,49.9
+
+lichen: 好，多买点粉蒸肉！
+
+@char yue.standard avatar:yue pos:60,0,49.9
+
+@char yue.extra_smile avatar:yue pos:60,0,49.9
+
+@char yue.standard avatar:yue pos:60,0,49.9
+
+@char lichen.shocked avatar:lichen pos:30,0,49.9
+
+lichen: 唉？妈，你嘴巴怎么在抽动？！
+
+@char yue.surprise avatar:yue pos:60,0,49.9
+
+yue: 有吗？！我没注意到诶。
+
+@char lichen.serious avatar:lichen pos:30,0,49.9
+
+lichen: 是的呀，我刚看你走过来，嘴巴一直在动！
+
+; 选择1
+
+悦姐会如何回应李辰？
+
+@choice 你看错了吧 goto:.1Wrong set:Q1=0
+
+@choice 我没发现呀 set:Q1=1
+
+@choice 没事的儿子，我们买菜去 goto:.1Wrong set:Q1=0
+
+@stop
+
+# 1Finish
+
+@char lichen.standard avatar:lichen pos:30,0,49.9
+
+lichen: 好吧……那咱们买菜去吧！
+
+@char yue.smile avatar:yue pos:60,0,49.9
+
+yue: 好，出发！
+
+@char yue.standard avatar:yue pos:60,0,49.9
+
+@char yue.extra_smile avatar:yue pos:60,0,49.9
+
+@char yue.standard avatar:yue pos:60,0,49.9
+
+悦姐不自觉地嘴巴动了动。
+
+; 转场UI
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+@back meatmarket id:market
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 2-1
+
+李辰与悦姐一起在路上走着，碰到了也来买肉的琴姐。
+
+@char lichen.standard avatar:lichen pos:20,0,49.9 wait:false
+
+@char yue.enthusiastic avatar:yue pos:43,0,49.9 wait:false
+
+@char qin.smile avatar:qin pos:70,0,49.9 wait:false
+
+yue: 诶琴姐，好巧呀，也买肉嘛？
+
+qin: 是的呀，我家老头子要吃五花肉，给他来买。诶？你这件衣服是新买的吗，真好看！
+
+; 选择2
+
+悦姐如何回应琴姐？
+
+@choice 嘿嘿，随便挑的，凑合着穿 set:Q2=1
+
+@choice 我儿子帮我挑的 goto:.2Wrong set:Q2=0
+
+@choice 今天风有点大，只是穿得厚实了些 set:Q2=1
+
+@stop
+
+# 2Finish
+
+@char yue.enthusiastic avatar:yue pos:43,0,49.9
+
+悦姐突然闻到一阵香味，发现原来是隔壁熟食店在卖粉蒸肉。
+
+yue: 隔壁粉蒸肉好香啊，儿子，我去旁边买点，你跟琴姨聊会天，我马上回来！
+
+@hide yue
+
+@char lichen.smile avatar:lichen pos:20,0,49.9
+
+lichen: 好，那你去吧。
+
+; 转场UI
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+@back delishop id:market
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 2-2
+
+@char deliowner.enthusiastic avatar:deliowner pos:30,0,49.9
+
+@char yue.standard avatar:yue pos:60,0,49.9
+
+deliowner: 走过路过不要错过！秘制粉蒸肉！
+
+yue: 这个怎么卖呀？
+
+deliowner: 一份15元。
+
+@char yue.smile avatar:yue pos:60,0,49.9
+
+yue: 好，给我来一份，闻着真香，好吃下次还来你这买。
+
+@char yue.extra_dance avatar:yue pos:60,0,49.9
+
+悦姐突然做出了一个不自然的上肢舞蹈动作。
+
+@char deliowner.smile avatar:deliowner pos:30,0,49.9
+
+deliowner: 好嘞，欢迎下次光临！
+
+; 转场UI
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+@back meatmarket id:market
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 2-3
+
+悦姐去熟食店买东西的间隙，李辰和琴姐聊起了天。
+
+@char lichen.worry avatar:lichen pos:30,0,49.9
+
+@char qin.standard avatar:qin pos:60,0,49.9
+
+qin: 怎么样？最近过得好吗？感觉你妈康复得不错。
+
+lichen: 是的呀，琴姨，看到我妈能过正常的生活，我和我爸都很开心，只是我今天好像发现我妈有点奇怪，不知道是不是又有点犯病了。
+
+@char qin.confused avatar:qin pos:60,0,49.9
+
+qin: 是吗？没发现有什么异常的呀。
+
+@char lichen.concerned avatar:lichen pos:30,0,49.9
+
+lichen: 你等下再仔细看看，我今天就发现我妈嘴巴时不时会出现一些不自然的抖动，不知道啥原因。刚刚我看她买粉蒸肉，好像上肢也不自然地舞动了一下。
+
+@char lichen.nervous avatar:lichen pos:30,0,49.9
+
+lichen: 走在路上，也有一些路人会看我们，也弄得我不好意思了。
+
+@char qin.concerned avatar:qin pos:60,0,49.9
+
+qin: 好像是不太对劲，要不去医院看看好了。
+
+@char lichen.worry avatar:lichen pos:30,0,49.9
+
+lichen: 是吧……还是有点担心的，我不希望我妈疾病复发，晚上跟我爸商量一下，有时间带她去医院看看。
+
+@char qin.smile avatar:qin pos:60,0,49.9
+
+qin: 好的，有什么能帮忙的跟我说哈，我先回去做饭啦。
+
+@char lichen.smile avatar:lichen pos:30,0,49.9
+
+lichen: 谢谢琴姨，下次见。
+
+; 转场UI
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+@back dining id:ajieHome
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 2-4
+
+菜买齐了，悦姐跟李辰一起回家准备菜肴，李叔也回到了家中，没一会儿菜肴都上桌了。
+
+@char lichen.enthusiastic avatar:lichen pos:25,0,49.9
+
+@char uncleli.smile avatar:uncleli pos:50,0,49.9
+
+@char yue.smile pos:75,0,49.6
+
+lichen: 这粉蒸肉好香啊！
+
+uncleli: 好久没在家吃这么好了，你妈这厨艺真是顶呱呱!!
+
+@char lichen.laugh avatar:lichen pos:25,0,49.9
+
+lichen: 还有这个卤鸡翅，我先尝几口！
+
+@char yue.smile pos:75,0,49.6
+
+yue: 看你这馋的，这么迫不及待。
+
+@char yue.extra_dance pos:75,0,49.6
+
+悦姐突然又做了一个奇怪的舞蹈动作。
+
+@char uncleli.confused avatar:uncleli pos:50,0,49.9
+
+@char lichen.serious avatar:lichen pos:25,0,49.9
+
+uncleli: 儿子，你妈这动作什么时候有的？
+
+lichen: 我也是这两天发现的，你看我妈刚才做饭的时候，舌头有时还会在嘴巴口转圈呢。
+
+@char uncleli.concerned avatar:uncleli pos:50,0,49.9
+
+uncleli: 老伴儿，你发现自己不一样了吗？
+
+@char yue.standard avatar:yue pos:75,0,49.9
+
+; 选择3
+
+悦姐会怎么做呢？
+
+@choice 我没发现 goto:.3Wrong set:Q3=0
+
+@choice 好像不受我脑子控制，我也没让他们动 set:Q3=1
+
+@choice 我脑子好的呀，我没发病！ goto:.3Wrong set:Q3=0
+
+@stop
+
+# 3Finish
+
+@char yue.worry pos:75,0,49.6
+
+uncleli: 不管怎样，我们得找时间去医院看一下吧。
+
+yue: 好的，我也觉得很奇怪，我明明没想着动，可是肌肉像是不听使唤一样，就自己动起来了。我不会得了什么怪病吧……
+
+@char lichen.encouraging avatar:lichen pos:25,0,49.9
+
+lichen: 哎呦..好啦好啦，整得这么严肃干嘛，我妈今天做了这么香的饭菜，快多吃几口！
+
+@char uncleli.smile avatar:uncleli pos:50,0,49.9
+
+uncleli: 嗯，既然你妈答应去看看，这事明天再说。
+
+@char yue.confident avatar:yue pos:75,0,49.9
+
+yue: 你们放心，我脑子清爽的呢，为了咱们家我肯定好好治病！
+
+; 转场UI
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+@back bathroom id:yuehome
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 2-5
+
+晚餐后，悦姐来到卫生间准备洗漱。
+
+@char yue.extra_dance avatar:yue pos:50,0,49.9
+
+悦姐站在镜子前，突然嘴巴张开，然后舌头就伸出来打了个圈又收回去，不一会，自己的上肢不由自主地动了起来，做了一组舞蹈般的动作。
+
+@char yue.panicked avatar:yue pos:50,0,49.9
+
+yue: 这是怎么回事？身体怎么不受控制！
+
+; 选择4
+
+悦姐会怎么做呢？
+
+@choice 听家里人的，过几天就去看看医生 set:Q4=1
+
+@choice 没什么大碍，反正也就是奇怪了点，不影响自己生活 goto:.4Wrong set:Q4=0
+
+@choice 自己不会是得了其他的怪病吧，我好惨 goto:.4Wrong set:Q4=0
+
+@stop
+
+# 4Finish
+
+; 转场UI
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+@back clinic id:hospital
+
+@wait 1
+
+@hideUI LoadingUI
+
+奇怪的舞蹈出现得越来越频繁，第二天一早悦姐一家人就赶到了医院。
+
+@char yue.worry avatar:yue pos:50,0,49.9
+
+@char uncleli.concerned avatar:uncleli pos:35,0,50
+
+@char lichen.concerned avatar:lichen pos:18,0,51
+
+@char drliu.standard avatar:drliu pos:75,0,49.9
+
+一家人来到刘医生面前，悦姐又突然地舔了舔嘴，舞蹈了一下肢体。
+
+@char yue.extra_dance avatar:yue pos:50,0,49.9
+
+@char lichen.concerned avatar:lichen pos:18,0,51
+
+lichen: 医生，医生，你看看，我妈这是什么情况哇？
+
+@char drliu.standard avatar:drliu pos:75,0,49.9
+
+drliu: 是指悦姐现在这个奇怪的动作吗？
+
+@char yue.worry avatar:yue pos:50,0,49.9
+
+yue: 是的呀医生，我儿子今天跟我说，我这些奇怪的动作变多了，我是不是得了什么怪病啊？
+
+@char drliu.remind avatar:drliu pos:75,0,49.9
+
+drliu: 我看看你之前的化验，最近做过头颅MRI和CT吗？我再给你做一些化验。
+
+@char uncleli.standard avatar:uncleli pos:35,0,50
+
+uncleli: 最近我老伴儿的身体挺好的，这是上个月的MRI和CT检查报告。
+
+@char drliu.standard avatar:drliu pos:75,0,49.9
+
+drliu: 好的，再做一些检查，然后我们看看检查报告。
+
+; 转场UI
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+@back printer id:hospital
+
+@wait 1
+
+@hideUI LoadingUI
+
+检查结果很快就出来了.....
+
+; 转场UI
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+@back clinic id:hospital
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 3-2
+
+@char yue.worry avatar:yue pos:50,0,49.9
+
+@char uncleli.concerned avatar:uncleli pos:35,0,50
+
+@char lichen.standard avatar:lichen pos:18,0,51
+
+@char drliu.remind avatar:drliu pos:75,0,49.9
+
+drliu: 悦姐，我刚刚看了你的报告，都没啥大问题，你这个情况可能是长期服用抗精神病药物导致的。
+
+; 选择5
+
+悦姐听到医生的回答，会有什么反应？
+
+@choice 果然，是药三分毒，那我不吃药是不是就没事了，反正我现在疾病也好了 goto:.5Wrong set:Q5=0
+
+@choice 那我该怎么办？总不能不吃药吧 set:Q5=1
+
+@choice 哎呀那我可不敢吃了 goto:.5Wrong set:Q5=0
+
+@stop
+
+# 5Finish
+
+@char yue.worry avatar:yue pos:50,0,49.9
+
+yue: 我这样已经快一周了，刘医生，我没事吧？
+
+@char drliu.smile avatar:drliu pos:75,0,49.9
+
+drliu: 这种情况叫迟发性运动障碍，现在发现还不算迟，我给你调整下药物，再给你开点药，先吃一吃看看。过一周再来复诊，家里人也得多注意一下悦姐病情是否有波动。
+
+@char yue.smile avatar:yue pos:50,0,49.9
+
+yue: 好的，谢谢医生。
+
+; 转场UI
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+@back clinic id:hospital
+
+@wait 1
+
+@hideUI LoadingUI
+
+经过一周药物的调整，悦姐的怪异行为几乎消失了，家人也没发现疾病有复发的情况。吃药的量也逐渐恢复稳定，悦姐也不再跳这奇怪的舞蹈了。
+
+@printer doc
+
+@char doc avatar:doc visible:false
+
+doc: 蓝医生小贴士
+
+doc: 迟发性运动障碍通常在长期的抗精神病药物治疗后，表现舌、唇、口和躯干的异常不自主的缓慢不规则运动，或舞蹈性手足徐动症样运动。以口周运动障碍最常见，包括转舌及伸舌运动、颌部咀嚼运动及撅嘴等。出现此情况应及时就医，请专业医生评估病情，及时调整药物或使用一些循证支持的药物治疗，切勿自行调整药物或使用偏方进行处理，重在预防。
+
+doc: 以下方法可以帮助患者有效提高自身症状变化的觉察：
+
+doc: （1）定期关注自身行为变化
+
+doc: （2）寻求家人的帮助
+
+doc: （3）定期进行自我反思，有意识地去做一些反思的事
+
+doc: （4）定期复诊，寻求专业评估
+
+doc: （5）重视疾病
+
+doc: 需要注意的是，出现迟发性运动障碍时，仍不能自行停药或调整药量。精神分裂症患者的药物治疗需要长期进行，应该在医生的指导下逐步调整哦。
+
+; 所有内容结束后调用，打开积分面板
+
+@showUI GameFinish
+
+; 播放胜利音乐
+
+@bgm Gwin loop:false
+
+@set StoryName="奇怪的舞蹈"
+
+@set OneStoryScore=Q1+Q2+Q3+Q4+Q5
+
+@set OneStoryScore=OneStoryScore*60
+
+@stop
+
+# 1Wrong
+
+患者一般对自我的各个方面察觉能力欠佳
+
+@goto .1Finish
+
+# 2Wrong
+
+@goto .2Finish
+
+# 3Wrong
+
+关注自己、关爱自己，珍惜健康！
+
+@goto .3Finish
+
+# 4Wrong
+
+身体有恙，及时就医，切勿硬抗!
+
+@goto .4Finish
+
+# 5Wrong
+
+坚持按时用药，健康更有保障！
+
+@goto .5Finish

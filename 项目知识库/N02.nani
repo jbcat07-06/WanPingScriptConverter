@@ -1,0 +1,450 @@
+; 设置默认对话框
+
+@printer wp
+
+; 调用标题画面
+
+@showUI S02Title
+
+; ----------------
+
+; 隐藏标题画面
+
+@wait 1
+
+@bgm S02T loop:false
+
+@wait 3
+
+@back gate id:park
+
+@hideUI S02Title
+
+; 1-1
+
+今天天气很好，阳光明媚，强哥、大刘一起在公园锻炼身体。
+
+@char liu.concerned avatar:liu pos:30,0,49.9
+
+@char jian.worry avatar:jian pos:60,0,49.9
+
+liu: 建国，你有没有发现强哥好久都没来运动了。
+
+jian: 是呀，好些日子没见到他了。强哥不会出什么问题吧....
+
+@char liu.worry avatar:liu pos:30,0,49.9
+liu: 唉！他可真不让人省心，我们今天买点水果去看看他吧，顺便再约他出来锻炼锻炼。
+
+@char jian.enthusiastic avatar:jian pos:60,0,49.9
+jian: 我同意，强哥这人脾气倔的很，就算生病了也不去看医生。我们快去看看他。
+
+; 转场UI
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+@back living id:ajieHome
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 1-2
+
+; 地点：强哥家中（客厅）
+
+@char liu.smile avatar:liu pos:25,0,49.80
+
+@char jian.smile avatar:jian pos:75,0,49.80
+
+@char qiang.surprise avatar:qiang pos:52.5,0,49.80
+
+qiang: 诶！你们怎么来了！
+
+@char liu.laugh avatar:liu pos:25,0,49.80
+liu: 嘿嘿嘿，这不是好久没见你了吗，给你带了点水果。
+
+@char qiang.smile avatar:qiang pos:52.5,0,49.80
+qiang: 还是你懂我，我最近口干的很，就爱吃这水分多的东西！
+
+@char jian.concerned avatar:jian pos:75,0,49.80
+jian: 强哥，你怎么最近不常来运动了？我们很担心你。
+
+@char qiang.helpless avatar:qiang pos:52.5,0,49.80
+qiang: 实不相瞒，最近我便秘的厉害，已经三四天没有排便了，急死我了。
+
+@char liu.sad avatar:liu pos:25,0,49.80
+liu: 这个我也有过！那感觉可真不好受啊，想上厕所，又上不出来。
+
+@char jian.worry avatar:jian pos:75,0,49.80
+jian: 我也有过，而且我还老出汗，总想喝水。
+
+@char liu.encouraging avatar:liu pos:25,0,49.80
+liu: 既然我们三个同病相怜，不如一起去问问刘医生这是啥原因。
+
+@char qiang.resist avatar:qiang pos:52.5,0,49.80
+qiang: 我才没有病呢！我不要去看医生！
+
+@char jian.serious avatar:jian pos:75,0,49.80
+jian: 唉...没病当然是最好的，但听听医生有啥建议总没错。
+
+@char qiang.sad avatar:qiang pos:52.5,0,49.80
+qiang: 那行吧，我们仨一起去。
+
+; 转场UI
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+@back day1 id:street
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 1-3
+
+; 地点：街道
+
+三人在去看刘医生的路上，强哥又吵着不想去医院了。
+
+@char liu.serious pos:25,0,49.8 pose:ns
+
+@char jian.encouraging pos:75,0,49.8
+
+@char qiang.resist pos:52.5,0,49.80
+
+qiang: 大刘，建国，我不想去医院了，便秘是小事情，过两天就能好了，不会有什么问题！
+
+@char liu.angry pos:25,0,49.8 pose:ns
+liu: 强哥，你怎么回事，刚才不是答应好了一起去看医生吗！
+
+; 问题一
+
+建国，你会怎么做？
+
+@choice 不管强哥，他不想去就不去吧 goto:.1Wrong set:Q1=0
+
+@choice 和大刘一起劝说强哥去医院 set:Q1=1
+
+@choice 不说话... goto:.1Wrong set:Q1=0
+
+@stop
+
+# 1Finish
+
+@char jian.serious pos:75,0,49.8
+jian: 是啊，强哥你怎么这么犟！有问题就应该找医生才对。
+
+@char qiang.helpless pos:52.5,0,49.80
+qiang: ……，好吧好吧，听你们的。
+
+; 转场UI
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+@back day2 id:street
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 2-1
+
+; 地点：街道
+
+三人路过商店的时候看到有一个很大的招牌，宿便有毒，吃×××药，立即见效，清宿便，排肠毒！
+
+@char liu.standard pos:25,0,49.8 pose:ns
+
+@char jian.serious pos:75,0,49.8
+
+@char qiang.panicked pos:52.5,0,49.80
+
+qiang: 你们快看！广告上说宿便有毒，我是不是已经中毒了，感觉这几天小便也不太顺畅了。
+
+@char jian.remind pos:75,0,49.8
+jian: 路边小广告不能相信的，这种药有没有严重的副作用我们都不知道，还是去医院问问医生吧。
+
+@char liu.confident pos:25,0,49.8 pose:ns
+liu: 就是，前几天我看到专家的科普说，宿便就是个伪概念，你放心好了。
+
+; 问题二
+
+建国会建议强哥怎么做？
+
+@choice 马上买广告上的药，吃了再说 goto:.2Wrong set:Q2=0
+
+@choice 询问医生的建议，探讨有没有更好的解决方法 set:Q2=1
+
+@choice 反驳强哥和建国，你们懂什么，别乱给建议 goto:.2Wrong set:Q2=0
+
+@stop
+
+# 2Finish
+
+; 转场UI
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+@back clinic id:hospital
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 2-2
+
+; 地点：医院（诊室）
+
+建国、强哥和大刘三人来到了医院的诊室，向刘医生阐述了他们的情况。
+
+@char liu.smile pos:80,0,49.8 pose:ns
+
+@char jian.smile pos:40,0,49.8
+
+@char qiang.confused pos:60,0,49.8
+
+@char drliu.serious pos:20,0,49.8 avatar:drliu
+
+drliu: 你们三个刚刚讲的症状都是自主神经功能紊乱的表现，服用抗精神病药物可能会出现这一类副反应。
+
+@char drliu.standard pos:20,0,49.8
+drliu: 不过也不一定是吃药的原因，不良生活习惯，长期处于紧张压力中也会有这些表现。
+
+@char qiang.confused pos:60,0,49.8
+qiang: 那我停药不就行了吗？
+
+@char drliu.serious pos:20,0,49.8
+drliu: 如果停药，精神症状复发了怎么办？你看你现在状态多好啊，停药后复发风险很大的。
+
+@char liu.remind pos:80,0,49.8 pose:ns
+liu: 那可不行强哥！咱们现在好不容易病情稳定，可要守护住胜利的果实啊。
+
+; 问题三
+
+建国，你认为强哥此时该怎么办？
+
+@choice 让他自己偷偷停药，先解决副反应问题再说 goto:.3Wrong set:Q3=0
+
+@choice 听好朋友和医生的劝告，寻找其他解决方法 set:Q3=1
+
+@choice 忍一忍，不解决副反应问题 goto:.3Wrong set:Q3=0
+
+@stop
+
+# 3Finish
+
+@char qiang.helpless pos:60,0,49.8
+qiang: 你说的对...我听刘医生的！
+
+@char drliu.smile pos:20,0,49.8
+drliu: 正好我这会儿有空，我们一起到活动室开一个团体分享会。
+
+; 转场UI
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+@back consultationroom id:hospital
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 2-3
+
+; 地点：医院活动室
+
+@char liu.enthusiastic pos:80,0,49.8 pose:ns
+
+@char jian.smile pos:40,0,49.8
+
+@char qiang.standard pos:60,0,49.8
+
+@char drliu.remind pos:20,0,49.8
+
+drliu: 自主神经功能紊乱涉及到全身多个器官，大家提到的主要包括口干舌燥，多汗，便秘、排尿困难这几个表现。
+
+@char drliu.remind pos:20,0,49.8
+drliu: 请大家一起想想，还有什么好办法能解决这些问题的？
+
+@char jian.enthusiastic pos:40,0,49.8
+jian: 我有段时间经常觉得口干舌燥，所以就每天随身带一个杯子，多喝水。
+
+@char liu.enthusiastic pos:80,0,49.8 pose:ns
+liu: 对，而且只喝白开水或者矿泉水，这个最好，既解渴又健康。我去运动的时候都带着。
+
+@char drliu.smile pos:20,0,49.8
+drliu: 非常同意！
+
+@char qiang.confident pos:60,0,49.8
+qiang: 我也有一个妙招！之前我便秘的时候，每天吃大量纤维含量丰富的蔬菜、水果，规律去上厕所，后来便秘问题就解决了。
+
+@char jian.confident pos:40,0,49.8
+jian: 我也想起一个方法。有段时间我看东西模糊、出汗特别多，我记得医生也说是和自主神经功能副反应有关，他当时给我换了一种药，换了药后这些问题就好多了。
+
+; 问题四
+
+建国，你认为大家想出的解决办法包括哪些？
+
+@choice 对症处理 set:Q4=1
+
+@choice 养成良好的生活习惯，健康膳食 set:Q4=1
+
+@choice 调整治疗方案 set:Q4=1
+
+@stop
+
+# 4Finish
+
+@char drliu.remind pos:20,0,49.8
+drliu: 你们这些方法都很不错。我还想补充一条，应该规律作息，规律排便，多出去运动，加速循环代谢。
+
+@char qiang.smile pos:60,0,49.8
+qiang: 看样子越是便秘越应该去运动，而不是宅在家里。
+
+@char liu.encouraging pos:80,0,49.8 pose:ns
+liu: 咱们是不是可以约一个活动，运动运动。
+
+@char qiang.laugh pos:60,0,49.8
+qiang: 好主意，那必须安排！
+
+; 转场UI
+
+@showUI LoadingUI
+
+@hideAll remove:true
+
+@back park2 id:park
+
+@wait 1
+
+@hideUI LoadingUI
+
+; 3-1
+
+; 地点：公园
+
+几日后阳光明媚，三人约了在公园踏青。
+
+@char liu.smile pos:25,0,49.8 pose:ns
+
+@char jian.enthusiastic pos:75,0,49.8
+
+@char qiang.smile pos:52.5,0,49.80
+
+liu: 今天大家都很准时啊。
+
+@char jian.smile pos:75,0,49.8
+jian: 那可不，我期待很久了，准备得可充分了。
+
+@char qiang.smile pos:52.5,0,49.80
+qiang: 我也是，带了很多吃的喝的，随时补充能量。
+
+; 问题五
+
+建国，你认为带一下哪组东西出行比较合适？
+
+@choice 饮用水；水果；鸡蛋；三明治；毛巾；充电器；折叠雨伞；防蚊液；遮阳帽子. set:Q5=1
+
+@choice 带钱就行 goto:.5Wrong set:Q5=0
+
+@choice 薯片；冰激凌；泡面；蛋糕；橙汁；可乐；纸巾；墨镜. goto:.5Wrong set:Q5=0
+
+@stop
+
+# 5Finish
+
+@char jian.concerned pos:75,0,49.8
+jian: 对了强哥，你用了上次大家想出的方法之后，现在怎么样？
+
+@char qiang.smile pos:52.5,0,49.80
+qiang: 很有用！医生还配了一些润肠通便的药给我，现在我已经很通畅了！
+
+@char liu.encouraging pos:25,0,49.8 pose:ns
+liu: 那这个健康生活方式你可要坚持下去。
+
+@char qiang.confident pos:52.5,0,49.80
+qiang: 好，我一定办得到。
+
+@char jian.smile pos:75,0,49.8
+jian: 咱们以后多交流，这次解决问题的办法是我们自己讨论出来的。
+
+@hide jian
+@hide liu
+@hide qiang
+
+@char liuAnimation.groupnoloop avatar:liu
+liuAnimation: 可不是，咱们这就三个臭皮匠顶个诸葛亮！
+
+@printer doc
+
+@char doc avatar:doc visible:false
+
+doc: 蓝医生小贴士
+
+doc: 自主神经系统不良反应常表现为口干舌燥、多汗、便秘、排尿困难、视物模糊、心慌等。
+
+doc: 这类不良反应的出现和抗精神病药物品种、药物使用剂量，以及个体对药物的敏感性都有关。
+
+doc: 也可能和不良生活习惯、长期处于慢性压力中有关。
+
+doc: 如果出现，应在医生的指导下进行药物治疗方案调整，换药或者减量。
+
+doc: 同时，养成良好的生活习惯，保持好心情，也有助于改善自主神经系统不良反应。
+
+; 所有内容结束后调用，打开积分面板
+
+@showUI GameFinish
+
+; 播放胜利音乐
+
+@bgm Gwin loop:false
+
+@set StoryName="三个臭皮匠，顶个诸葛亮"
+
+@set OneStoryScore=Q1+Q2+Q3+Q4+Q5
+
+@set OneStoryScore=OneStoryScore*60
+
+; @loadScene Home
+
+@stop
+
+# 1Wrong
+
+健康无价，就医有道。
+
+@goto .1Finish
+
+# 2Wrong
+
+看病多询医，病痛远离你！
+
+@goto .2Finish
+
+# 3Wrong
+
+听从医生建议才是对自己的身体健康负责！
+
+@goto .3Finish
+
+; # 4Wrong
+
+; ；本题无错误答案
+
+; @goto .4Finish
+
+# 5Wrong
+
+低糖低脂，生活更甜美！
+
+@goto .5Finish

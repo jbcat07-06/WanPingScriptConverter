@@ -1,0 +1,198 @@
+@printer wp
+@showUI S21Title
+@wait 1
+@bgm S21T loop:false
+@wait 3
+@back balcony id:wangHome
+@hideUI S21Title
+@char qin pose:ns visible:false
+@char wang pose:ns visible:false
+@char jian pose:ns visible:false
+@char qiang pose:ns visible:false
+
+; 第一幕：家中阳台
+
+@char wang.worry pos:50,0,49.80
+@fx FadeOut
+@wait 0.5
+@fx FadeIn
+
+@hideUI Dialogue
+旁白：住院前老王养了一排排多肉绿植，在他的指导下，琴姐把这些植物打理得生机勃勃。老王佝偻呆坐在阳台的褪色布艺沙发上，望着绿植，脸上却满是难过，手指反复摩挲着出院证明。
+@showUI Dialogue
+
+@char qin.standard pos:70,0,49.80 pose:ns
+qin: 老王，你起这么早呀，该吃药了，金医生嘱咐要定时定量。下午社区康复中心有插花园艺课...
+wang.helpless: 买菜做饭、水电缴费...我以前做这些都很轻松的！现在连手机支付都把钱付错了，我啥也做不了了。
+
+; Q1 INTERACTION
+@hideUI Dialogue
+@choice "把把自己锁在房间逃避现实" set:Q1=0 goto:.1Wrong
+@choice "寻求家人帮助，积极地重新掌握生活技能" set:Q1=1
+@stop
+@choice "让妻子完全接管所有事务" set:Q1=0 goto:.1Wrong
+
+# 1Finish
+
+wang.nervous: 要是我又……又把钱付错了……
+qin.encouraging: 老王呀，你不记得了，我爱吃鱼，那一次我买鱼付钱多输了一个0，还是你提醒的我，才把钱要回来。你住院时，每天我把冰箱存货拍给你看，你说‘芹菜该放保鲜盒第三格’‘肉要放保鲜最左侧一格’，我照你说的做，咱家冰箱的菜都保存的可好了呀。
+
+; Q2 INTERACTION
+@hideUI Dialogue
+@choice "刚出院啥也不能做，代替老王完成所有家务" set:Q2=0 goto:.2Wrong
+@choice "再也不让老王用手机，每天检查手机支付记录" set:Q2=0 goto:.2Wrong
+@choice "相信老王，帮助老王一点一点熟悉生活技能" set:Q2=1
+@stop
+
+# 2Finish
+
+; 第二幕：老王家，朋友来访
+@back livingroom id:wangHome
+@char qin visible:false
+@char wang.standard pos:20,0,49.80
+@char jian.enthusiastic pos:50,0,49.80
+@char qiang.enthusiastic pos:80,0,49.80
+
+@hideUI Dialogue
+旁白：太阳半挂天空，天蓝明媚，建国、强哥背着渔具包来找老王，一起去户外钓鱼。
+@showUI Dialogue
+
+jian.enthusiastic: 老王，真想你呀，强哥，咱们三个今天再比比钓技，有没有信心！
+qiang.enthusiastic: 老王你最喜欢钓鱼了，好久没一起钓了，我们发现了一个好地方，一定能钓好多鱼，走吧。
+wang.resist: 但我……
+qiang.standard: 怎么了？待会儿你是有什么事要忙吗？
+
+; Q3 INTERACTION
+@hideUI Dialogue
+@choice "按自己想法，不回应朋友，在家睡觉玩手机" set:Q3=0 goto:.3Wrong
+@choice "兴趣爱好可以让生活有意思，和朋友一起钓鱼" set:Q3=1
+@stop
+@choice "让朋友们也不要去钓鱼，太危险了" set:Q3=0 goto:.3Wrong
+
+# 3Finish
+
+wang.standard: 哎也没有，那就去吧！我得找找我的鱼竿。
+
+@hideUI Dialogue
+旁白：时间过去了半个小时，老王还是没有找到自己最喜欢的鱼竿。
+@showUI Dialogue
+
+wang.worry: 鱼竿放哪里去了，唉！我怎么这么糊涂了呀，真没用！
+
+; Q4 INTERACTION
+@hideUI Dialogue
+@choice "催促老王快点，时间都来不及了，再找不到就不等老王了" set:Q4=0 goto:.4Wrong
+@choice "耐心帮助老王回忆钓具放在哪里，可以把自己的鱼竿借给老王" set:Q4=1
+@stop
+@choice "让老王买新的，新的好" set:Q4=0 goto:.4Wrong
+
+# 4Finish
+
+qiang.smile: 别着急，我们帮你一起找，你电话问问琴姐，可能给你放起来了。
+
+@char qin.call visible:false
+qin: 喂，老王，我在公园打太极
+wang.panicked: 老婆，我的渔具放哪里了，我怎么找不到了呀，你给我丢了嘛
+@char qin.standard
+qin: 老王，你别着急，那是你的宝贝，我给你放在储物间了，在最下面一层。
+
+@hideUI Dialogue
+旁白：在琴姐的指引下，老王在储物间找到了渔具，三个人一起出发钓鱼去了。
+@showUI Dialogue
+
+; 第三幕：河边钓鱼
+@back riverbank id:park
+@char wang.standard pos:30,0,49.80
+@char jian.smile pos:50,0,49.80
+@char qiang.laugh pos:70,0,49.80
+
+@hideUI Dialogue
+旁白：一条大河的转弯处，水光粼粼，建国、强哥、老王三人并排坐在钓椅上(强哥面前鱼护有5条大鱼，翻起水花，建国有4条大鱼，老王一条鱼也没钓到)
+@showUI Dialogue
+
+qiang.laugh: 老王，你今天钓技不行呀，哈哈哈！
+jian.smile: 是呀，是呀，老王，你怎么连我都不如了，是不是不行了。
+
+@hideUI Dialogue
+旁白：连自己最喜欢的钓鱼都做不好，老王担心自己啥都做不好，更烦躁了，握着鱼竿的手也摇晃起来了
+@showUI Dialogue
+
+; Q5 INTERACTION
+@hideUI Dialogue
+@choice "不行就是不行，要居高临下，嘲讽老王" set:Q5=0 goto:.5Wrong
+@choice "相信老王，鼓励老王" set:Q5=1
+@stop
+@choice "以后再也不跟老王一起钓鱼了" set:Q5=0 goto:.5Wrong
+
+# 5Finish
+
+wang.helpless: 我真没用了，连鱼也钓不到，我还跟琴姐说晚上吃我钓的鱼呢。
+jian.encouraging: 老王，你别这么沮丧了，忘了嘛，以前是你把鱼分给我们，来来来，我们是朋友，什么你的我的，咱们一人三条鱼，俗话说有朋友有鱼吃。
+qiang.laugh: 哈哈哈！
+
+; 第四幕：老王家晚饭
+@back dining id:wangHome
+@char jian visible:false
+@char qiang visible:false
+@char wang.standard pos:40,0,49.80
+@char qin.happy pos:60,0,49.80
+
+@hideUI Dialogue
+旁白：晚饭：老王系着围裙，一盘热气腾腾的鱼端上桌
+@showUI Dialogue
+
+qin.happy: 我又可以吃到你钓的鱼了，我尝尝，真好吃。
+wang.smile:
+
+@hideUI Dialogue
+旁白：老王露出了开心的笑容。
+@showUI Dialogue
+
+; ---------------------------------
+; 错误分支逻辑 (Wrong Branching Logic)
+; ---------------------------------
+
+# 1Wrong
+@char wang.worry
+旁白：生活技能康复是回归社会重要内容哦！
+@goto .1Finish
+
+# 2Wrong
+@char qin.standard
+旁白：生活技能是今后独立生活必备技能，要耐心点！
+@goto .2Finish
+
+# 3Wrong
+@char qiang.standard
+旁白：兴趣爱好有助于康复哦！
+@goto .3Finish
+
+# 4Wrong
+@char jian.standard
+旁白：朋友要相互支持哦！
+@goto .4Finish
+
+# 5Wrong
+@char wang.worry
+旁白：友情建立在关心基础上，不是用来攀比的哦！
+@goto .5Finish
+
+; ---------------------------------
+; 蓝医生小贴士模块 (Doctor's Tips)
+; ---------------------------------
+
+@printer doc
+@char doc avatar:doc visible:false
+
+doc: 蓝医生小贴士
+doc: 良好的社会支持对社区康复具有重要作用，不应该忽视。
+doc: 家人要有耐心、信心，可以像教练一样，可以用‘小目标达成法’重建自信；
+doc: 保持适度社交，有助于增强康复信心，恢复生活的积极动力，建议从每周进行1次30分钟共同活动开始；
+doc: 如果有机会，可以尝试心理咨询、社交技能训练、同伴支持活动等，同样有助于康复。
+
+@showUI GameFinish
+@bgm Gwin loop:false
+@set StoryName="爱钓鱼的老王"
+@set OneStoryScore=Q1+Q2+Q3+Q4+Q5
+@set OneStoryScore=OneStoryScore*60
+@stop
